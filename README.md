@@ -1,7 +1,5 @@
 # Little Sparrow
 
-**A camera, a microphone, and a little statistics.**
-
 A naturalist's notebook for the birds visiting my feeders.
 
 [Visit Little Sparrow →](https://trevorwrobleski.github.io/littlesparrow.github.io/)
