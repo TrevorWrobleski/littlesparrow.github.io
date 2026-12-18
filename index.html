@@ -23,7 +23,7 @@ content="#f8f6ef">
 content="Little Sparrow">
 
 <meta property="og:description"
-content="A camera, a microphone, and a little statistics. A naturalist's notebook for the birds visiting my feeders.">
+content="A naturalist's notebook for the birds visiting my feeders.">
 
 <meta property="og:type"
 content="website">
@@ -34,17 +34,11 @@ content="https://trevorwrobleski.github.io/littlesparrow.github.io/">
 <link rel="canonical"
 href="https://trevorwrobleski.github.io/littlesparrow.github.io/">
 
-<!--
-Once you have a favorite photograph, add it here:
-
 <meta property="og:image"
-content="https://trevorwrobleski.github.io/littlesparrow.github.io/media/images/cardinal.jpg">
--->
+content="https://trevorwrobleski.github.io/littlesparrow.github.io/media/brand/pixel-sparrow-light.png">
 
-<!-- Original Little Sparrow favicon -->
-
-<link rel="icon"
-href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23193730'/%3E%3Cpath d='M8 28L17 24Q26 9 38 24L56 38L42 37Q27 52 16 33Z' fill='%23f4e6c9'/%3E%3Ccircle cx='24' cy='23' r='2.5' fill='%23193730'/%3E%3Cpath d='M24 29Q36 23 44 36Q30 39 24 29' fill='%23aa6740'/%3E%3C/svg%3E">
+<link rel="icon" href="media/brand/pixel-sparrow-32.png" sizes="32x32">
+<link rel="icon" href="media/brand/pixel-sparrow-16.png" sizes="16x16">
 
 <style>
 
@@ -365,8 +359,9 @@ white-space: nowrap;
 
 }
 
-.brand svg {
+.brand img {
 width: 43px;
+height: 43px;
 flex-shrink: 0;
 }
 
@@ -510,9 +505,15 @@ font-weight: 550;
 text-align: center;
 }
 
-.bird-plate svg {
+.bird-plate img {
 display: block;
-width: 100%;
+width: min(100%, 440px);
+margin-inline: auto;
+}
+
+html[data-theme="dark"] .mark-light,
+html:not([data-theme="dark"]) .mark-dark {
+display: none;
 }
 
 .bird-caption {
@@ -964,6 +965,14 @@ color: #bcd0c4;
 color: #c5e6d5;
 }
 
+.sound-section .intro,
+.sound-section details {
+
+max-width: 760px;
+margin-inline: auto;
+
+}
+
 .sound-section details {
 border-color: #48665b;
 }
@@ -974,6 +983,67 @@ color: #f9f6eb;
 
 .sound-section .split {
 align-items: center;
+}
+
+.sound-section .pair {
+
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 22px;
+align-items: start;
+margin: 34px 0 8px;
+
+}
+
+.sound-section .pair img {
+
+width: 100%;
+aspect-ratio: 4 / 3;
+object-fit: cover;
+object-position: center 42%;
+display: block;
+border-radius: 13px;
+background: #0e241d;
+
+}
+
+.sound-section .pair figure:last-child img {
+object-position: 42% center;
+}
+
+.sound-section .pair + .small {
+margin-top: 22px;
+}
+
+.sound-section .pair figcaption {
+
+color: #bcd0c4;
+margin-top: 12px;
+font-size: 0.95rem;
+
+}
+
+.sound-section .pair figcaption strong,
+.sound-section .pair figcaption em,
+.sound-section .pair figcaption .credit {
+
+display: block;
+
+}
+
+.sound-section .pair figcaption em {
+margin-top: 2px;
+}
+
+.sound-section .pair figcaption .credit {
+
+margin-top: 6px;
+font-size: 0.82rem;
+
+}
+
+.sound-section .pair figcaption a {
+color: #c5e6d5;
 }
 
 .evidence-demo {
@@ -1594,7 +1664,8 @@ font-size: clamp(3.8rem, 17vw, 5.5rem);
 padding: 59px 0;
 }
 
-.gallery {
+.gallery,
+.sound-section .pair {
 grid-template-columns: 1fr;
 }
 
@@ -1726,36 +1797,7 @@ NAVIGATION
 
 <a class="brand" href="#top">
 
-<svg viewBox="0 0 64 54"
-aria-hidden="true">
-
-<path d="M5 23L15 19
-Q24 3 37 18
-L58 34L43 33
-Q27 48 15 29Z"
-fill="#9c5c3c"/>
-
-<path d="M23 24
-Q35 17 46 32
-Q31 36 23 24Z"
-fill="#65452f"/>
-
-<path d="M16 26
-Q24 39 38 34
-Q24 46 16 26Z"
-fill="#e8d5ae"/>
-
-<circle cx="23" cy="17"
-r="2.5" fill="#192c24"/>
-
-<path d="M26 38L24 44M33 37L34 43
-M12 46Q33 43 54 44"
-fill="none"
-stroke="currentColor"
-stroke-width="2"
-stroke-linecap="round"/>
-
-</svg>
+<img src="media/brand/pixel-sparrow.svg" alt="" width="43" height="43">
 
 Little Sparrow
 
@@ -1805,7 +1847,6 @@ Little
 
 <p class="hero-description">
 
-A camera, a microphone, and a little statistics.
 A naturalist's notebook for the birds visiting
 my feeders.
 
@@ -1838,455 +1879,17 @@ How it works
 
 </div>
 
-<!-- Original vector illustration.
-No external photograph or image file required. -->
-
 <figure class="bird-plate">
 
-<svg viewBox="0 0 560 458"
-xmlns="http://www.w3.org/2000/svg"
-role="img"
-aria-labelledby="sparrowTitle sparrowDescription">
-
-<title id="sparrowTitle">
-Song Sparrow
-</title>
-
-<desc id="sparrowDescription">
-An illustration of a brown and cream-colored
-Song Sparrow perched on a leafy branch,
-with a pale sun and woodland hills behind it.
-</desc>
-
-<defs>
-
-<clipPath id="landscapeClip">
-
-<circle cx="278" cy="220" r="199"/>
-
-</clipPath>
-
-<linearGradient id="sky"
-x1="0" y1="0"
-x2="0" y2="1">
-
-<stop offset="0" stop-color="#e7eadf"/>
-<stop offset="1" stop-color="#f1e7cf"/>
-
-</linearGradient>
-
-<linearGradient id="breast"
-x1="0" y1="0"
-x2="0.8" y2="1">
-
-<stop offset="0" stop-color="#f7edda"/>
-<stop offset="1" stop-color="#dfcaa8"/>
-
-</linearGradient>
-
-<linearGradient id="wing"
-x1="0" y1="0"
-x2="1" y2="0.6">
-
-<stop offset="0" stop-color="#926242"/>
-<stop offset="1" stop-color="#604333"/>
-
-</linearGradient>
-
-<g id="leaf">
-
-<path d="M0 0Q10 -30 39 -29
-Q32 -3 0 0Z"
-fill="#65806a"/>
-
-<path d="M1 -1L32 -24"
-fill="none"
-stroke="#405f4e"
-stroke-width="1.4"/>
-
-</g>
-
-</defs>
-
-<!-- Field-guide plate -->
-
-<circle cx="278" cy="220"
-r="208"
-fill="none"
-stroke="#9cae95"
-stroke-width="1"/>
-
-<g clip-path="url(#landscapeClip)">
-
-<rect width="560" height="458"
-fill="url(#sky)"/>
-
-<circle cx="378" cy="113"
-r="51"
-fill="#e9cc86"/>
-
-<path d="M35 270Q143 196 254 234
-T510 198V460H35Z"
-fill="#cbd5bf"/>
-
-<path d="M12 303Q130 256 260 288
-T536 244V460H12Z"
-fill="#adbfa7"/>
-
-<path d="M12 353Q163 287 299 326
-T540 299V460H12Z"
-fill="#91a991"/>
-
-<path d="M67 394Q245 333 510 365
-V458H67Z"
-fill="#7d997f"/>
-
-<!-- Distant woodland -->
-
-<g fill="#8fa98e" opacity="0.58">
-
-<path d="M426 269L444 200L462 269Z"/>
-<path d="M447 277L465 218L483 277Z"/>
-<path d="M76 283L94 224L110 283Z"/>
-<path d="M103 290L121 236L138 290Z"/>
-
-</g>
-
-</g>
-
-<!-- Tail feathers -->
-
-<path d="M312 224
-Q404 251 531 302
-L527 317L514 316
-L513 326
-Q410 302 311 266Z"
-fill="#70503b"
-stroke="#5a4234"
-stroke-width="2"/>
-
-<path d="M344 251L516 312
-M358 248L522 304
-M342 266L498 318"
-fill="none"
-stroke="#bc9369"
-stroke-width="3"
-stroke-linecap="round"/>
-
-<!-- Legs -->
-
-<g fill="none"
-stroke="#75513d"
-stroke-linecap="round">
-
-<path d="M216 293L207 333L191 362
-M276 301L270 329L254 354"
-stroke-width="6"/>
-
-<path d="M192 361L176 368
-M192 362L211 366
-M254 353L238 361
-M254 353L272 357"
-stroke-width="3.5"/>
-
-</g>
-
-<!-- Main body -->
-
-<path d="M124 145
-C119 105 154 77 195 81
-Q239 83 256 136
-C311 148 348 191 384 227
-L429 260
-Q402 268 362 265
-C316 302 282 322 229 321
-C172 319 129 292 122 241
-Q115 207 133 180Z"
-fill="#9e744e"
-stroke="#664b37"
-stroke-width="2"/>
-
-<!-- Breast and throat -->
-
-<path d="M133 156
-Q151 155 169 169
-Q184 182 216 182
-Q227 212 246 244
-Q284 278 347 274
-Q284 333 218 320
-Q142 311 125 249
-Q114 210 135 180Z"
-fill="url(#breast)"/>
-
-<!-- Crown -->
-
-<path d="M123 141
-C124 96 163 73 202 84
-Q242 92 253 139
-Q211 108 189 109
-Q149 108 123 141Z"
-fill="#8d4f30"/>
-
-<path d="M133 117
-Q165 85 203 94
-Q224 99 239 121
-Q186 98 133 126Z"
-fill="#c5aa87"/>
-
-<!-- Gray cheek -->
-
-<path d="M128 141
-Q153 106 190 113
-Q229 118 249 147
-Q218 174 181 174
-Q154 163 128 141Z"
-fill="#c6b49a"/>
-
-<!-- Eye stripe and eyebrow -->
-
-<path d="M126 139
-Q167 122 192 131
-Q218 136 242 152
-Q214 151 192 145
-Q154 137 126 146Z"
-fill="#71452e"/>
-
-<path d="M134 125
-Q172 103 207 118
-L228 133
-Q179 116 134 132Z"
-fill="#f0e0c4"/>
-
-<!-- Facial markings -->
-
-<path d="M143 151
-Q173 156 186 177
-L180 188
-Q158 168 143 151Z"
-fill="#73442c"/>
-
-<path d="M160 149
-Q188 159 205 157
-Q221 157 226 150
-Q213 172 184 168Z"
-fill="#a36c46"/>
-
-<!-- Bill -->
-
-<path d="M128 133L84 151L133 153Z"
-fill="#4b4338"/>
-
-<path d="M84 151L133 153L130 166Z"
-fill="#90715a"/>
-
-<path d="M87 151L132 152"
-stroke="#332d27"
-stroke-width="1.6"/>
-
-<!-- Eye -->
-
-<circle cx="163" cy="133"
-r="11.5" fill="#d5b78d"/>
-
-<circle cx="163" cy="133"
-r="9.2" fill="#302b22"/>
-
-<circle cx="161" cy="130"
-r="3.2" fill="#fffbef"/>
-
-<!-- Wing -->
-
-<path d="M220 148
-C267 137 322 177 359 211
-Q384 239 418 256
-Q351 269 291 249
-Q236 232 212 187
-Q203 161 220 148Z"
-fill="url(#wing)"/>
-
-<!-- Primary feathers -->
-
-<path d="M262 199Q328 224 408 253
-Q350 257 285 233Z"
-fill="#4c392e"/>
-
-<g fill="none"
-stroke="#c6a37a"
-stroke-width="3"
-stroke-linecap="round">
-
-<path d="M273 204Q332 232 403 253"/>
-<path d="M263 215Q326 243 376 253"/>
-<path d="M252 224Q303 249 346 255"/>
-
-</g>
-
-<!-- Wing coverts -->
-
-<path d="M216 155
-Q252 143 294 174
-L332 205
-Q269 202 222 181Z"
-fill="#ad7547"/>
-
-<path d="M221 180
-Q274 192 321 211
-Q269 216 226 195Z"
-fill="#e0c29a"/>
-
-<path d="M229 194
-Q274 206 323 221
-Q287 234 247 217Z"
-fill="#70452f"/>
-
-<path d="M240 214
-Q279 222 310 237"
-stroke="#dcc09b"
-stroke-width="5"
-stroke-linecap="round"
-fill="none"/>
-
-<g fill="none"
-stroke="#65402b"
-stroke-linecap="round"
-stroke-width="4.5">
-
-<path d="M228 158L249 166"/>
-<path d="M249 157L275 172"/>
-<path d="M271 165L293 182"/>
-<path d="M237 171L262 181"/>
-<path d="M265 178L289 191"/>
-
-</g>
-
-<!-- Distinctive breast streaking -->
-
-<g fill="#795039">
-
-<path d="M141 188Q150 194 153 211
-Q144 207 141 188Z"/>
-
-<path d="M162 190Q174 203 173 219
-Q163 211 162 190Z"/>
-
-<path d="M185 193Q195 207 194 216
-Q181 210 185 193Z"/>
-
-<path d="M137 215Q147 222 149 239
-Q138 236 137 215Z"/>
-
-<path d="M155 217Q165 226 167 246
-Q154 239 155 217Z"/>
-
-<path d="M181 217Q198 222 202 241
-Q185 244 177 230Z"/>
-
-<path d="M206 211Q217 223 221 243
-Q208 236 206 211Z"/>
-
-<path d="M151 246Q164 258 165 275
-Q153 267 151 246Z"/>
-
-<path d="M176 249Q188 261 190 277
-Q178 271 176 249Z"/>
-
-<path d="M202 249Q218 263 220 279
-Q207 273 202 249Z"/>
-
-<path d="M229 246Q247 260 252 278
-Q236 271 229 246Z"/>
-
-<path d="M255 255Q272 263 283 280
-Q265 275 255 255Z"/>
-
-</g>
-
-<!-- Branch -->
-
-<path d="M15 407
-Q157 358 290 352
-Q416 348 543 319"
-fill="none"
-stroke="#654b37"
-stroke-width="13"
-stroke-linecap="round"/>
-
-<path d="M16 403
-Q157 354 290 348
-Q416 344 542 315"
-fill="none"
-stroke="#a6815b"
-stroke-width="3.5"
-stroke-linecap="round"/>
-
-<g stroke="#75573d"
-stroke-width="4"
-stroke-linecap="round"
-fill="none">
-
-<path d="M112 376Q81 347 63 312"/>
-<path d="M85 347L50 338"/>
-<path d="M384 343Q414 375 442 396"/>
-<path d="M451 337Q490 361 517 353"/>
-
-</g>
-
-<!-- Leaves -->
-
-<use href="#leaf"
-transform="translate(65 319) rotate(-80)"/>
-
-<use href="#leaf"
-transform="translate(74 327) rotate(-15)"/>
-
-<use href="#leaf"
-transform="translate(58 340) rotate(-130)"/>
-
-<use href="#leaf"
-transform="translate(96 358) rotate(-25)"/>
-
-<use href="#leaf"
-transform="translate(416 378) rotate(104)"/>
-
-<use href="#leaf"
-transform="translate(435 391) rotate(48)"/>
-
-<use href="#leaf"
-transform="translate(475 349) rotate(75)"/>
-
-<use href="#leaf"
-transform="translate(506 355) rotate(28)"/>
-
-<!-- Berries -->
-
-<g fill="#ad5c3e">
-
-<circle cx="47" cy="330" r="7"/>
-<circle cx="62" cy="309" r="7"/>
-<circle cx="445" cy="397" r="7"/>
-<circle cx="455" cy="388" r="6"/>
-
-</g>
-
-</svg>
-
-<figcaption class="bird-caption">
-
-<strong>Song Sparrow</strong>
-
-<em>Melospiza melodia</em>
-
-<span aria-hidden="true">·</span>
-
-<a href="https://www.allaboutbirds.org/guide/Song_Sparrow/sounds/"
-target="_blank"
-rel="noopener noreferrer">
-
-Hear its song ↗
-
-</a>
-
-</figcaption>
+<img class="mark-light"
+src="media/brand/pixel-sparrow-light.png"
+alt="Little Sparrow"
+width="1024" height="1024">
+
+<img class="mark-dark"
+src="media/brand/pixel-sparrow-dark.png"
+alt="Little Sparrow"
+width="1024" height="1024">
 
 </figure>
 
@@ -2304,7 +1907,6 @@ MOTIVATION
 
 <h2>
 Who comes to visit
-<em>when I'm not looking?</em>
 </h2>
 
 <p>
@@ -2312,8 +1914,9 @@ Who comes to visit
 I feed birds at my home. Northern Cardinals,
 Black-capped Chickadees, Tufted Titmice,
 woodpeckers, and finches are among the
-regular visitors. The feeders are also rather
-popular with the squirrels.
+regular visitors. Ruby-throated Hummingbirds
+are a particular favorite. The feeders are
+also rather popular with the squirrels.
 
 </p>
 
@@ -2331,8 +1934,8 @@ the year?
 
 <p>
 
-I decided to build something that could help
-me answer those questions.
+Over the summer, I decided to build something
+that could help me answer those questions.
 
 </p>
 
@@ -2364,8 +1967,18 @@ AT THE FEEDER
 
 <p class="lead">
 
-One of my favorite parts of this project is
-being able to go back and see what I missed.
+What I love is being able to name the visitors,
+and to keep a log of who came, and when.
+
+</p>
+
+<p>
+
+It is fun to watch the pattern of a season:
+who is here every morning, and who only passes
+through. A Baltimore Oriole at the feeder, or
+a pair of Rose-breasted Grosbeaks, is a different
+kind of morning from the cardinals and the jays.
 
 </p>
 
@@ -2404,6 +2017,34 @@ and closing HTML comment markers.
 ========================================== -->
 
 <div class="gallery" id="mediaGallery">
+
+<figure class="wide">
+
+<video id="demoFilm"
+controls
+playsinline
+preload="metadata"
+poster="media/images/at-the-feeder-poster.jpg">
+
+<source src="media/videos/at-the-feeder.mp4"
+type="video/mp4">
+
+Your browser does not support embedded video.
+
+</video>
+
+<figcaption>
+
+<strong>Blue Jay visit</strong>
+
+Eleven-second recording from the deck feeder.
+The panel on the lower right shows the
+bird-call identification, but it does not
+identify the Blue Jay's call in this clip.
+
+</figcaption>
+
+</figure>
 
 <!--
 <figure class="wide">
@@ -2548,8 +2189,7 @@ From one recording
 </span>
 
 <h3>
-Seven visits from Blue Jays.
-But how many Blue Jays?
+Seven visits from Blue Jays
 </h3>
 
 <p>
@@ -2565,24 +2205,6 @@ Nuthatches, and five from Northern Cardinals.
 
 The cardinals, however, spent considerably
 more time at the feeder than the jays did.
-
-</p>
-
-<p>
-
-There is an interesting statistical
-distinction here. Seven visits from
-Blue Jays need not mean seven different
-Blue Jays. It could be the same bird
-returning several times.
-
-</p>
-
-<p>
-
-Little Sparrow therefore records
-<strong>visits rather than an assumed
-number of individual birds.</strong>
 
 </p>
 
@@ -2857,18 +2479,20 @@ HOW IT WORKS
 
 <p class="lead">
 
-Before asking which species of bird has
-arrived, it helps to establish whether
-the visitor is a bird in the first place.
+The first question is what kind of animal
+has arrived.
 
 </p>
 
 <p>
 
-This is particularly useful at my feeders,
-where the distinction between a bird and
-a squirrel is relevant rather more often
-than I might have anticipated.
+A bird goes on to a species name. A person
+is recorded as a person. Dogs, cats, squirrels,
+chipmunks, and raccoons are each named as
+themselves. An animal the list does not include,
+such as a rat, is still marked when it moves,
+so it can be reviewed instead of being called
+a bird.
 
 </p>
 
@@ -3031,6 +2655,15 @@ the feeder.
 
 </p>
 
+<p>
+
+At the size BioCLIP 2 expects, each crop
+is read as a 16 × 16 grid of patches.
+The mark at the top of this page is drawn
+on that same grid.
+
+</p>
+
 </details>
 
 <details>
@@ -3109,20 +2742,31 @@ Why process the footage locally?
 
 <p>
 
-I want Little Sparrow to be able to
-operate at the feeder itself, without
-continuously transmitting video to a
-remote server.
+I want a bird to be recognized without
+a subscription, and without sending the
+video off to a cloud service. Naming what
+is at the feeder should not depend on a
+monthly fee.
 
 </p>
 
 <p>
 
-The deployment target is an NVIDIA
-Jetson Orin Nano. I develop and train
-the models on my Mac using PyTorch,
-with an export path through ONNX
-and TensorRT for the Orin.
+Later, I would like several feeders linked
+together, so the dates can show when a
+species is passing through and when the
+mix of visitors has changed. That is a
+further feature. Recognizing the bird
+should work on its own.
+
+</p>
+
+<p>
+
+I develop and train the models on my Mac.
+The device I am aiming at for the feeder
+is an NVIDIA Jetson Orin Nano, with the
+models exported through ONNX and TensorRT.
 
 </p>
 
@@ -3159,9 +2803,7 @@ AUDIO AND VISION
 
 <div class="wrap">
 
-<div class="split">
-
-<div>
+<div class="intro">
 
 <span class="eyebrow">03 / Sight and sound</span>
 
@@ -3172,121 +2814,75 @@ to hear than to see.
 
 <p>
 
-If you have ever tried to distinguish
-an American Crow from a Fish Crow,
-you will appreciate how useful it
-can be to hear the bird.
+Several species that share a yard are
+difficult to separate in a photograph.
+The Downy Woodpecker and the Hairy
+Woodpecker are one example. They have the
+same plumage pattern, and the Hairy is
+larger, but a close crop removes the size
+comparison. The bill is then the difference:
+short on the Downy, and nearly as long as
+the head on the Hairy.
 
 </p>
 
-<p>
+<div class="pair">
 
-I incorporated BirdNET into Little Sparrow
-so that it can analyze the sounds
-recorded alongside the video.
+<figure>
 
-</p>
-
-<p>
-
-In the films, I chose
-<span class="seen">goldfinch yellow</span>
-for what the camera sees and
-<span class="heard">bluebird blue</span>
-for what the microphone hears.
-
-</p>
-
-<p>
-
-A scrolling spectrogram shows the
-actual sound recorded at the feeder,
-so you can watch the notes of a
-bird's song as you listen to them.
-
-</p>
-
-<p>
-
-A chickadee calling from a nearby
-tree is just as interesting to me
-as the cardinal sitting in front
-of the camera.
-
-</p>
-
-</div>
-
-<figure class="evidence-demo">
-
-<div class="demo-label">
-Example identification cards
-</div>
-
-<div class="observation">
-
-<span class="evidence-type seen">
-Seen · Camera
-</span>
-
-<div class="observation-row">
-
-<h3>Northern Cardinal</h3>
-
-<span class="evidence-value seen">
-93%
-</span>
-
-</div>
-
-<p class="latin-name">
-Cardinalis cardinalis
-</p>
-
-<p class="evidence-line">
-
-Named on 6 of 7 looks
-· Visual confidence
-
-</p>
-
-</div>
-
-<div class="observation">
-
-<span class="evidence-type heard">
-Heard · BirdNET
-</span>
-
-<div class="observation-row">
-
-<h3>Black-capped Chickadee</h3>
-
-<span class="evidence-value heard">
-0.82
-</span>
-
-</div>
-
-<p class="latin-name">
-Poecile atricapillus
-</p>
-
-<p class="evidence-line">
-
-Heard, not seen
-· Acoustic score
-
-</p>
-
-</div>
+<img src="media/images/downy-woodpecker.jpg"
+alt="A Downy Woodpecker clinging to bark, with a short bill and a small red patch on the back of the head"
+width="500"
+height="500"
+loading="lazy">
 
 <figcaption>
 
-Illustrative example of the two types
-of evidence. Visual confidence and
-acoustic scores are reported on their
-respective scales.
+<strong>Downy Woodpecker</strong>
+
+<em>Dryobates pubescens</em>
+
+<span class="credit">
+
+Photograph by
+
+<a href="https://www.inaturalist.org/observations/20452544">
+Mirko Schoenitz
+</a>,
+
+CC0, via iNaturalist
+
+</span>
+
+</figcaption>
+
+</figure>
+
+<figure>
+
+<img src="media/images/hairy-woodpecker.jpg"
+alt="A Hairy Woodpecker perched on a mossy branch, with a long bill and a red patch on the back of the head"
+width="500"
+height="333"
+loading="lazy">
+
+<figcaption>
+
+<strong>Hairy Woodpecker</strong>
+
+<em>Dryobates villosus</em>
+
+<span class="credit">
+
+Photograph by
+
+<a href="https://www.inaturalist.org/observations/247040911">
+Brandon Johnson
+</a>,
+
+CC BY, via iNaturalist
+
+</span>
 
 </figcaption>
 
@@ -3294,94 +2890,101 @@ respective scales.
 
 </div>
 
+<p class="small">
+
+These photographs are not to the same scale.
+Both birds fill the frame.
+
+</p>
+
+<p>
+
+A House Finch and a Purple Finch can look
+alike when the bird is partly behind the
+feeder. Black-capped and Carolina Chickadees
+both occur along the corridor this feeder
+sits in. An American Crow and a Fish Crow
+are separated by the call.
+
+</p>
+
+<p>
+
+The recording has a microphone beside the
+camera, and BirdNET names birds from that
+sound. A song can put a bird in the notebook
+when the camera never got a clear look.
+That name is kept apart from the bird in
+the picture. Hearing a chickadee while a
+chickadee is on the feeder means a chickadee
+was singing nearby. The microphone cannot
+say that the bird on the feeder was the
+one singing.
+
+</p>
+
+<p>
+
+If the bird is quiet, the camera's
+identification stands. Sound can support
+a name the pictures already consider
+plausible.
+
+</p>
+
+</div>
+
 <details>
 
 <summary>
-How I combine visual and acoustic evidence
+When the sound is allowed to affect a name
 </summary>
 
 <p>
 
-The camera and microphone provide
-complementary information. The challenge
-is deciding when information from one
-should influence the interpretation of
-the other.
-
-</p>
-
-<p>
-
-I developed a visit-level fusion method
-that considers the visual predictions
-across a visit alongside acoustic
-evidence from overlapping three-second
-audio windows.
-
-</p>
-
-<p>
-
-An important feature of this approach
-is that audio provides positive support
-for a plausible identification.
-A bird is not penalized for being quiet.
-
-</p>
-
-<p>
-
-The current fusion policy is designed
-so that:
+The notebook keeps what the camera saw
+and what the microphone heard as two
+observations. A visit is named from the
+pictures across that visit, with the
+sound from the overlapping three-second
+windows allowed in only as support.
 
 </p>
 
 <ul>
 
 <li>
-Audio can support one of the three
-leading visual candidates, provided
-that candidate already has sufficient
-visual support.
+Sound may support one of the three
+leading candidates from the pictures,
+and only when that candidate already
+has enough visual support.
 </li>
 
 <li>
-A leading visual probability of 90%
-or greater is protected from
-acoustic re-ranking.
+If the leading visual identification
+is already 90% or higher, the sound
+does not change it.
 </li>
 
 <li>
-Audio windows associated with multiple
-visibly separate birds are excluded
-from the fusion decision by default.
+Audio that falls across more than one
+bird in view is left out.
 </li>
 
 <li>
-An absent or unusable audio signal
-leaves the visual decision unchanged.
+If the audio is missing or unusable,
+the visual identification stands.
 </li>
 
 <li>
-The strength of the acoustic contribution
-is selected using reviewed recording
-sessions, with a vision-only option
-when there is insufficient evidence
-of an improvement.
+How much weight the sound receives
+was set from recording sessions I
+reviewed. Where those sessions do not
+show an improvement, the identification
+stays with the camera.
 </li>
 
 </ul>
-
-<p>
-
-For the films, I keep the visual and
-acoustic observations separate. A single
-microphone can tell me that a chickadee
-was heard while a chickadee was in view,
-but it cannot establish that the particular
-bird on the screen was the one singing.
-
-</p>
 
 <p>
 
@@ -3422,9 +3025,8 @@ it's a House Finch?
 
 <p class="lead">
 
-As a statistician, I was particularly interested
-in what Little Sparrow should do when there
-isn't enough information to identify a bird.
+Little Sparrow should say when it does not
+have enough to name a bird.
 
 </p>
 
@@ -3592,9 +3194,29 @@ and its observed performance.
 
 <p>
 
-I also select the threshold for naming
-a species with a particular precision
-target in mind.
+A species name from a photograph is shown
+when the top choice is a bird on the list
+and the calibrated confidence is at least
+0.47. That line was set on the validation
+photographs so that a name, when given, is
+right about 95% of the time. Below it, the
+bird stays unnamed, even if the model has
+a favorite.
+
+</p>
+
+<p>
+
+On a recording, an animal is written onto
+the visitor list only after at least two
+looks, after the average confidence that
+it is that kind of animal is at least 0.90,
+and after it has been present for at least
+one second. A shorter stay is kept, with
+its picture, and is not shown as a visit.
+The film waits that same second before it
+stops calling an unnamed bird
+“still identifying.”
 
 </p>
 
@@ -3674,8 +3296,8 @@ is likely to encounter.
 
 <p>
 
-I am extending the design to cover
-three geographical regions.
+The plan is three regions, and one model
+that can be set to any of them.
 
 </p>
 
@@ -3688,7 +3310,7 @@ Eastern United States
 </strong>
 
 <span class="status">
-Initial model
+The model that runs now
 </span>
 
 </li>
@@ -3708,7 +3330,7 @@ Planned expansion
 <li>
 
 <strong>
-Great Britain to Poland
+Europe, from Great Britain through Poland
 </strong>
 
 <span class="status">
@@ -3721,22 +3343,35 @@ Planned expansion
 
 <p>
 
-Consider a Black-capped Chickadee
-and a Willow Tit. Their appearance
-makes them an interesting pair
-for a visual classifier, but the
-geographical setting provides
-considerable additional information.
+Poland is one of the places this is for,
+not the edge of a British list. The
+European region is a single span, from
+Great Britain through Poland, because
+those are the places I want a feeder
+to know. Great Britain and Poland are
+not separate projects, and neither is
+an afterthought.
 
 </p>
 
 <p>
 
-A photograph taken in Ohio and
-one taken in Poland should not
-necessarily lead to the same
-interpretation of a visually
-similar bird.
+A Black-capped Chickadee in Ohio and a
+Willow Tit in Poland can look alike.
+The region is what keeps the Ohio bird
+a chickadee and the Polish bird a tit.
+A photograph from one of those places
+should not be read as if it were taken
+in the other.
+
+</p>
+
+<p>
+
+Species beyond that European span can
+be added later, to the same model.
+The decision so far is these three
+regions.
 
 </p>
 
@@ -4362,52 +3997,6 @@ set of predictions accepted by the rule.
 
 The test data were subsequently used
 to assess the selected operating point.
-
-</p>
-
-</details>
-
-<details>
-
-<summary>
-What I learned from two warblers
-</summary>
-
-<p>
-
-Some of the most useful information in
-a classification experiment comes from
-looking closely at the mistakes.
-
-</p>
-
-<p>
-
-An early comparison involving Yellow Warblers
-and Yellow-rumped Warblers led me to
-investigate how species were being matched
-to the source data. The original common-name
-search had resolved both labels to the
-same taxon.
-
-</p>
-
-<p>
-
-I subsequently introduced scientific-name
-matching, checks that the returned taxon
-is a bird, duplicate taxon checks,
-and visual inspection sheets for the
-training photographs.
-
-</p>
-
-<p>
-
-It was a useful reminder that the quality
-of a statistical model depends on the
-quality and interpretation of the data
-used to build it.
 
 </p>
 
@@ -5529,11 +5118,55 @@ selectProfile("lake");
 
 /* Initialize the independent page components */
 
+function initializeDemoFilm() {
+
+const video = document.getElementById("demoFilm");
+
+if (!video) return;
+
+let completed = 0;
+
+const reduceMotion = window.matchMedia(
+
+"(prefers-reduced-motion: reduce)"
+
+).matches;
+
+const limit = reduceMotion ? 1 : 2;
+
+video.addEventListener("ended", function () {
+
+completed += 1;
+
+if (completed >= limit) return;
+
+video.currentTime = 0;
+
+const pending = video.play();
+
+if (pending && typeof pending.catch === "function") {
+
+pending.catch(function () {});
+
+}
+
+});
+
+video.addEventListener("play", function () {
+
+if (completed >= limit) completed = limit - 1;
+
+});
+
+}
+
 initializeTheme();
 
 initializeVisitorTable();
 
 initializeProfiles();
+
+initializeDemoFilm();
 
 </script>
 
