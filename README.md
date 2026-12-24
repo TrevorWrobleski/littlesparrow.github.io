@@ -36,6 +36,40 @@ visitor records, and ecological summaries.
 - Species richness, diversity, and activity analysis
 - Annotated wildlife films and photographic visitor summaries
 
+## Photograph evaluation
+
+The four-region species model names 877 birds.
+A regional setting keeps the names that belong
+in that place. After that list is applied, the
+held-out photographs give:
+
+| Region | Named species | Top-1 | Top-3 | Top-5 |
+|---|---:|---:|---:|---:|
+| East | 453 | 91.1% | 96.8% | 97.8% |
+| West | 595 | 90.4% | 96.5% | 97.7% |
+| Central | 550 | 90.8% | 96.7% | 97.7% |
+| Britain to Poland | 402 | 89.0% | 95.9% | 97.3% |
+
+Each setting names the species on that region's
+list.
+
+## Regional precision and coverage
+
+| Region | Precision when named | Coverage |
+|---|---:|---:|
+| East | 95.1% | 92.7% |
+| West | 95.1% | 91.5% |
+| Central | 95.0% | 92.2% |
+| Britain to Poland | 95.0% | 89.1% |
+
+Without a regional mask, the same test set of
+95,270 photographs is 88.5% top-1, 95.7% top-3,
+and 97.0% top-5 across 878 classes.
+
+These figures describe held-out iNaturalist
+photographs. Field evaluation of feeder
+recordings is ongoing.
+
 ## Initial photograph evaluation
 
 | Metric | Result |
@@ -49,9 +83,8 @@ visitor records, and ecological summaries.
 | Top-3 classification accuracy | 98.2% |
 | Animal-type classification accuracy | 97.1% |
 
-These results describe the initial reference photograph
-evaluation. A four-region model has since been trained.
-Field evaluation of feeder recordings is ongoing.
+These results describe the initial reference
+photograph evaluation of 157 named species.
 
 ## Technology
 

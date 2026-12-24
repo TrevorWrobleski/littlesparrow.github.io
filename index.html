@@ -1543,6 +1543,37 @@ width: auto;
 text-align: right;
 }
 
+.table-scroll {
+overflow-x: auto;
+margin: 8px 0 18px;
+}
+
+.region-results {
+margin: 0;
+}
+
+.region-results th {
+width: auto;
+}
+
+.region-results thead th:not(:first-child),
+.region-results td {
+text-align: right;
+white-space: nowrap;
+}
+
+.results-block {
+margin: 8px 0 46px;
+}
+
+.results-block h3 {
+margin-bottom: 14px;
+}
+
+.results-block .small {
+margin-top: 4px;
+}
+
 /* ==========================================
 CONCLUSION AND FOOTER
 ========================================== */
@@ -3660,6 +3691,14 @@ Britain to Poland: 402 birds
 
 </noscript>
 
+<p class="small">
+
+Held-out photograph accuracy for these
+settings is reported in
+<a href="#results">the evaluation</a>.
+
+</p>
+
 </div>
 
 </div>
@@ -3813,53 +3852,18 @@ RESULTS
 
 <h2>How well does it work?</h2>
 
-<p class="lead">
-
-In my initial photograph evaluation,
-when Little Sparrow assigned a bird
-a species name, it was correct
-95% of the time.
-
-</p>
-
-<p>
-
-These figures are that earlier Eastern
-evaluation, of 157 named species.
-The four-region model trained afterward
-is described in the section above.
-
-</p>
-
-<p>
-
-I assembled a dataset of 58,570 photographs
-from research-grade observations on
-iNaturalist, with an initial geographical
-focus extending from Maine to Kentucky.
-
-</p>
-
-<p>
-
-The species classifier was evaluated on
-8,786 test photographs that were set
-aside from training and validation.
-
-</p>
-
 </div>
 
 <div class="metric-grid">
 
 <div class="metric">
 
-<span class="metric-number">157</span>
+<span class="metric-number">877</span>
 
 <div class="metric-label">
 
-Named bird species in the
-initial evaluation
+Named bird species the
+model can identify
 
 </div>
 
@@ -3867,12 +3871,12 @@ initial evaluation
 
 <div class="metric">
 
-<span class="metric-number">95.0%</span>
+<span class="metric-number">95%</span>
 
 <div class="metric-label">
 
-Precision among named
-species predictions
+Precision when a species
+is named
 
 </div>
 
@@ -3880,12 +3884,12 @@ species predictions
 
 <div class="metric">
 
-<span class="metric-number">94.3%</span>
+<span class="metric-number">89–91%</span>
 
 <div class="metric-label">
 
-Top-choice classification
-accuracy
+First-choice accuracy across
+the four regions
 
 </div>
 
@@ -3893,14 +3897,145 @@ accuracy
 
 <div class="metric">
 
-<span class="metric-number">98.2%</span>
+<span class="metric-number">97–98%</span>
 
 <div class="metric-label">
 
-Correct class among the
-top three candidates
+True species among the
+first five choices
 
 </div>
+
+</div>
+
+</div>
+
+<div class="results-block">
+
+<h3>Classification accuracy by region</h3>
+
+<p>
+
+Each setting names the species on that
+region's list. Names from outside the
+region are set aside before ranking.
+
+</p>
+
+<div class="table-scroll">
+
+<table class="result-table region-results">
+
+<thead>
+
+<tr>
+<th scope="col">Region</th>
+<th scope="col">Named species</th>
+<th scope="col">Top-1</th>
+<th scope="col">Top-3</th>
+<th scope="col">Top-5</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<th scope="row">East</th>
+<td>453</td>
+<td>91.1%</td>
+<td>96.8%</td>
+<td>97.8%</td>
+</tr>
+
+<tr>
+<th scope="row">West</th>
+<td>595</td>
+<td>90.4%</td>
+<td>96.5%</td>
+<td>97.7%</td>
+</tr>
+
+<tr>
+<th scope="row">Central</th>
+<td>550</td>
+<td>90.8%</td>
+<td>96.7%</td>
+<td>97.7%</td>
+</tr>
+
+<tr>
+<th scope="row">Britain to Poland</th>
+<td>402</td>
+<td>89.0%</td>
+<td>95.9%</td>
+<td>97.3%</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p class="small">
+
+From the first choice to the fifth,
+accuracy rises by 6.8 to 8.3 points.
+Even when the first name is wrong, the
+true species is usually still near the top.
+
+</p>
+
+</div>
+
+<div class="results-block">
+
+<h3>Regional precision and coverage</h3>
+
+<div class="table-scroll">
+
+<table class="result-table region-results">
+
+<thead>
+
+<tr>
+<th scope="col">Region</th>
+<th scope="col">Precision</th>
+<th scope="col">Coverage</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<th scope="row">East</th>
+<td>95.1%</td>
+<td>92.7%</td>
+</tr>
+
+<tr>
+<th scope="row">West</th>
+<td>95.1%</td>
+<td>91.5%</td>
+</tr>
+
+<tr>
+<th scope="row">Central</th>
+<td>95.0%</td>
+<td>92.2%</td>
+</tr>
+
+<tr>
+<th scope="row">Britain to Poland</th>
+<td>95.0%</td>
+<td>89.1%</td>
+</tr>
+
+</tbody>
+
+</table>
 
 </div>
 
@@ -3921,11 +4056,12 @@ improvement in calibration.
 
 <p>
 
-The original species classifier was
-generally underconfident. Following
-temperature scaling, its expected
-calibration error decreased from
-<strong>0.089 to 0.008.</strong>
+The species classifier was generally
+underconfident. Following temperature
+scaling, its expected calibration error
+on the four-region test photographs
+decreased from
+<strong>0.061 to 0.009.</strong>
 
 </p>
 
@@ -3989,6 +4125,241 @@ intend to use it.
 <summary>
 Full photograph evaluation
 </summary>
+
+<table class="result-table">
+
+<thead>
+
+<tr>
+<th scope="col">Dataset</th>
+<th scope="col">Count</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<th scope="row">Reference photographs</th>
+<td>476,355</td>
+</tr>
+
+<tr>
+<th scope="row">Training photographs</th>
+<td>285,616</td>
+</tr>
+
+<tr>
+<th scope="row">Validation photographs</th>
+<td>95,469</td>
+</tr>
+
+<tr>
+<th scope="row">Test photographs</th>
+<td>95,270</td>
+</tr>
+
+<tr>
+<th scope="row">Named species</th>
+<td>877</td>
+</tr>
+
+<tr>
+<th scope="row">Species classifier outputs</th>
+<td>878</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<table class="result-table">
+
+<thead>
+
+<tr>
+<th scope="col">Named species on each list</th>
+<th scope="col">Count</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<th scope="row">East</th>
+<td>453</td>
+</tr>
+
+<tr>
+<th scope="row">West</th>
+<td>595</td>
+</tr>
+
+<tr>
+<th scope="row">Central</th>
+<td>550</td>
+</tr>
+
+<tr>
+<th scope="row">Britain to Poland</th>
+<td>402</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<table class="result-table">
+
+<thead>
+
+<tr>
+<th scope="col">Evaluation metric</th>
+<th scope="col">Result</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<th scope="row">Unmasked top-1 accuracy</th>
+<td>88.5%</td>
+</tr>
+
+<tr>
+<th scope="row">Unmasked top-3 accuracy</th>
+<td>95.7%</td>
+</tr>
+
+<tr>
+<th scope="row">Unmasked top-5 accuracy</th>
+<td>97.0%</td>
+</tr>
+
+<tr>
+<th scope="row">Unmasked named-species precision</th>
+<td>95.0%</td>
+</tr>
+
+<tr>
+<th scope="row">
+Expected calibration error
+</th>
+<td>0.061 → 0.009</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="table-scroll">
+
+<table class="result-table region-results">
+
+<thead>
+
+<tr>
+<th scope="col">Region</th>
+<th scope="col">Gain, top-1 to top-5</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<th scope="row">East</th>
+<td>+6.8 pts</td>
+</tr>
+
+<tr>
+<th scope="row">West</th>
+<td>+7.3 pts</td>
+</tr>
+
+<tr>
+<th scope="row">Central</th>
+<td>+7.0 pts</td>
+</tr>
+
+<tr>
+<th scope="row">Britain to Poland</th>
+<td>+8.3 pts</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p>
+
+The unmasked figures rank all 878 classes
+together. A device uses the regional list,
+so the regional table above is the closer
+description of identification in a given
+place. These results refer to held-out
+photograph labels. They are distinct from
+the evaluation of recorded feeder visits.
+
+</p>
+
+</details>
+
+<details>
+
+<summary>
+How I selected the identification threshold
+</summary>
+
+<p>
+
+Each regional setting has its own
+identification threshold. I chose those
+thresholds on the validation photographs,
+targeting 95% precision among predictions
+receiving a species name.
+
+</p>
+
+<p>
+
+A threshold is not itself a statement that
+every accepted prediction is 95% certain.
+The 95% figure describes the observed
+precision across the complete set of
+predictions accepted by the rule.
+
+</p>
+
+<p>
+
+The test photographs were then used to
+assess the selected operating points.
+
+</p>
+
+</details>
+
+<details>
+
+<summary>
+Initial photograph evaluation
+</summary>
+
+<p>
+
+Before the four-region model, I evaluated
+an Eastern classifier of 157 named species
+on 8,786 test photographs. When that model
+assigned a bird a species name, it was
+correct 95.0% of the time. Top-1 accuracy
+was 94.3%, and top-3 accuracy was 98.2%.
+
+</p>
 
 <table class="result-table">
 
@@ -4104,6 +4475,11 @@ Expected calibration error
 <td>0.089 → 0.008</td>
 </tr>
 
+<tr>
+<th scope="row">Identification threshold</th>
+<td>0.47</td>
+</tr>
+
 </tbody>
 
 </table>
@@ -4112,45 +4488,7 @@ Expected calibration error
 
 These results refer to the initial
 photograph models and their reference
-dataset labels. They are distinct from
-the evaluation of recorded feeder visits
-and from the four-region model trained
-afterward.
-
-</p>
-
-</details>
-
-<details>
-
-<summary>
-How I selected the identification threshold
-</summary>
-
-<p>
-
-I selected the species-identification threshold
-using the validation data, targeting 95%
-precision among predictions receiving
-a species name.
-
-</p>
-
-<p>
-
-The resulting threshold for the original
-photograph model was 0.47. This does not
-mean that a 47% prediction is itself
-95% certain. The 95% figure describes
-the observed precision across the complete
-set of predictions accepted by the rule.
-
-</p>
-
-<p>
-
-The test data were subsequently used
-to assess the selected operating point.
+dataset labels.
 
 </p>
 
