@@ -1295,11 +1295,12 @@ border: 1px solid var(--rule);
 background: var(--paper);
 color: var(--body);
 
-padding: 12px;
+padding: 12px 8px;
 border-radius: 7px;
 
 font-size: 0.85rem;
 font-weight: 550;
+line-height: 1.25;
 
 }
 
@@ -1311,60 +1312,35 @@ color: white;
 
 }
 
-.profile-count {
+.profile-name {
 
-display: flex;
-align-items: baseline;
-flex-wrap: wrap;
-gap: 14px;
-
-margin-top: 25px;
-margin-bottom: 18px;
+margin-top: 8px;
 
 }
 
-.profile-count strong {
+.profile-name strong {
 
+display: block;
 font-family: var(--serif);
-font-size: 4.65rem;
+font-size: clamp(1.85rem, 4vw, 2.55rem);
 font-weight: 500;
-line-height: 1;
-letter-spacing: -0.05em;
+line-height: 1.12;
+letter-spacing: -0.03em;
 
 }
 
-.profile-count span {
+.profile-name em {
 
+display: block;
+margin-top: 8px;
 color: var(--muted);
-font-size: 0.94rem;
-
-}
-
-.profile-track {
-
-width: 100%;
-height: 9px;
-
-overflow: hidden;
-background: var(--paper-alt);
-border-radius: 10px;
-
-}
-
-.profile-fill {
-
-width: 100%;
-height: 100%;
-
-background: var(--green);
-border-radius: 10px;
-
-transition: width 350ms ease;
+font-family: var(--serif);
+font-size: 1.02rem;
 
 }
 
 .profile-description {
-margin-top: 26px;
+margin-top: 18px;
 }
 
 .profile-description p {
@@ -1391,6 +1367,117 @@ border-radius: 5px;
 
 font-size: 0.79rem;
 
+}
+
+.region-maps-lead {
+margin: 46px 0 18px;
+}
+
+.region-maps {
+display: grid;
+grid-template-columns: 1.45fr 0.9fr;
+gap: 28px 36px;
+align-items: start;
+margin: 0 0 8px;
+}
+
+.region-map-wrap {
+margin: 0;
+}
+
+.europe-map {
+overflow: hidden;
+}
+
+.region-map-wrap > .small {
+margin-bottom: 16px;
+}
+
+.region-map {
+display: block;
+width: 100%;
+height: auto;
+}
+
+.region-state {
+stroke: var(--paper);
+stroke-width: 1.1;
+cursor: pointer;
+}
+
+.region-state[data-region="east"] { fill: #c5d4c3; }
+.region-state[data-region="central"] { fill: #e4d2ae; }
+.region-state[data-region="west"] { fill: #c5d3e0; }
+.region-state[data-region="europe"] { fill: #e0c4b8; }
+
+.region-state.is-active[data-region="east"] { fill: #7fa184; }
+.region-state.is-active[data-region="central"] { fill: #c4a46a; }
+.region-state.is-active[data-region="west"] { fill: #7f9bb3; }
+.region-state.is-active[data-region="europe"] { fill: #b7836c; }
+
+.region-context {
+fill: #ddd8cb;
+stroke: #f3f0e6;
+stroke-width: 1;
+pointer-events: none;
+}
+
+.region-state:focus {
+outline: none;
+stroke: var(--ink);
+stroke-width: 1.8;
+}
+
+html[data-theme="dark"] .region-state[data-region="east"] { fill: #3d5c48; }
+html[data-theme="dark"] .region-state[data-region="central"] { fill: #6a5840; }
+html[data-theme="dark"] .region-state[data-region="west"] { fill: #3d5364; }
+html[data-theme="dark"] .region-state[data-region="europe"] { fill: #6a4e44; }
+
+html[data-theme="dark"] .region-state.is-active[data-region="east"] { fill: #8fbf98; }
+html[data-theme="dark"] .region-state.is-active[data-region="central"] { fill: #d4b483; }
+html[data-theme="dark"] .region-state.is-active[data-region="west"] { fill: #9bb6cc; }
+html[data-theme="dark"] .region-state.is-active[data-region="europe"] { fill: #d4a08c; }
+
+html[data-theme="dark"] .region-context {
+fill: #31483f;
+stroke: #192e27;
+}
+
+.region-map-legend {
+display: flex;
+flex-wrap: wrap;
+gap: 10px 22px;
+margin: 14px 0 0;
+padding: 0;
+list-style: none;
+color: var(--muted);
+font-size: 0.86rem;
+}
+
+.region-map-legend li {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.swatch {
+width: 12px;
+height: 12px;
+border-radius: 3px;
+display: inline-block;
+}
+
+.swatch.east { background: #7fa184; }
+.swatch.central { background: #c4a46a; }
+.swatch.west { background: #7f9bb3; }
+.swatch.europe { background: #b7836c; }
+.swatch.context { background: #ddd8cb; box-shadow: inset 0 0 0 1px #cfc8b8; }
+html[data-theme="dark"] .swatch.context { background: #31483f; box-shadow: inset 0 0 0 1px #4a6358; }
+
+.profile-count-line {
+margin: 4px 0 0;
+color: var(--muted);
+font-size: 0.94rem;
 }
 
 /* ==========================================
@@ -1538,6 +1625,10 @@ gap: 17px;
 
 .split {
 gap: 35px;
+}
+
+.region-maps {
+grid-template-columns: 1fr;
 }
 
 .notebook {
@@ -2189,32 +2280,26 @@ From one recording
 </span>
 
 <h3>
-Seven visits from Blue Jays
+One Example from the Deck
 </h3>
 
 <p>
 
-In one of my feeder recordings,
-Little Sparrow identified seven visits
+In one feeder recording,
+Little Sparrow logged seven visits
 from Blue Jays, six from White-breasted
 Nuthatches, and five from Northern Cardinals.
-
-</p>
-
-<p>
-
-The cardinals, however, spent considerably
-more time at the feeder than the jays did.
+A squirrel came twice. The microphone also
+named a Ruby-throated Hummingbird, heard
+nearby and kept off the visit list.
 
 </p>
 
 <div class="field-note">
 
-At 7 minutes and 33 seconds, another bird
-appeared for 1.8 seconds. Little Sparrow
-registered four looks at it, but didn't
-settle on a species. It still has a place
-in the notebook.
+One bird stayed for 1.8 seconds and was
+left unnamed. That visit is still in
+the record.
 
 </div>
 
@@ -3237,7 +3322,7 @@ MULTI-REGION EXPANSION
 <div class="intro">
 
 <span class="eyebrow">
-05 / Geography and habitat
+05 / Geography
 </span>
 
 <h2>
@@ -3246,15 +3331,6 @@ where you are.
 </h2>
 
 <p class="lead">
-
-One of the more enjoyable realizations
-I had while developing Little Sparrow
-was that I could include considerably
-more birds than I had originally intended.
-
-</p>
-
-<p>
 
 I initially concentrated on birds found in
 the eastern United States. As I worked
@@ -3288,16 +3364,123 @@ is likely to encounter.
 
 </div>
 
+<p class="small region-maps-lead">
+Choose a state, or a country from Britain to Poland,
+to see the birds of that region.
+</p>
+
+<div class="region-maps">
+
+<div class="region-map-wrap">
+
+<p class="small">United States</p>
+
+<svg class="region-map" id="regionMap" viewBox="0 0 960 604" role="group" aria-label="Map of the lower 48 states, colored by region">
+<path class="region-state" data-region="east" data-state="AL" d="M648.7 379.1 L680.8 376.2 L686.2 395.4 L694.0 423.5 L696.9 429.5 L699.4 432.9 L698.8 435.2 L701.2 436.3 L698.3 439.5 L698.7 442.4 L697.5 446.4 L700.1 453.0 L699.5 459.1 L702.3 465.0 L692.8 466.2 L652.4 470.2 L652.0 473.3 L656.7 477.2 L656.3 481.0 L658.0 482.7 L655.4 486.3 L652.8 487.3 L647.6 484.0 L646.6 478.5 L645.0 478.0 L643.6 482.3 L643.3 486.5 L638.2 485.8 L634.0 451.3 L634.8 407.8 L635.4 382.7 L633.3 380.5 L648.7 379.1 Z" tabindex="0" role="button" aria-label="Alabama, Eastern United States"><title>Alabama</title></path>
+<path class="region-state" data-region="west" data-state="AZ" d="M257.5 324.6 L239.7 452.6 L201.1 446.9 L180.3 434.8 L135.4 408.2 L138.2 403.5 L142.0 403.4 L143.4 401.7 L143.2 397.3 L140.7 396.7 L141.1 388.1 L145.5 385.7 L146.6 382.5 L147.0 377.1 L150.0 373.6 L153.1 372.7 L155.9 370.2 L152.9 366.3 L151.6 359.9 L149.4 355.6 L149.9 352.8 L151.6 350.0 L152.1 345.7 L151.4 341.1 L153.0 327.8 L159.7 328.2 L161.3 331.3 L163.1 331.6 L165.6 328.1 L169.1 310.1 L231.7 320.8 L257.5 324.6 Z" tabindex="0" role="button" aria-label="Arizona, Western United States"><title>Arizona</title></path>
+<path class="region-state" data-region="central" data-state="AR" d="M517.7 351.8 L595.5 348.9 L597.3 353.2 L594.7 356.1 L592.1 360.5 L603.8 359.8 L603.5 364.1 L600.9 365.5 L600.5 369.0 L597.3 373.0 L598.0 378.4 L596.4 382.5 L594.7 383.3 L595.9 385.2 L593.1 387.1 L592.0 391.1 L590.1 392.2 L590.7 396.6 L587.4 398.1 L587.6 399.6 L583.9 403.5 L585.2 406.0 L582.0 409.8 L579.4 416.9 L582.8 419.7 L581.3 421.7 L582.6 426.3 L581.3 429.5 L535.2 430.9 L527.1 431.1 L526.8 419.0 L524.2 418.0 L520.5 419.2 L518.5 417.1 L518.9 377.0 L515.1 351.8 L517.7 351.8 Z" tabindex="0" role="button" aria-label="Arkansas, Central United States and Texas"><title>Arkansas</title></path>
+<path class="region-state" data-region="west" data-state="CA" d="M41.8 161.7 L55.5 165.5 L77.0 171.8 L93.7 176.3 L83.9 214.5 L76.6 242.5 L93.5 267.8 L109.8 292.4 L123.0 312.2 L132.6 326.7 L149.9 352.8 L149.4 355.6 L151.6 359.9 L152.9 366.3 L155.9 370.2 L153.1 372.7 L150.0 373.6 L147.0 377.1 L146.6 382.5 L145.5 385.7 L141.1 388.1 L140.7 396.7 L143.2 397.3 L143.4 401.7 L142.0 403.4 L138.2 403.5 L113.2 400.5 L92.8 398.1 L91.2 394.7 L92.1 390.0 L92.0 384.2 L90.3 379.7 L85.8 373.1 L79.7 366.4 L78.0 367.4 L75.4 365.9 L76.3 363.8 L74.2 358.5 L69.7 358.5 L63.0 353.3 L62.6 350.4 L58.4 345.9 L52.7 344.5 L48.3 341.9 L42.2 340.9 L39.8 337.2 L42.1 331.2 L41.3 329.9 L43.2 325.8 L39.4 321.3 L40.4 316.8 L38.7 316.0 L36.9 311.4 L35.1 310.0 L34.9 307.4 L30.6 296.5 L28.2 292.9 L29.5 285.6 L30.7 286.6 L33.1 282.7 L31.7 278.2 L28.6 277.8 L25.6 273.2 L25.0 270.1 L26.0 267.5 L25.1 263.4 L26.7 257.7 L29.9 258.6 L30.9 250.1 L29.2 250.6 L27.8 254.5 L24.2 254.3 L21.1 250.2 L22.0 244.8 L20.6 240.0 L17.9 236.5 L16.9 233.0 L13.7 225.9 L15.0 224.5 L14.9 216.5 L17.1 212.7 L17.5 206.2 L15.1 198.9 L12.0 194.3 L12.4 190.1 L19.4 181.8 L21.2 178.8 L21.2 176.1 L24.7 170.0 L25.2 163.6 L23.9 161.6 L26.0 157.1 L41.8 161.7 Z" tabindex="0" role="button" aria-label="California, Western United States"><title>California</title></path>
+<path class="region-state" data-region="west" data-state="CO" d="M288.9 236.5 L325.7 240.9 L354.0 243.4 L387.7 245.9 L386.3 268.8 L382.1 337.3 L365.0 336.0 L341.1 334.2 L296.1 329.6 L286.3 328.4 L257.5 324.6 L261.1 298.2 L261.2 295.7 L263.9 276.5 L269.9 234.2 L288.9 236.5 Z" tabindex="0" role="button" aria-label="Colorado, Western United States"><title>Colorado</title></path>
+<path class="region-state" data-region="east" data-state="CT" d="M869.3 179.6 L889.7 174.8 L889.8 175.2 L893.2 188.2 L892.8 190.5 L891.2 190.5 L884.5 194.1 L875.9 195.7 L872.9 199.7 L869.2 201.6 L865.2 205.3 L863.4 203.0 L866.8 199.6 L865.2 198.1 L862.3 181.1 L869.3 179.6 Z" tabindex="0" role="button" aria-label="Connecticut, Eastern United States"><title>Connecticut</title></path>
+<path class="region-state" data-region="east" data-state="DE" d="M841.9 238.3 L841.0 241.4 L839.5 243.2 L840.7 246.7 L843.9 249.4 L845.7 254.8 L850.7 259.7 L852.4 259.6 L854.9 267.1 L843.7 269.3 L836.1 241.5 L838.4 238.5 L841.9 238.3 Z" tabindex="0" role="button" aria-label="Delaware, Eastern United States"><title>Delaware</title></path>
+<path class="region-state" data-region="east" data-state="DC" d="M818.3 262.2 L820.9 264.0 L819.1 266.8 L817.2 263.9 L818.3 262.2 Z" tabindex="0" role="button" aria-label="District of Columbia, Eastern United States"><title>District of Columbia</title></path>
+<path class="region-state" data-region="east" data-state="FL" d="M692.8 466.2 L702.3 465.0 L705.7 471.2 L732.2 469.4 L757.1 467.7 L758.8 472.4 L761.1 471.9 L761.3 467.2 L759.9 463.2 L761.4 461.2 L766.1 462.4 L771.5 462.4 L774.2 471.9 L778.3 482.5 L786.2 495.9 L797.4 509.7 L796.3 511.1 L797.9 518.1 L802.9 525.4 L811.3 540.3 L813.3 545.1 L814.1 550.2 L815.0 568.9 L813.2 569.6 L812.1 575.6 L813.1 577.3 L809.8 582.0 L808.1 581.3 L804.6 583.6 L798.2 585.7 L796.0 583.7 L796.3 580.1 L790.2 571.0 L786.4 569.8 L783.5 571.6 L780.2 566.5 L778.8 562.1 L773.9 557.7 L772.4 554.6 L772.4 549.7 L769.9 549.2 L770.9 551.9 L768.9 553.0 L760.8 541.8 L757.9 539.1 L762.6 529.4 L758.7 530.4 L756.5 533.6 L753.3 529.6 L755.0 516.8 L754.3 506.6 L751.5 504.5 L750.3 501.3 L746.5 501.0 L741.3 496.2 L737.5 494.5 L736.9 491.2 L734.2 490.3 L731.7 486.9 L723.7 482.9 L717.3 484.8 L718.1 488.3 L715.9 487.9 L708.3 493.1 L699.7 495.0 L699.6 492.6 L697.3 489.8 L686.4 484.3 L678.9 482.2 L672.4 482.1 L667.0 483.1 L655.4 486.3 L658.0 482.7 L656.3 481.0 L656.7 477.2 L652.0 473.3 L652.4 470.2 L692.8 466.2 Z" tabindex="0" role="button" aria-label="Florida, Eastern United States"><title>Florida</title></path>
+<path class="region-state" data-region="east" data-state="GA" d="M726.3 370.2 L723.1 375.6 L723.1 378.0 L729.9 382.0 L731.7 381.3 L735.2 385.9 L736.2 388.4 L739.8 392.7 L744.4 394.9 L747.5 398.8 L753.0 401.9 L753.2 404.5 L757.1 408.2 L762.6 410.9 L764.4 414.4 L765.4 419.2 L768.2 420.4 L772.1 425.9 L772.8 429.7 L777.5 431.0 L774.0 439.4 L773.8 443.4 L772.4 447.2 L772.7 450.8 L770.9 452.7 L771.5 462.4 L766.1 462.4 L761.4 461.2 L759.9 463.2 L761.3 467.2 L761.1 471.9 L758.8 472.4 L757.1 467.7 L732.2 469.4 L705.7 471.2 L702.3 465.0 L699.5 459.1 L700.1 453.0 L697.5 446.4 L698.7 442.4 L698.3 439.5 L701.2 436.3 L698.8 435.2 L699.4 432.9 L696.9 429.5 L694.0 423.5 L686.2 395.4 L680.8 376.2 L704.3 373.4 L717.1 371.8 L726.3 370.2 Z" tabindex="0" role="button" aria-label="Georgia, Eastern United States"><title>Georgia</title></path>
+<path class="region-state" data-region="west" data-state="ID" d="M191.1 36.6 L186.3 59.0 L189.8 66.2 L188.6 72.2 L191.0 75.5 L193.8 77.1 L193.8 78.7 L198.3 85.8 L198.5 88.3 L202.0 91.4 L201.9 92.9 L206.4 93.7 L202.6 101.5 L201.1 106.6 L202.1 110.3 L198.8 112.2 L199.4 114.7 L198.2 117.0 L201.0 120.0 L205.5 117.7 L207.5 115.5 L209.9 118.3 L209.1 120.0 L209.8 124.6 L211.5 129.6 L213.1 131.5 L212.3 135.8 L213.7 137.9 L217.0 138.8 L217.7 146.4 L219.3 147.9 L221.4 146.1 L226.3 147.1 L230.3 145.8 L232.3 147.3 L236.2 146.9 L236.7 148.3 L240.1 148.0 L244.5 143.9 L246.4 148.2 L248.9 151.0 L240.0 206.6 L221.6 203.7 L190.7 198.1 L142.0 187.8 L151.1 147.2 L154.8 140.4 L153.9 138.3 L151.0 137.2 L150.6 133.9 L155.5 126.8 L157.3 126.4 L159.7 123.5 L159.9 121.4 L162.3 119.1 L164.0 115.4 L168.7 109.6 L168.1 106.3 L164.8 103.9 L163.5 99.7 L164.3 95.8 L163.2 91.5 L163.8 89.8 L170.4 60.4 L176.6 33.4 L191.1 36.6 Z" tabindex="0" role="button" aria-label="Idaho, Western United States"><title>Idaho</title></path>
+<path class="region-state" data-region="east" data-state="IL" d="M579.0 212.4 L609.6 210.7 L625.9 209.4 L625.7 213.8 L628.7 218.6 L632.1 226.7 L636.8 280.4 L635.3 284.7 L637.9 289.4 L638.5 293.3 L636.6 296.8 L636.3 299.8 L633.6 304.9 L631.6 305.5 L632.3 308.3 L631.1 309.5 L630.4 315.0 L631.1 316.4 L629.1 319.9 L631.1 323.7 L624.0 326.4 L623.5 328.9 L625.4 331.7 L623.3 333.8 L616.5 330.8 L614.4 331.2 L612.0 335.4 L613.0 336.6 L610.1 336.5 L605.7 330.3 L607.0 328.7 L605.3 324.4 L605.0 320.9 L599.0 316.5 L597.1 317.1 L595.0 314.2 L589.5 309.9 L589.4 306.3 L592.0 300.2 L591.4 298.1 L592.9 295.3 L590.3 293.8 L586.5 293.0 L584.6 295.3 L583.2 294.0 L581.6 286.5 L575.6 282.0 L570.0 276.4 L567.5 269.5 L567.1 264.9 L568.4 261.6 L568.5 257.4 L573.1 254.7 L573.4 251.2 L575.5 248.8 L575.6 244.8 L572.6 241.7 L573.5 237.6 L580.0 236.2 L585.1 233.0 L585.4 229.5 L587.5 227.8 L587.9 223.4 L587.3 220.6 L583.4 218.6 L582.8 216.3 L579.0 212.4 Z" tabindex="0" role="button" aria-label="Illinois, Eastern United States"><title>Illinois</title></path>
+<path class="region-state" data-region="east" data-state="IN" d="M657.6 223.1 L677.2 220.9 L677.4 222.4 L680.7 249.4 L684.2 281.2 L683.0 282.3 L685.1 288.3 L682.1 288.8 L679.1 291.3 L674.5 290.8 L675.2 295.3 L672.5 297.5 L671.6 300.5 L668.7 301.9 L667.7 307.8 L665.8 309.5 L661.6 307.8 L660.7 305.3 L657.2 308.5 L657.7 311.0 L653.8 312.2 L652.5 310.1 L648.2 312.8 L647.0 315.3 L642.3 312.3 L640.0 313.3 L638.3 311.8 L637.0 313.6 L632.6 314.2 L631.1 316.4 L630.4 315.0 L631.1 309.5 L632.3 308.3 L631.6 305.5 L633.6 304.9 L636.3 299.8 L636.6 296.8 L638.5 293.3 L637.9 289.4 L635.3 284.7 L636.8 280.4 L632.1 226.7 L633.9 228.1 L639.0 227.6 L643.7 224.5 L657.6 223.1 Z" tabindex="0" role="button" aria-label="Indiana, Eastern United States"><title>Indiana</title></path>
+<path class="region-state" data-region="central" data-state="IA" d="M565.8 190.5 L568.3 190.3 L568.6 193.7 L571.2 195.8 L569.3 198.6 L570.1 203.7 L571.6 207.3 L577.6 209.6 L579.0 212.4 L582.8 216.3 L583.4 218.6 L587.3 220.6 L587.9 223.4 L587.5 227.8 L585.4 229.5 L585.1 233.0 L580.0 236.2 L573.5 237.6 L572.6 241.7 L575.6 244.8 L575.5 248.8 L573.4 251.2 L573.1 254.7 L568.5 257.4 L568.4 261.6 L566.5 260.9 L562.9 256.4 L561.1 256.6 L536.9 258.1 L513.5 258.9 L494.1 258.7 L492.2 255.7 L493.1 249.8 L491.4 244.7 L491.5 238.9 L488.6 236.9 L488.1 233.8 L489.1 231.1 L488.0 227.1 L485.8 225.6 L482.8 215.3 L479.7 210.3 L481.2 207.0 L481.8 202.5 L483.0 200.9 L481.0 198.6 L481.5 194.6 L480.7 192.8 L482.8 192.3 L565.8 190.5 Z" tabindex="0" role="button" aria-label="Iowa, Central United States and Texas"><title>Iowa</title></path>
+<path class="region-state" data-region="central" data-state="KS" d="M388.8 268.9 L502.1 272.0 L503.8 274.1 L509.4 275.8 L505.6 282.5 L507.8 284.7 L510.6 290.1 L514.3 291.2 L514.9 340.4 L417.0 339.1 L382.1 337.3 L386.3 268.8 L388.8 268.9 Z" tabindex="0" role="button" aria-label="Kansas, Central United States and Texas"><title>Kansas</title></path>
+<path class="region-state" data-region="east" data-state="KY" d="M700.9 286.8 L705.2 289.4 L707.8 287.4 L714.6 288.3 L716.2 285.8 L718.5 284.7 L719.8 288.4 L721.9 288.8 L724.7 291.5 L725.2 298.4 L727.9 302.4 L731.2 305.4 L732.4 307.9 L736.2 310.0 L738.5 310.0 L732.7 317.1 L726.7 321.3 L726.9 323.1 L724.5 324.9 L724.6 326.9 L721.3 328.3 L720.5 330.9 L711.3 335.4 L711.1 335.8 L695.8 337.5 L682.4 338.3 L678.9 338.9 L659.0 340.1 L636.5 342.7 L632.5 342.1 L633.2 346.2 L610.8 347.6 L608.7 348.0 L609.4 345.1 L612.2 345.9 L613.0 336.6 L612.0 335.4 L614.4 331.2 L616.5 330.8 L623.3 333.8 L625.4 331.7 L623.5 328.9 L624.0 326.4 L631.1 323.7 L629.1 319.9 L631.1 316.4 L632.6 314.2 L637.0 313.6 L638.3 311.8 L640.0 313.3 L642.3 312.3 L647.0 315.3 L648.2 312.8 L652.5 310.1 L653.8 312.2 L657.7 311.0 L657.2 308.5 L660.7 305.3 L661.6 307.8 L665.8 309.5 L667.7 307.8 L668.7 301.9 L671.6 300.5 L672.5 297.5 L675.2 295.3 L674.5 290.8 L679.1 291.3 L682.1 288.8 L685.1 288.3 L683.0 282.3 L684.2 281.2 L690.8 280.4 L694.9 284.6 L695.4 286.6 L700.9 286.8 Z" tabindex="0" role="button" aria-label="Kentucky, Eastern United States"><title>Kentucky</title></path>
+<path class="region-state" data-region="central" data-state="LA" d="M535.2 430.9 L581.3 429.5 L583.2 432.1 L581.9 433.1 L581.9 437.7 L584.9 440.5 L585.6 447.1 L583.6 452.5 L579.3 456.0 L578.4 461.1 L576.5 460.7 L576.5 469.0 L574.2 469.4 L575.8 473.8 L574.5 475.5 L611.0 473.4 L609.6 481.0 L613.1 485.8 L614.1 489.4 L616.6 491.6 L611.0 495.1 L610.7 497.3 L615.5 498.5 L617.3 494.8 L621.6 498.1 L621.5 501.0 L619.2 502.4 L614.8 501.6 L615.5 503.6 L614.2 506.9 L618.1 509.5 L624.2 510.0 L626.6 513.2 L628.4 513.5 L625.5 517.6 L622.0 517.1 L618.8 513.3 L611.4 511.7 L611.2 507.9 L607.7 509.3 L608.1 512.5 L606.7 515.6 L604.1 516.3 L602.0 513.0 L597.5 513.2 L596.0 516.7 L593.1 517.9 L589.7 516.0 L587.1 515.9 L584.3 510.4 L579.8 508.2 L578.1 508.6 L576.1 504.0 L571.0 504.8 L570.8 502.0 L565.8 504.9 L566.6 507.0 L562.8 509.1 L556.7 508.4 L549.6 505.5 L544.6 504.3 L534.0 505.7 L532.6 506.6 L530.9 504.4 L535.3 496.2 L533.7 491.9 L535.0 489.5 L534.3 486.5 L536.2 484.1 L538.0 478.2 L537.6 473.3 L532.1 464.3 L531.9 459.3 L527.6 454.4 L527.1 431.1 L535.2 430.9 Z" tabindex="0" role="button" aria-label="Louisiana, Central United States and Texas"><title>Louisiana</title></path>
+<path class="region-state" data-region="east" data-state="ME" d="M901.2 147.4 L898.8 146.3 L898.5 144.1 L895.3 142.3 L886.5 113.7 L882.0 99.8 L887.8 95.0 L886.3 93.7 L887.9 89.7 L890.0 87.4 L889.2 86.3 L891.0 83.6 L889.2 79.9 L889.1 73.8 L890.9 71.3 L890.1 64.9 L896.9 45.1 L899.8 45.0 L901.1 49.0 L903.5 49.8 L907.6 46.0 L910.5 45.2 L912.2 43.0 L917.4 45.2 L920.6 47.2 L928.2 71.4 L929.7 77.3 L935.4 77.3 L935.4 80.0 L937.4 81.9 L937.0 84.4 L940.2 87.0 L942.8 85.4 L948.0 92.3 L945.9 96.7 L943.6 96.0 L942.9 98.8 L940.5 98.9 L940.9 101.0 L937.9 101.6 L934.8 107.7 L932.7 104.8 L931.0 105.0 L932.8 108.3 L929.8 111.0 L928.1 108.5 L926.8 110.4 L922.9 111.6 L921.8 108.4 L919.7 109.8 L920.8 112.0 L919.9 117.4 L920.7 118.6 L918.6 122.0 L915.4 121.9 L914.5 125.2 L912.2 126.2 L910.9 129.0 L908.3 129.2 L907.0 127.0 L904.5 131.9 L906.1 134.0 L903.8 135.5 L904.2 137.6 L901.9 141.0 L901.2 147.4 Z" tabindex="0" role="button" aria-label="Maine, Eastern United States"><title>Maine</title></path>
+<path class="region-state" data-region="east" data-state="MD" d="M841.0 281.8 L840.6 281.9 L840.1 282.0 L841.0 281.8 Z M773.6 253.7 L836.1 241.5 L843.7 269.3 L854.9 267.1 L853.6 277.3 L851.0 278.2 L846.6 280.6 L843.1 282.4 L842.4 278.7 L840.7 277.5 L842.3 275.5 L838.9 272.4 L838.4 274.2 L834.7 274.6 L832.7 270.8 L833.8 270.5 L832.8 265.3 L833.4 262.9 L830.5 256.1 L831.4 251.6 L834.2 250.2 L833.7 245.9 L831.7 246.8 L832.1 249.0 L828.2 252.8 L827.4 255.6 L828.5 262.2 L827.5 265.6 L829.3 270.6 L832.3 273.7 L832.6 276.4 L834.5 278.8 L834.2 280.8 L829.5 278.1 L823.4 277.5 L821.0 274.4 L818.2 277.1 L816.5 274.6 L818.3 270.7 L819.1 266.8 L820.9 264.0 L818.3 262.2 L817.2 263.9 L814.5 262.2 L810.7 261.8 L810.1 258.5 L807.8 257.0 L805.2 257.2 L802.0 251.3 L799.1 251.9 L795.8 250.3 L794.6 252.3 L791.8 252.7 L791.6 255.3 L786.3 254.7 L783.5 258.6 L781.1 258.3 L778.4 262.7 L775.4 265.4 L773.6 253.7 Z" tabindex="0" role="button" aria-label="Maryland, Eastern United States"><title>Maryland</title></path>
+<path class="region-state" data-region="east" data-state="MA" d="M898.8 152.0 L900.5 152.0 L902.1 155.6 L902.3 159.0 L900.5 162.5 L901.3 165.9 L905.0 165.5 L908.0 168.4 L908.4 171.2 L910.4 171.5 L911.3 174.0 L916.4 174.9 L921.0 171.4 L920.7 174.7 L913.8 179.5 L910.9 180.4 L908.7 178.8 L906.2 180.1 L906.5 181.7 L903.8 183.5 L901.5 179.9 L900.8 179.2 L898.7 178.1 L896.5 173.2 L894.1 173.8 L889.8 175.2 L889.7 174.8 L869.3 179.6 L862.3 181.1 L861.7 180.3 L862.1 164.8 L875.1 161.9 L893.9 157.9 L895.1 155.3 L898.8 152.0 Z" tabindex="0" role="button" aria-label="Massachusetts, Eastern United States"><title>Massachusetts</title></path>
+<path class="region-state" data-region="east" data-state="MI" d="M699.8 218.7 L677.4 222.4 L677.2 220.9 L657.6 223.1 L643.7 224.5 L646.8 221.2 L648.5 215.9 L650.3 212.6 L651.4 208.1 L651.7 201.8 L650.6 195.1 L644.5 182.5 L645.5 177.4 L643.8 171.6 L646.9 165.1 L647.2 160.0 L646.3 157.3 L648.9 155.9 L648.8 152.2 L652.8 150.8 L655.5 146.4 L656.1 154.5 L657.8 154.7 L659.5 150.4 L658.8 143.5 L659.9 141.6 L664.1 140.0 L662.1 135.4 L664.5 131.0 L668.0 130.3 L672.3 132.4 L676.2 132.3 L678.5 135.3 L681.4 135.2 L686.7 137.5 L688.5 137.1 L691.8 141.6 L689.9 144.4 L692.5 147.5 L693.8 151.2 L693.9 159.7 L691.0 162.2 L690.7 166.6 L687.1 168.6 L685.6 174.1 L686.7 175.9 L690.8 177.3 L693.4 174.0 L696.2 167.8 L701.4 164.8 L704.4 166.1 L706.5 169.1 L709.5 178.2 L710.5 182.9 L713.1 188.3 L712.5 196.7 L710.0 198.3 L709.5 195.4 L707.8 196.5 L706.7 203.6 L703.7 206.6 L703.4 211.9 L699.8 216.8 L699.8 218.7 Z M655.6 132.6 L656.2 135.3 L654.2 136.0 L654.6 132.1 L655.6 132.6 Z M624.2 150.2 L621.5 148.1 L622.7 144.7 L619.0 144.6 L620.2 141.3 L620.0 137.4 L616.5 134.9 L614.4 132.3 L607.6 130.6 L605.6 131.5 L598.6 128.7 L582.2 125.2 L580.2 121.5 L577.3 120.3 L583.2 117.6 L585.7 114.7 L592.4 113.1 L596.6 109.5 L598.6 109.2 L600.2 106.7 L604.7 103.1 L606.9 100.0 L610.4 97.9 L614.0 99.2 L608.5 106.6 L607.2 109.0 L607.6 113.2 L610.4 109.8 L615.7 109.8 L620.1 111.7 L624.4 117.5 L626.5 118.4 L630.3 117.1 L631.4 118.3 L635.4 118.7 L643.2 112.7 L647.5 111.7 L653.3 111.4 L657.0 109.2 L659.9 108.7 L661.3 114.9 L664.4 115.4 L667.4 114.1 L668.8 115.4 L670.6 113.3 L675.1 112.1 L676.1 120.0 L678.6 123.0 L681.8 123.5 L681.8 121.2 L684.8 120.9 L686.8 123.0 L685.6 124.9 L676.9 124.5 L672.9 126.0 L668.1 123.8 L667.1 126.4 L668.0 128.5 L665.9 128.2 L662.7 125.5 L657.4 124.2 L654.8 124.4 L652.7 127.6 L648.6 128.8 L644.1 128.6 L642.4 130.0 L642.2 132.6 L637.5 135.1 L637.5 132.2 L635.3 131.7 L634.7 134.9 L631.1 135.4 L629.6 136.9 L627.7 142.4 L623.8 149.6 L624.2 150.2 Z M599.9 87.0 L596.3 90.1 L594.3 90.6 L594.3 88.3 L603.5 82.3 L602.0 86.1 L599.9 87.0 Z" tabindex="0" role="button" aria-label="Michigan, Eastern United States"><title>Michigan</title></path>
+<path class="region-state" data-region="central" data-state="MN" d="M552.2 118.4 L551.0 117.5 L547.9 119.5 L548.4 132.8 L547.5 134.2 L543.1 136.2 L539.6 141.2 L539.5 144.4 L541.3 144.6 L543.4 147.4 L541.7 150.9 L542.2 154.8 L541.3 163.1 L545.7 167.0 L549.1 167.3 L550.8 169.7 L555.9 172.0 L556.8 174.9 L561.6 178.6 L564.2 179.3 L567.5 184.1 L567.3 187.8 L568.3 190.3 L565.8 190.5 L482.8 192.3 L483.0 151.5 L479.4 148.9 L476.6 144.5 L481.0 139.8 L481.3 137.2 L480.8 128.1 L478.9 125.8 L477.7 120.8 L478.0 114.8 L477.4 113.8 L477.0 99.4 L474.1 91.7 L473.0 87.4 L472.6 78.3 L473.6 75.2 L471.7 68.1 L502.9 68.2 L502.8 59.6 L505.8 59.8 L507.8 61.5 L509.9 73.1 L511.5 74.4 L516.4 74.7 L517.0 75.8 L522.8 76.2 L523.6 78.6 L528.5 77.9 L528.5 76.9 L532.4 75.6 L535.8 76.0 L539.7 77.7 L540.9 80.0 L543.1 79.6 L545.4 84.6 L546.3 82.5 L550.1 81.3 L550.8 83.4 L555.4 84.7 L555.5 86.6 L557.8 88.1 L562.3 87.0 L565.0 84.7 L568.7 83.1 L570.2 86.4 L572.7 85.5 L575.8 86.1 L579.4 85.3 L583.7 87.9 L587.5 87.2 L587.3 88.4 L582.4 91.6 L575.4 94.2 L570.9 96.8 L564.6 102.9 L561.9 106.6 L557.7 110.9 L550.9 116.6 L552.2 118.4 Z" tabindex="0" role="button" aria-label="Minnesota, Central United States and Texas"><title>Minnesota</title></path>
+<path class="region-state" data-region="east" data-state="MS" d="M628.4 380.9 L633.3 380.5 L635.4 382.7 L634.8 407.8 L634.0 451.3 L638.2 485.8 L636.2 486.9 L631.4 486.8 L629.4 485.5 L624.8 486.8 L618.5 489.9 L616.6 491.6 L614.1 489.4 L613.1 485.8 L609.6 481.0 L611.0 473.4 L574.5 475.5 L575.8 473.8 L574.2 469.4 L576.5 469.0 L576.5 460.7 L578.4 461.1 L579.3 456.0 L583.6 452.5 L585.6 447.1 L584.9 440.5 L581.9 437.7 L581.9 433.1 L583.2 432.1 L581.3 429.5 L582.6 426.3 L581.3 421.7 L582.8 419.7 L579.4 416.9 L582.0 409.8 L585.2 406.0 L583.9 403.5 L587.6 399.6 L587.4 398.1 L590.7 396.6 L590.1 392.2 L592.0 391.1 L593.1 387.1 L595.9 385.2 L594.7 383.3 L628.4 380.9 Z" tabindex="0" role="button" aria-label="Mississippi, Eastern United States"><title>Mississippi</title></path>
+<path class="region-state" data-region="central" data-state="MO" d="M561.1 256.6 L562.9 256.4 L566.5 260.9 L568.4 261.6 L567.1 264.9 L567.5 269.5 L570.0 276.4 L575.6 282.0 L581.6 286.5 L583.2 294.0 L584.6 295.3 L586.5 293.0 L590.3 293.8 L592.9 295.3 L591.4 298.1 L592.0 300.2 L589.4 306.3 L589.5 309.9 L595.0 314.2 L597.1 317.1 L599.0 316.5 L605.0 320.9 L605.3 324.4 L607.0 328.7 L605.7 330.3 L610.1 336.5 L613.0 336.6 L612.2 345.9 L609.4 345.1 L608.7 348.0 L607.5 348.1 L606.5 348.2 L607.0 353.8 L603.8 359.8 L592.1 360.5 L594.7 356.1 L597.3 353.2 L595.5 348.9 L517.7 351.8 L515.1 351.8 L514.9 340.4 L514.3 291.2 L510.6 290.1 L507.8 284.7 L505.6 282.5 L509.4 275.8 L503.8 274.1 L502.1 272.0 L497.8 266.0 L494.1 258.7 L513.5 258.9 L536.9 258.1 L561.1 256.6 Z" tabindex="0" role="button" aria-label="Missouri, Central United States and Texas"><title>Missouri</title></path>
+<path class="region-state" data-region="west" data-state="MT" d="M369.4 63.1 L367.3 88.5 L363.6 131.6 L361.8 152.9 L361.6 152.9 L332.0 150.0 L281.8 143.9 L250.7 139.2 L248.9 151.0 L246.4 148.2 L244.5 143.9 L240.1 148.0 L236.7 148.3 L236.2 146.9 L232.3 147.3 L230.3 145.8 L226.3 147.1 L221.4 146.1 L219.3 147.9 L217.7 146.4 L217.0 138.8 L213.7 137.9 L212.3 135.8 L213.1 131.5 L211.5 129.6 L209.8 124.6 L209.1 120.0 L209.9 118.3 L207.5 115.5 L205.5 117.7 L201.0 120.0 L198.2 117.0 L199.4 114.7 L198.8 112.2 L202.1 110.3 L201.1 106.6 L202.6 101.5 L206.4 93.7 L201.9 92.9 L202.0 91.4 L198.5 88.3 L198.3 85.8 L193.8 78.7 L193.8 77.1 L191.0 75.5 L188.6 72.2 L189.8 66.2 L186.3 59.0 L191.1 36.6 L258.2 49.4 L288.6 53.9 L369.4 63.1 Z" tabindex="0" role="button" aria-label="Montana, Western United States"><title>Montana</title></path>
+<path class="region-state" data-region="central" data-state="NE" d="M369.8 199.0 L397.6 201.0 L449.0 203.2 L449.6 204.4 L457.9 208.7 L460.0 206.5 L462.3 207.0 L470.1 207.1 L478.7 211.5 L479.8 214.7 L482.8 215.3 L485.8 225.6 L488.0 227.1 L489.1 231.1 L488.1 233.8 L488.6 236.9 L491.5 238.9 L491.4 244.7 L493.1 249.8 L492.2 255.7 L494.1 258.7 L497.8 266.0 L502.1 272.0 L388.8 268.9 L386.3 268.8 L387.7 245.9 L354.0 243.4 L357.8 198.0 L369.8 199.0 Z" tabindex="0" role="button" aria-label="Nebraska, Central United States and Texas"><title>Nebraska</title></path>
+<path class="region-state" data-region="west" data-state="NV" d="M142.0 187.8 L190.7 198.1 L169.1 310.1 L165.6 328.1 L163.1 331.6 L161.3 331.3 L159.7 328.2 L153.0 327.8 L151.4 341.1 L152.1 345.7 L151.6 350.0 L149.9 352.8 L132.6 326.7 L123.0 312.2 L109.8 292.4 L93.5 267.8 L76.6 242.5 L83.9 214.5 L93.7 176.3 L114.8 181.7 L142.0 187.8 Z" tabindex="0" role="button" aria-label="Nevada, Western United States"><title>Nevada</title></path>
+<path class="region-state" data-region="east" data-state="NH" d="M882.0 99.8 L886.5 113.7 L895.3 142.3 L898.5 144.1 L898.8 146.3 L901.2 147.4 L900.5 152.0 L898.8 152.0 L895.1 155.3 L893.9 157.9 L875.1 161.9 L873.3 160.6 L872.7 157.3 L873.8 155.7 L872.8 152.6 L871.7 143.0 L873.3 138.0 L873.4 132.7 L874.3 130.5 L872.9 125.1 L877.5 121.7 L879.1 117.3 L876.7 114.1 L877.9 110.0 L877.2 107.9 L877.9 101.6 L881.6 101.3 L882.0 99.8 Z" tabindex="0" role="button" aria-label="New Hampshire, Eastern United States"><title>New Hampshire</title></path>
+<path class="region-state" data-region="east" data-state="NJ" d="M854.8 204.1 L861.0 206.0 L860.6 212.9 L858.2 215.0 L857.5 218.8 L862.5 219.4 L863.4 221.9 L864.2 234.3 L861.1 244.4 L858.2 247.7 L856.4 254.1 L854.0 250.8 L848.7 250.0 L841.6 246.5 L840.5 243.2 L840.3 242.8 L841.0 241.4 L841.9 238.3 L846.0 235.5 L845.9 233.7 L850.2 228.9 L850.6 226.8 L844.9 223.3 L844.0 220.6 L841.8 220.3 L841.0 217.8 L842.7 213.3 L840.8 211.3 L843.9 205.7 L844.3 203.1 L846.1 201.0 L854.8 204.1 Z" tabindex="0" role="button" aria-label="New Jersey, Eastern United States"><title>New Jersey</title></path>
+<path class="region-state" data-region="west" data-state="NM" d="M286.3 328.4 L296.1 329.6 L341.1 334.2 L365.0 336.0 L364.1 347.4 L363.5 347.3 L359.2 403.9 L357.0 426.9 L355.3 449.6 L287.9 443.3 L287.1 445.5 L289.0 448.4 L257.0 444.5 L255.7 454.8 L239.7 452.6 L257.5 324.6 L286.3 328.4 Z" tabindex="0" role="button" aria-label="New Mexico, Western United States"><title>New Mexico</title></path>
+<path class="region-state" data-region="east" data-state="NY" d="M848.7 115.1 L850.0 119.6 L850.1 123.9 L852.5 127.5 L853.1 131.9 L852.4 136.8 L855.2 142.5 L854.8 144.5 L858.2 147.5 L861.4 162.9 L862.1 164.8 L861.7 180.3 L862.3 181.1 L865.2 198.1 L866.8 199.6 L863.4 203.0 L865.2 205.3 L872.6 205.4 L873.7 203.7 L879.8 202.2 L882.7 200.7 L886.8 195.9 L887.8 198.4 L890.7 198.8 L885.5 203.6 L874.0 211.6 L868.8 213.9 L865.3 214.5 L862.9 216.2 L860.6 212.9 L861.0 206.0 L854.8 204.1 L846.1 201.0 L845.0 199.6 L842.5 200.0 L838.7 196.9 L838.3 193.6 L835.7 191.4 L834.5 191.8 L832.1 189.2 L759.9 203.4 L759.0 197.7 L758.9 197.3 L767.8 189.2 L768.8 185.8 L771.7 183.2 L769.7 179.6 L768.3 179.1 L766.2 173.1 L775.2 168.8 L783.6 167.4 L787.0 167.3 L791.1 169.1 L793.2 167.7 L800.2 166.4 L804.1 163.9 L807.7 159.0 L810.6 158.2 L809.4 152.1 L810.1 148.3 L806.0 146.6 L806.2 143.7 L811.7 138.5 L813.4 134.8 L819.3 125.7 L825.6 120.4 L836.3 118.5 L848.7 115.1 Z" tabindex="0" role="button" aria-label="New York, Eastern United States"><title>New York</title></path>
+<path class="region-state" data-region="east" data-state="NC" d="M759.4 329.3 L771.7 327.7 L785.6 325.4 L849.9 312.6 L853.9 321.1 L848.7 321.3 L848.3 322.6 L842.6 325.2 L841.9 326.6 L838.0 327.8 L838.6 329.4 L843.2 327.2 L844.1 328.1 L849.2 325.8 L851.4 327.6 L854.4 326.0 L856.7 331.1 L856.2 333.9 L854.1 334.6 L850.8 341.1 L844.9 342.6 L844.7 346.6 L848.0 349.9 L850.2 350.2 L847.7 357.2 L844.3 357.1 L838.7 358.9 L835.0 361.1 L829.6 366.6 L825.7 373.2 L824.4 380.8 L820.3 380.0 L814.0 382.7 L789.5 365.0 L769.0 368.1 L768.9 365.4 L765.5 362.0 L763.8 363.7 L763.3 361.4 L740.8 363.6 L736.0 365.2 L732.4 367.9 L726.3 370.2 L717.1 371.8 L704.3 373.4 L704.1 368.0 L707.7 367.0 L708.6 363.1 L712.6 359.2 L717.6 358.4 L721.5 354.4 L726.0 352.5 L729.3 346.9 L731.5 345.0 L732.3 347.2 L738.8 341.8 L742.1 342.2 L743.8 337.7 L746.9 336.1 L746.9 330.6 L759.4 329.3 Z" tabindex="0" role="button" aria-label="North Carolina, Eastern United States"><title>North Carolina</title></path>
+<path class="region-state" data-region="central" data-state="ND" d="M471.7 68.1 L473.6 75.2 L472.6 78.3 L473.0 87.4 L474.1 91.7 L477.0 99.4 L477.4 113.8 L478.0 114.8 L477.7 120.8 L478.9 125.8 L480.8 128.1 L481.3 137.2 L363.6 131.6 L367.3 88.5 L369.4 63.1 L471.7 68.1 Z" tabindex="0" role="button" aria-label="North Dakota, Central United States and Texas"><title>North Dakota</title></path>
+<path class="region-state" data-region="east" data-state="OH" d="M747.6 206.0 L752.5 236.1 L750.2 237.8 L751.8 240.1 L752.3 243.5 L750.9 249.3 L750.6 257.9 L745.2 266.2 L743.2 267.5 L741.1 266.3 L739.6 269.9 L737.6 270.0 L736.1 274.7 L736.9 277.2 L735.5 279.6 L732.4 276.5 L730.0 282.4 L731.3 285.8 L729.4 287.3 L729.2 290.4 L724.7 291.5 L721.9 288.8 L719.8 288.4 L718.5 284.7 L716.2 285.8 L714.6 288.3 L707.8 287.4 L705.2 289.4 L700.9 286.8 L695.4 286.6 L694.9 284.6 L690.8 280.4 L684.2 281.2 L680.7 249.4 L677.4 222.4 L699.8 218.7 L706.7 220.9 L709.1 222.5 L710.5 220.5 L714.7 223.6 L717.1 224.4 L724.5 220.3 L729.1 220.2 L733.4 215.3 L739.9 210.1 L747.6 206.0 L747.6 206.0 Z" tabindex="0" role="button" aria-label="Ohio, Eastern United States"><title>Ohio</title></path>
+<path class="region-state" data-region="central" data-state="OK" d="M417.0 339.1 L514.9 340.4 L515.1 351.8 L518.9 377.0 L518.5 417.1 L511.3 414.8 L509.4 412.2 L504.6 410.0 L503.4 412.0 L498.6 411.9 L497.6 410.6 L493.2 412.9 L491.4 411.6 L487.4 412.8 L483.7 416.2 L482.3 414.2 L478.4 412.6 L474.3 412.6 L473.0 409.9 L468.2 415.0 L466.7 412.1 L464.6 412.9 L463.0 411.1 L458.6 409.2 L455.3 412.2 L453.9 409.0 L451.3 408.6 L449.8 406.1 L446.3 405.0 L443.9 407.0 L442.4 405.1 L438.7 405.3 L434.7 403.1 L431.0 403.3 L429.8 398.9 L423.9 398.4 L421.7 399.1 L417.7 394.5 L416.3 394.7 L418.1 350.5 L385.5 348.8 L364.1 347.4 L365.0 336.0 L382.1 337.3 L417.0 339.1 Z" tabindex="0" role="button" aria-label="Oklahoma, Central United States and Texas"><title>Oklahoma</title></path>
+<path class="region-state" data-region="west" data-state="OR" d="M68.8 71.0 L70.3 71.2 L72.9 74.4 L73.5 77.4 L72.4 84.2 L79.5 88.8 L87.2 87.2 L91.4 88.0 L95.9 90.5 L96.1 92.1 L105.3 91.2 L107.0 92.8 L111.7 93.4 L116.0 92.2 L123.2 92.0 L129.4 93.1 L131.9 92.1 L163.5 99.7 L164.8 103.9 L168.1 106.3 L168.7 109.6 L164.0 115.4 L162.3 119.1 L159.9 121.4 L159.7 123.5 L157.3 126.4 L155.5 126.8 L150.6 133.9 L151.0 137.2 L153.9 138.3 L154.8 140.4 L151.1 147.2 L142.0 187.8 L114.8 181.7 L93.7 176.3 L77.0 171.8 L55.5 165.5 L41.8 161.7 L26.0 157.1 L24.5 153.9 L25.5 146.5 L27.3 141.6 L26.3 137.2 L28.9 134.1 L31.8 128.6 L36.1 123.1 L38.8 117.9 L46.1 100.0 L46.6 97.5 L50.5 89.8 L54.5 78.9 L55.5 72.5 L57.4 69.0 L64.4 67.6 L66.3 70.9 L68.8 71.0 Z" tabindex="0" role="button" aria-label="Oregon, Western United States"><title>Oregon</title></path>
+<path class="region-state" data-region="east" data-state="PA" d="M759.0 197.7 L759.9 203.4 L832.1 189.2 L834.5 191.8 L835.7 191.4 L838.3 193.6 L838.7 196.9 L842.5 200.0 L845.0 199.6 L846.1 201.0 L844.3 203.1 L843.9 205.7 L840.8 211.3 L842.7 213.3 L841.0 217.8 L841.8 220.3 L844.0 220.6 L844.9 223.3 L850.6 226.8 L850.2 228.9 L845.9 233.7 L846.0 235.5 L841.9 238.3 L838.4 238.5 L836.1 241.5 L773.6 253.7 L755.9 256.8 L752.5 236.1 L747.6 206.0 L747.6 206.0 L750.4 204.2 L758.9 197.3 L759.0 197.7 Z" tabindex="0" role="button" aria-label="Pennsylvania, Eastern United States"><title>Pennsylvania</title></path>
+<path class="region-state" data-region="east" data-state="RI" d="M901.5 179.9 L903.8 183.5 L900.7 184.8 L901.5 179.9 Z M894.1 173.8 L896.5 173.2 L898.7 178.1 L900.8 179.2 L898.8 179.4 L898.0 183.1 L898.6 187.8 L892.8 190.5 L893.2 188.2 L889.8 175.2 L894.1 173.8 Z" tabindex="0" role="button" aria-label="Rhode Island, Eastern United States"><title>Rhode Island</title></path>
+<path class="region-state" data-region="east" data-state="SC" d="M732.4 367.9 L736.0 365.2 L740.8 363.6 L763.3 361.4 L763.8 363.7 L765.5 362.0 L768.9 365.4 L769.0 368.1 L789.5 365.0 L814.0 382.7 L811.0 384.4 L807.6 388.8 L804.7 395.3 L804.8 400.1 L802.4 404.3 L798.2 405.1 L797.7 407.9 L793.9 411.6 L792.0 415.2 L788.3 417.2 L784.7 421.4 L784.5 423.0 L780.9 425.5 L777.5 431.0 L772.8 429.7 L772.1 425.9 L768.2 420.4 L765.4 419.2 L764.4 414.4 L762.6 410.9 L757.1 408.2 L753.2 404.5 L753.0 401.9 L747.5 398.8 L744.4 394.9 L739.8 392.7 L736.2 388.4 L735.2 385.9 L731.7 381.3 L729.9 382.0 L723.1 378.0 L723.1 375.6 L726.3 370.2 L732.4 367.9 Z" tabindex="0" role="button" aria-label="South Carolina, Eastern United States"><title>South Carolina</title></path>
+<path class="region-state" data-region="central" data-state="SD" d="M363.6 131.6 L481.3 137.2 L481.0 139.8 L476.6 144.5 L479.4 148.9 L483.0 151.5 L482.8 192.3 L480.7 192.8 L481.5 194.6 L481.0 198.6 L483.0 200.9 L481.8 202.5 L481.2 207.0 L479.7 210.3 L482.8 215.3 L479.8 214.7 L478.7 211.5 L470.1 207.1 L462.3 207.0 L460.0 206.5 L457.9 208.7 L449.6 204.4 L449.0 203.2 L397.6 201.0 L369.8 199.0 L357.8 198.0 L361.6 152.9 L361.8 152.9 L363.6 131.6 Z" tabindex="0" role="button" aria-label="South Dakota, Central United States and Texas"><title>South Dakota</title></path>
+<path class="region-state" data-region="east" data-state="TN" d="M633.2 346.2 L632.5 342.1 L636.5 342.7 L659.0 340.1 L678.9 338.9 L682.4 338.3 L695.8 337.5 L711.1 335.8 L711.3 335.4 L746.9 330.6 L746.9 336.1 L743.8 337.7 L742.1 342.2 L738.8 341.8 L732.3 347.2 L731.5 345.0 L729.3 346.9 L726.0 352.5 L721.5 354.4 L717.6 358.4 L712.6 359.2 L708.6 363.1 L707.7 367.0 L704.1 368.0 L704.3 373.4 L680.8 376.2 L648.7 379.1 L633.3 380.5 L628.4 380.9 L594.7 383.3 L596.4 382.5 L598.0 378.4 L597.3 373.0 L600.5 369.0 L600.9 365.5 L603.5 364.1 L603.8 359.8 L607.0 353.8 L606.5 348.2 L607.5 348.1 L608.7 348.0 L610.8 347.6 L633.2 346.2 Z" tabindex="0" role="button" aria-label="Tennessee, Eastern United States"><title>Tennessee</title></path>
+<path class="region-state" data-region="central" data-state="TX" d="M385.5 348.8 L418.1 350.5 L416.3 394.7 L417.7 394.5 L421.7 399.1 L423.9 398.4 L429.8 398.9 L431.0 403.3 L434.7 403.1 L438.7 405.3 L442.4 405.1 L443.9 407.0 L446.3 405.0 L449.8 406.1 L451.3 408.6 L453.9 409.0 L455.3 412.2 L458.6 409.2 L463.0 411.1 L464.6 412.9 L466.7 412.1 L468.2 415.0 L473.0 409.9 L474.3 412.6 L478.4 412.6 L482.3 414.2 L483.7 416.2 L487.4 412.8 L491.4 411.6 L493.2 412.9 L497.6 410.6 L498.6 411.9 L503.4 412.0 L504.6 410.0 L509.4 412.2 L511.3 414.8 L518.5 417.1 L520.5 419.2 L524.2 418.0 L526.8 419.0 L527.1 431.1 L527.6 454.4 L531.9 459.3 L532.1 464.3 L537.6 473.3 L538.0 478.2 L536.2 484.1 L534.3 486.5 L535.0 489.5 L533.7 491.9 L535.3 496.2 L530.9 504.4 L532.6 506.6 L529.4 506.8 L519.2 510.1 L515.5 508.4 L514.9 504.7 L512.3 507.3 L510.5 506.7 L509.5 510.0 L511.6 511.3 L512.0 515.5 L508.3 520.0 L502.4 525.6 L490.5 531.6 L489.3 530.6 L485.7 532.1 L485.6 530.7 L480.6 531.7 L478.4 528.8 L477.0 529.5 L482.2 535.3 L478.3 537.1 L474.7 536.0 L474.1 540.1 L469.6 544.2 L464.9 551.9 L461.8 560.0 L459.6 559.4 L459.0 562.3 L461.3 561.6 L460.1 567.5 L458.6 567.7 L458.4 571.1 L460.3 572.9 L460.7 579.7 L462.9 582.1 L463.4 586.4 L465.2 590.2 L458.8 592.5 L456.3 589.5 L451.5 588.3 L445.1 588.4 L439.7 584.6 L435.6 584.1 L432.5 581.1 L428.3 579.9 L425.5 577.0 L423.8 570.2 L420.3 566.0 L420.8 562.6 L419.3 558.8 L420.0 555.6 L417.6 552.0 L415.5 551.5 L412.2 548.2 L411.3 544.1 L408.5 540.2 L404.4 537.0 L402.6 530.1 L400.7 528.1 L398.4 522.6 L397.7 518.1 L395.4 514.7 L391.3 511.7 L390.5 509.6 L386.7 507.7 L384.0 502.6 L375.4 500.9 L370.3 500.9 L366.0 498.9 L364.9 501.1 L360.1 501.6 L356.2 506.0 L353.5 513.4 L352.3 513.4 L349.3 517.7 L346.0 517.5 L341.4 513.7 L329.7 507.1 L327.6 504.0 L323.1 500.7 L320.4 494.0 L320.7 488.2 L317.9 483.2 L317.5 479.0 L315.6 476.2 L308.5 471.7 L305.0 466.1 L301.9 463.9 L298.9 459.1 L294.4 456.2 L291.7 449.9 L289.0 448.4 L287.1 445.5 L287.9 443.3 L355.3 449.6 L357.0 426.9 L359.2 403.9 L363.5 347.3 L364.1 347.4 L385.5 348.8 Z" tabindex="0" role="button" aria-label="Texas, Central United States and Texas"><title>Texas</title></path>
+<path class="region-state" data-region="west" data-state="UT" d="M221.6 203.7 L240.0 206.6 L236.4 229.2 L269.9 234.2 L263.9 276.5 L261.2 295.7 L261.1 298.2 L257.5 324.6 L231.7 320.8 L169.1 310.1 L190.7 198.1 L221.6 203.7 Z" tabindex="0" role="button" aria-label="Utah, Western United States"><title>Utah</title></path>
+<path class="region-state" data-region="east" data-state="VT" d="M877.2 107.9 L877.9 110.0 L876.7 114.1 L879.1 117.3 L877.5 121.7 L872.9 125.1 L874.3 130.5 L873.4 132.7 L873.3 138.0 L871.7 143.0 L872.8 152.6 L873.8 155.7 L872.7 157.3 L873.3 160.6 L875.1 161.9 L862.1 164.8 L861.4 162.9 L858.2 147.5 L854.8 144.5 L855.2 142.5 L852.4 136.8 L853.1 131.9 L852.5 127.5 L850.1 123.9 L850.0 119.6 L848.7 115.1 L864.8 111.3 L877.2 107.9 Z" tabindex="0" role="button" aria-label="Vermont, Eastern United States"><title>Vermont</title></path>
+<path class="region-state" data-region="east" data-state="VA" d="M851.0 278.2 L853.6 277.3 L852.1 281.6 L850.1 283.4 L849.8 288.9 L847.9 298.0 L845.4 300.3 L843.7 297.5 L843.8 290.3 L846.6 280.6 L851.0 278.2 Z M840.6 281.9 L841.0 281.8 L840.1 282.0 L840.6 281.9 Z M793.8 256.0 L804.1 261.9 L805.2 257.2 L807.8 257.0 L810.1 258.5 L810.7 261.8 L814.5 262.2 L817.2 263.9 L819.1 266.8 L818.3 270.7 L816.5 272.0 L815.8 275.5 L817.0 277.7 L821.5 276.0 L823.0 279.4 L829.4 279.6 L831.7 282.1 L837.1 284.2 L836.3 290.9 L839.3 295.3 L837.4 298.2 L837.7 301.0 L840.3 302.3 L838.4 305.5 L834.1 302.7 L833.4 304.1 L837.1 306.0 L845.9 304.8 L849.9 312.6 L785.6 325.4 L771.7 327.7 L759.4 329.3 L746.9 330.6 L711.3 335.4 L720.5 330.9 L721.3 328.3 L724.6 326.9 L724.5 324.9 L726.9 323.1 L726.7 321.3 L732.7 317.1 L738.5 310.0 L738.5 311.9 L741.5 315.4 L744.8 316.8 L747.0 316.3 L749.9 312.8 L752.7 314.8 L757.0 312.9 L764.3 307.2 L765.2 308.5 L768.0 306.0 L767.4 301.9 L768.7 298.0 L771.4 294.1 L772.0 289.8 L774.7 285.0 L775.1 279.6 L778.6 282.2 L781.6 282.7 L783.1 280.5 L785.3 271.9 L787.8 273.4 L794.1 262.9 L793.8 256.0 Z" tabindex="0" role="button" aria-label="Virginia, Eastern United States"><title>Virginia</title></path>
+<path class="region-state" data-region="west" data-state="WA" d="M176.6 33.4 L170.4 60.4 L163.8 89.8 L163.2 91.5 L164.3 95.8 L163.5 99.7 L131.9 92.1 L129.4 93.1 L123.2 92.0 L116.0 92.2 L111.7 93.4 L107.0 92.8 L105.3 91.2 L96.1 92.1 L95.9 90.5 L91.4 88.0 L87.2 87.2 L79.5 88.8 L72.4 84.2 L73.5 77.4 L72.9 74.4 L70.3 71.2 L68.8 71.0 L66.3 70.9 L64.4 67.6 L61.9 66.0 L59.3 66.6 L57.0 63.8 L58.4 61.1 L60.9 60.1 L59.2 54.7 L60.8 42.4 L60.0 40.5 L60.9 31.8 L59.0 27.7 L59.8 21.0 L62.7 17.3 L65.0 20.2 L70.2 24.7 L74.3 25.8 L78.1 28.1 L82.2 28.2 L83.5 30.6 L87.0 31.5 L88.0 36.9 L89.9 37.1 L88.4 43.5 L87.8 49.6 L89.4 49.5 L89.4 44.1 L91.2 39.3 L95.0 35.1 L93.6 32.5 L94.5 28.9 L94.2 24.6 L95.7 22.0 L95.7 18.4 L93.5 17.3 L92.1 14.2 L93.3 12.0 L176.6 33.4 Z M89.6 27.0 L91.8 26.6 L90.2 30.9 L88.3 28.6 L89.6 27.0 Z M86.8 19.8 L89.2 17.4 L90.4 21.5 L88.9 24.2 L85.8 22.4 L86.8 19.8 Z" tabindex="0" role="button" aria-label="Washington, Western United States"><title>Washington</title></path>
+<path class="region-state" data-region="east" data-state="WV" d="M752.5 236.1 L755.9 256.8 L773.6 253.7 L775.4 265.4 L778.4 262.7 L781.1 258.3 L783.5 258.6 L786.3 254.7 L791.6 255.3 L791.8 252.7 L794.6 252.3 L795.8 250.3 L799.1 251.9 L802.0 251.3 L805.2 257.2 L804.1 261.9 L793.8 256.0 L794.1 262.9 L787.8 273.4 L785.3 271.9 L783.1 280.5 L781.6 282.7 L778.6 282.2 L775.1 279.6 L774.7 285.0 L772.0 289.8 L771.4 294.1 L768.7 298.0 L767.4 301.9 L768.0 306.0 L765.2 308.5 L764.3 307.2 L757.0 312.9 L752.7 314.8 L749.9 312.8 L747.0 316.3 L744.8 316.8 L741.5 315.4 L738.5 311.9 L738.5 310.0 L736.2 310.0 L732.4 307.9 L731.2 305.4 L727.9 302.4 L725.2 298.4 L724.7 291.5 L729.2 290.4 L729.4 287.3 L731.3 285.8 L730.0 282.4 L732.4 276.5 L735.5 279.6 L736.9 277.2 L736.1 274.7 L737.6 270.0 L739.6 269.9 L741.1 266.3 L743.2 267.5 L745.2 266.2 L750.6 257.9 L750.9 249.3 L752.3 243.5 L751.8 240.1 L750.2 237.8 L752.5 236.1 Z" tabindex="0" role="button" aria-label="West Virginia, Eastern United States"><title>West Virginia</title></path>
+<path class="region-state" data-region="east" data-state="WI" d="M577.3 120.3 L580.2 121.5 L582.2 125.2 L598.6 128.7 L605.6 131.5 L607.6 130.6 L614.4 132.3 L616.5 134.9 L620.0 137.4 L620.2 141.3 L619.0 144.6 L622.7 144.7 L621.5 148.1 L624.2 150.2 L623.8 153.0 L620.8 153.7 L618.6 159.2 L618.0 162.8 L619.9 163.3 L622.1 160.7 L624.4 156.0 L627.5 154.0 L629.6 148.1 L632.8 146.6 L632.8 149.5 L630.8 152.5 L627.2 162.3 L626.4 167.6 L626.9 171.3 L625.3 172.7 L624.2 177.9 L625.1 182.2 L624.0 185.2 L622.6 192.4 L623.5 197.9 L625.9 202.7 L625.9 209.4 L609.6 210.7 L579.0 212.4 L577.6 209.6 L571.6 207.3 L570.1 203.7 L569.3 198.6 L571.2 195.8 L568.6 193.7 L568.3 190.3 L567.3 187.8 L567.5 184.1 L564.2 179.3 L561.6 178.6 L556.8 174.9 L555.9 172.0 L550.8 169.7 L549.1 167.3 L545.7 167.0 L541.3 163.1 L542.2 154.8 L541.7 150.9 L543.4 147.4 L541.3 144.6 L539.5 144.4 L539.6 141.2 L543.1 136.2 L547.5 134.2 L548.4 132.8 L547.9 119.5 L551.0 117.5 L552.2 118.4 L555.7 118.5 L566.3 114.2 L570.2 111.9 L571.7 113.4 L569.7 116.5 L575.0 120.0 L577.3 120.3 Z" tabindex="0" role="button" aria-label="Wisconsin, Eastern United States"><title>Wisconsin</title></path>
+<path class="region-state" data-region="west" data-state="WY" d="M281.8 143.9 L332.0 150.0 L361.6 152.9 L357.8 198.0 L354.0 243.4 L325.7 240.9 L288.9 236.5 L269.9 234.2 L236.4 229.2 L240.0 206.6 L248.9 151.0 L250.7 139.2 L281.8 143.9 Z" tabindex="0" role="button" aria-label="Wyoming, Western United States"><title>Wyoming</title></path>
+</svg>
+
+<ul class="region-map-legend">
+<li><span class="swatch east"></span> Eastern United States</li>
+<li><span class="swatch central"></span> Central United States and Texas</li>
+<li><span class="swatch west"></span> Western United States</li>
+</ul>
+
+</div>
+
+<div class="region-map-wrap europe-map-wrap">
+
+<p class="small">Britain to Poland</p>
+
+<svg class="region-map europe-map" id="europeMap" viewBox="0 0 560 602" role="group" aria-label="Map from Britain to Poland, with neighboring countries">
+<path class="region-context" d="M221.5 239.3 L222.8 242.2 L222.5 244.8 L225.4 247.6 L226.9 248.2 L230.4 246.4 L232.0 248.3 L232.5 252.1 L237.5 253.3 L238.8 257.4 L239.6 256.3 L243.3 256.3 L246.1 258.3 L245.1 261.3 L246.3 262.8 L245.2 264.8 L249.6 265.7 L252.7 264.5 L253.3 262.3 L255.2 260.5 L256.1 261.0 L254.8 265.1 L255.9 266.2 L255.7 268.9 L257.5 268.8 L260.4 271.3 L261.8 271.2 L264.7 275.6 L268.9 274.5 L272.1 277.0 L275.5 275.6 L278.6 276.4 L280.2 277.3 L283.1 283.4 L284.7 283.7 L284.9 282.3 L286.1 282.3 L287.5 282.9 L288.0 284.6 L288.5 283.8 L291.4 284.7 L293.4 283.2 L296.7 286.2 L301.1 286.3 L305.0 288.0 L303.4 291.5 L299.3 295.9 L298.4 302.1 L296.0 307.0 L296.5 310.6 L294.9 316.6 L296.0 319.4 L292.9 323.0 L290.9 323.3 L290.0 321.6 L287.0 321.6 L285.4 324.7 L287.4 324.4 L287.9 325.3 L282.4 332.3 L279.2 334.1 L279.0 338.3 L274.4 342.3 L273.4 346.1 L274.6 347.2 L274.0 349.9 L272.0 351.1 L272.0 352.7 L274.7 352.2 L276.8 350.2 L275.8 348.5 L276.6 347.1 L279.7 345.4 L284.2 346.2 L283.7 347.8 L284.8 349.5 L283.9 352.2 L285.4 353.1 L285.2 354.5 L286.1 354.6 L287.7 357.4 L284.4 359.6 L284.4 362.1 L286.8 363.9 L287.1 366.9 L289.7 369.4 L288.2 373.7 L285.1 375.6 L283.5 374.9 L281.5 376.2 L283.3 378.2 L283.6 380.7 L287.4 382.5 L288.2 385.8 L286.8 385.8 L284.9 389.2 L287.0 395.7 L292.4 398.6 L297.0 397.4 L297.5 399.9 L294.4 404.5 L294.7 406.2 L292.2 408.6 L289.6 409.3 L289.4 411.6 L286.8 411.9 L285.8 414.5 L283.4 415.0 L281.3 418.1 L282.8 418.1 L282.4 419.9 L278.6 420.9 L278.2 422.2 L275.5 421.8 L274.9 423.5 L271.8 421.2 L270.9 421.5 L271.9 422.5 L270.5 423.3 L267.9 420.2 L263.0 419.4 L262.3 416.2 L258.4 416.6 L258.3 414.9 L261.3 413.3 L258.4 411.5 L258.7 414.5 L256.0 414.7 L255.8 416.5 L253.5 411.0 L255.3 416.4 L252.0 416.1 L250.8 413.9 L245.9 413.7 L244.8 411.7 L242.6 411.9 L236.1 417.9 L233.2 418.3 L230.2 421.9 L229.1 425.6 L229.2 432.8 L231.2 437.3 L227.6 436.4 L224.0 437.9 L223.6 439.4 L221.4 439.7 L217.9 437.4 L213.8 439.2 L212.8 437.2 L209.6 435.9 L210.4 434.3 L209.8 433.2 L207.1 432.3 L205.4 433.5 L204.2 431.0 L201.4 431.0 L200.4 429.5 L196.4 428.1 L194.1 428.0 L193.9 431.5 L189.6 430.8 L188.5 431.9 L186.9 430.6 L183.9 431.5 L182.1 429.0 L179.7 427.9 L176.1 429.5 L173.3 425.5 L167.5 424.2 L165.4 423.0 L165.5 421.8 L164.3 423.5 L162.7 422.9 L163.8 418.7 L161.5 417.8 L160.6 418.6 L160.1 417.5 L158.7 417.6 L158.0 415.7 L160.0 415.2 L162.7 411.0 L165.9 388.7 L167.0 386.2 L169.1 386.1 L167.2 383.6 L165.9 387.1 L168.5 365.5 L173.2 371.1 L173.9 375.5 L176.6 381.0 L175.7 378.0 L177.2 378.6 L174.8 376.3 L172.7 367.6 L166.1 362.3 L166.3 360.4 L167.3 360.1 L169.9 362.1 L167.5 358.7 L168.7 357.9 L168.1 355.3 L169.0 354.8 L166.6 351.7 L168.1 348.8 L167.1 348.2 L166.2 349.2 L158.1 343.5 L158.0 344.4 L156.4 339.9 L153.3 336.9 L153.1 335.2 L155.2 332.0 L154.6 330.7 L151.5 329.5 L152.6 329.0 L152.7 326.6 L154.8 325.9 L159.0 328.0 L154.9 325.5 L150.9 327.2 L147.1 325.9 L148.6 325.8 L146.8 324.0 L149.3 323.1 L147.8 321.6 L149.7 321.2 L145.9 321.1 L146.5 320.1 L142.8 321.3 L141.7 320.0 L144.1 320.2 L144.6 318.1 L144.6 319.0 L143.4 318.1 L141.5 319.2 L140.7 317.6 L141.2 320.0 L138.5 319.1 L139.1 321.9 L138.4 321.9 L137.4 318.2 L138.6 316.1 L137.5 315.7 L137.0 317.8 L135.1 316.9 L136.2 317.0 L135.1 316.5 L136.2 314.8 L133.8 316.7 L132.6 315.0 L127.8 314.5 L126.2 312.2 L125.1 313.2 L123.7 311.7 L122.9 314.2 L120.2 314.3 L119.2 310.5 L114.9 309.0 L121.4 307.3 L120.0 304.6 L118.5 304.4 L117.4 305.9 L117.6 304.2 L116.4 303.4 L117.6 302.0 L118.0 303.2 L122.9 302.9 L120.8 302.6 L121.7 301.6 L119.0 302.3 L121.4 300.1 L114.5 302.1 L114.1 300.0 L115.0 296.9 L117.1 296.9 L117.3 295.5 L120.6 294.4 L122.8 295.1 L126.0 293.2 L126.3 294.9 L127.2 294.4 L127.8 295.5 L128.4 293.2 L131.7 294.3 L132.7 290.7 L134.5 291.5 L136.9 290.0 L137.1 291.8 L139.0 290.0 L138.5 292.5 L140.2 291.1 L139.7 291.9 L141.3 292.4 L145.0 298.3 L147.9 295.1 L150.4 293.9 L150.2 295.5 L151.3 295.1 L151.9 296.6 L154.3 295.1 L155.3 298.2 L155.7 296.8 L154.6 295.2 L155.8 293.9 L157.3 293.6 L157.1 295.3 L158.0 295.8 L164.5 295.2 L161.6 292.8 L160.9 290.5 L162.3 286.3 L161.0 286.4 L160.8 282.1 L161.7 281.9 L160.5 282.0 L159.5 278.9 L157.7 278.3 L156.7 274.9 L157.4 272.9 L156.0 270.5 L160.8 272.2 L163.7 270.8 L165.9 271.1 L166.4 272.8 L165.2 274.3 L167.9 279.2 L168.7 278.0 L170.6 278.1 L178.4 279.2 L181.2 280.6 L190.5 276.7 L191.7 275.8 L189.4 276.6 L185.6 275.3 L187.2 271.0 L193.2 267.4 L202.4 264.7 L206.8 259.3 L209.0 259.8 L207.1 257.8 L208.1 255.7 L207.3 254.9 L208.1 251.6 L207.7 244.3 L212.7 241.4 L221.5 239.3 Z M310.4 442.4 L310.1 441.6 L312.2 440.9 L310.1 438.5 L311.8 437.3 L312.5 433.9 L313.6 434.3 L318.5 430.4 L321.1 431.7 L321.9 424.2 L323.0 423.9 L325.0 443.8 L322.7 448.2 L322.7 453.9 L321.9 455.9 L321.1 455.7 L321.9 456.7 L320.6 457.9 L319.8 461.7 L318.2 460.8 L317.9 459.0 L315.8 458.9 L313.7 457.2 L313.8 455.4 L315.6 454.2 L311.7 452.9 L313.6 451.2 L313.9 449.3 L311.1 449.4 L310.7 447.9 L313.0 445.9 L310.3 443.6 L310.4 442.4 Z M166.5 357.0 L166.7 359.9 L163.8 354.5 L166.1 355.6 L166.5 357.0 Z"><title>France</title></path>
+<path class="region-context" d="M402.2 244.5 L404.7 244.5 L404.4 241.5 L407.1 241.0 L408.9 242.4 L410.2 246.4 L411.5 245.9 L416.6 247.2 L417.4 248.7 L419.3 248.7 L419.4 250.4 L420.9 249.4 L424.6 249.5 L425.9 251.2 L422.6 254.9 L424.7 255.7 L429.4 262.1 L431.7 259.9 L434.6 259.2 L432.8 254.3 L437.1 255.5 L440.6 258.7 L444.8 257.1 L445.4 259.2 L443.0 260.4 L443.7 261.7 L445.1 262.0 L446.7 264.8 L449.6 264.1 L449.1 263.1 L453.4 266.3 L457.3 266.3 L458.2 270.7 L460.7 271.8 L461.3 275.4 L457.0 276.0 L454.7 279.2 L451.4 281.1 L450.2 286.0 L447.8 286.8 L447.3 288.6 L445.1 290.2 L442.2 291.3 L436.8 290.3 L433.6 296.1 L432.5 293.5 L429.6 293.1 L427.3 291.5 L424.9 293.3 L420.9 292.9 L417.0 290.0 L415.0 290.3 L409.0 287.4 L407.1 288.5 L407.0 287.2 L405.0 286.8 L404.1 292.5 L402.0 292.2 L400.2 296.7 L397.0 295.2 L395.1 297.2 L390.9 296.2 L390.1 293.9 L387.6 292.4 L384.5 288.3 L381.8 288.0 L375.6 280.3 L372.3 279.4 L370.3 277.2 L366.5 270.1 L368.6 266.4 L367.5 264.6 L364.5 263.2 L362.0 257.0 L364.4 258.3 L365.3 260.5 L368.4 255.3 L372.9 254.0 L374.9 254.9 L375.7 252.9 L377.9 252.8 L381.0 249.8 L382.2 250.5 L383.8 248.0 L387.8 247.6 L389.7 245.8 L395.4 244.0 L395.9 243.1 L393.8 241.7 L394.5 240.5 L397.4 240.5 L398.7 241.9 L398.4 243.3 L399.5 243.1 L399.3 244.8 L401.4 245.6 L402.2 244.5 Z"><title>Czechia</title></path>
+<path class="region-context" d="M158.1 415.5 L158.7 417.6 L163.8 418.7 L163.0 423.3 L164.3 423.5 L165.5 421.8 L165.4 423.0 L167.5 424.2 L173.3 425.5 L176.1 429.5 L179.7 427.9 L182.1 429.0 L183.9 431.5 L186.9 430.6 L188.5 431.9 L189.6 430.8 L194.1 431.4 L194.1 428.0 L196.4 428.1 L200.4 429.5 L201.4 431.0 L204.2 431.0 L205.7 437.2 L209.5 435.7 L212.8 437.2 L214.0 439.2 L217.9 437.4 L221.4 439.7 L223.6 439.4 L224.0 437.9 L227.6 436.4 L231.2 437.3 L231.3 439.2 L233.2 439.8 L232.4 441.7 L231.0 441.2 L230.3 442.2 L232.0 448.4 L227.6 453.7 L217.8 459.8 L215.8 463.1 L199.4 468.9 L194.9 474.3 L194.6 474.9 L197.3 476.3 L197.0 477.2 L194.4 480.0 L193.1 479.6 L195.2 478.4 L192.7 479.4 L179.7 504.0 L182.1 515.7 L187.9 521.7 L176.9 530.9 L177.0 533.9 L175.3 534.9 L173.2 543.3 L172.8 542.7 L171.8 544.6 L172.5 546.3 L174.0 546.8 L173.7 547.7 L170.8 548.8 L168.4 548.2 L168.2 549.4 L165.0 548.7 L159.9 553.2 L157.8 556.8 L156.5 562.9 L153.2 567.6 L149.7 565.3 L146.8 565.7 L144.5 568.8 L141.3 567.2 L135.5 567.4 L134.2 568.5 L128.0 567.2 L119.7 567.9 L115.9 572.8 L112.4 572.8 L108.2 575.0 L105.9 581.2 L104.7 580.3 L104.5 583.0 L101.9 584.3 L97.4 580.2 L95.7 580.1 L91.7 572.2 L92.8 573.6 L93.6 572.7 L90.4 569.8 L89.8 567.2 L91.1 566.2 L91.2 564.2 L93.4 563.1 L91.1 563.8 L90.5 565.9 L88.9 562.5 L83.1 557.7 L83.7 554.8 L82.1 556.2 L82.6 557.6 L80.0 556.4 L75.4 557.1 L73.7 548.8 L77.5 539.2 L79.7 537.7 L81.2 538.1 L82.3 534.2 L80.0 534.7 L76.2 528.5 L77.4 522.2 L80.7 519.1 L81.7 514.3 L79.2 513.4 L77.9 511.3 L76.9 505.3 L73.3 500.2 L81.2 499.9 L83.3 492.7 L80.9 488.8 L84.5 484.8 L83.6 482.8 L84.2 473.3 L82.4 469.7 L84.4 468.6 L86.7 463.9 L88.9 463.3 L91.5 460.6 L93.2 457.0 L90.8 454.9 L88.3 455.0 L88.5 450.2 L87.3 448.0 L85.5 448.7 L84.1 447.5 L83.6 448.5 L80.8 448.5 L79.4 447.5 L78.3 449.9 L75.0 451.6 L74.6 450.5 L72.6 451.2 L72.6 450.1 L70.9 449.5 L68.3 450.4 L68.2 449.1 L66.1 451.4 L64.2 451.5 L63.4 449.3 L65.4 446.2 L63.8 445.6 L63.5 443.7 L57.6 446.0 L53.9 449.6 L53.6 444.4 L57.7 440.1 L57.6 439.2 L54.1 441.3 L54.6 439.4 L57.2 437.1 L54.4 437.9 L53.0 436.4 L53.9 435.8 L54.7 436.6 L56.1 431.4 L55.3 432.5 L54.5 431.6 L51.9 435.0 L51.1 433.5 L51.7 431.0 L53.8 428.2 L50.6 429.8 L50.1 426.2 L49.2 425.5 L48.2 426.8 L47.8 426.1 L48.0 423.0 L50.5 421.1 L49.0 421.1 L49.6 420.0 L53.1 418.9 L52.3 417.8 L54.4 416.5 L56.6 417.6 L61.1 415.5 L61.6 416.3 L61.9 415.0 L63.7 417.1 L64.2 414.8 L62.3 414.0 L64.3 413.0 L61.9 413.5 L62.2 411.3 L66.0 409.6 L65.9 408.1 L68.2 406.8 L69.1 407.9 L68.2 409.0 L68.9 409.0 L71.4 406.1 L71.3 407.7 L72.1 407.1 L72.5 408.5 L73.6 407.6 L76.1 408.7 L77.5 411.5 L80.9 411.5 L80.9 413.3 L82.3 411.3 L95.2 411.3 L97.6 410.8 L98.4 409.1 L101.0 411.5 L105.1 411.6 L104.8 412.7 L106.5 412.0 L118.5 415.5 L125.9 414.3 L128.2 412.9 L129.0 413.3 L128.4 414.6 L131.8 412.4 L134.0 413.6 L132.9 414.4 L133.5 414.9 L140.2 417.0 L139.9 415.7 L141.1 414.4 L143.7 413.9 L144.9 415.9 L145.3 414.9 L153.1 417.7 L158.1 415.5 Z M208.0 513.7 L208.3 515.1 L205.1 519.6 L202.5 518.7 L202.3 516.8 L203.6 516.5 L204.4 514.0 L206.8 513.1 L208.0 513.7 Z M233.8 497.8 L235.5 498.6 L235.2 500.7 L232.3 507.0 L229.4 509.6 L227.9 507.5 L225.4 507.2 L223.9 503.0 L221.1 505.0 L219.1 503.0 L219.1 501.8 L227.6 494.9 L231.2 493.6 L230.0 494.9 L229.9 495.6 L231.6 495.4 L230.5 497.7 L231.8 498.6 L233.8 497.8 Z M247.7 494.6 L248.2 496.0 L246.9 497.1 L243.0 494.4 L240.8 494.4 L240.4 492.1 L244.8 491.1 L247.7 494.6 Z"><title>Spain</title></path>
+<path class="region-context" d="M520.8 311.1 L517.3 315.2 L514.6 314.8 L511.9 316.2 L510.3 319.4 L508.0 321.0 L507.9 323.8 L502.5 332.3 L503.1 333.0 L500.6 337.3 L500.6 339.6 L497.6 341.9 L497.3 346.2 L496.1 346.6 L493.9 350.3 L490.5 349.5 L488.2 352.5 L485.4 351.7 L482.1 353.2 L479.9 352.1 L475.4 352.7 L471.9 351.9 L467.7 356.1 L465.1 355.2 L463.5 357.5 L458.7 357.8 L455.0 361.6 L452.2 360.6 L447.0 360.9 L444.0 359.2 L443.1 357.1 L439.5 356.7 L437.4 353.0 L434.0 350.9 L432.0 346.9 L427.3 344.2 L425.1 341.0 L425.7 340.4 L424.3 338.7 L424.5 336.5 L421.1 335.9 L423.7 332.7 L426.8 332.8 L425.9 332.3 L427.2 329.7 L425.7 328.5 L426.6 326.5 L426.1 323.7 L429.1 322.4 L429.8 320.5 L428.9 318.6 L425.7 317.7 L428.0 315.6 L431.4 317.4 L432.2 316.5 L435.5 316.6 L434.4 313.1 L437.1 309.5 L439.3 310.0 L442.8 313.8 L446.5 315.6 L459.3 315.0 L461.1 313.8 L460.0 310.6 L461.4 309.0 L470.1 308.0 L471.3 305.3 L472.9 304.7 L477.4 307.0 L480.5 304.3 L483.3 303.5 L485.6 297.9 L490.3 296.9 L494.8 298.7 L499.4 297.1 L501.9 298.7 L504.3 302.3 L511.9 300.7 L513.1 304.4 L515.0 304.4 L516.8 307.7 L519.7 307.8 L520.8 311.1 Z"><title>Hungary</title></path>
+<path class="region-context" d="M515.8 285.4 L512.5 294.3 L509.9 296.9 L509.3 301.2 L503.9 302.1 L501.9 298.7 L499.4 297.1 L494.8 298.7 L490.3 296.9 L486.0 297.7 L483.3 303.5 L480.5 304.3 L477.4 307.0 L472.9 304.7 L471.3 305.3 L470.1 308.0 L461.4 309.0 L460.0 310.6 L461.1 313.8 L459.3 315.0 L445.3 315.3 L439.3 310.0 L435.4 309.1 L435.6 307.7 L432.1 301.6 L434.8 292.9 L436.8 290.3 L442.2 291.3 L445.1 290.2 L447.3 288.6 L447.8 286.8 L450.2 286.0 L451.4 281.1 L454.7 279.2 L457.0 276.0 L462.8 275.5 L463.2 278.2 L465.9 278.0 L467.2 275.5 L470.3 273.3 L473.0 277.9 L475.1 278.1 L475.3 282.8 L477.6 281.9 L479.2 283.1 L480.5 280.0 L482.7 279.3 L483.2 278.1 L488.6 277.9 L492.0 280.4 L494.3 278.9 L494.0 277.6 L496.0 277.9 L497.0 276.8 L502.3 277.4 L504.3 279.1 L505.2 278.4 L507.4 280.0 L508.5 282.5 L515.8 285.4 Z"><title>Slovakia</title></path>
+<path class="region-context" d="M77.9 148.2 L75.6 149.7 L73.5 155.7 L67.8 156.8 L71.1 158.9 L64.3 162.1 L68.6 166.1 L68.9 167.9 L76.7 170.1 L79.3 167.6 L78.7 165.0 L81.3 163.2 L83.3 164.9 L84.6 168.0 L86.8 168.8 L86.9 171.7 L90.7 171.2 L91.0 170.2 L94.6 172.4 L93.9 173.3 L90.9 172.3 L90.7 174.2 L91.1 175.4 L92.6 175.8 L92.8 180.5 L95.1 182.9 L94.3 185.0 L93.4 185.0 L95.3 187.2 L94.3 186.6 L93.0 187.6 L94.8 189.0 L96.3 196.5 L94.3 199.8 L93.1 205.9 L90.8 210.6 L88.9 210.1 L90.2 211.8 L90.7 211.1 L91.1 213.9 L84.4 213.6 L85.0 212.5 L82.5 215.6 L81.6 211.8 L82.2 214.3 L81.3 215.3 L80.0 215.4 L79.9 214.5 L72.7 216.1 L72.3 217.0 L73.5 217.2 L72.8 218.6 L70.9 219.7 L69.0 218.9 L68.4 221.1 L66.5 222.5 L63.2 222.9 L64.1 220.9 L60.5 221.1 L62.0 221.6 L62.4 223.8 L59.7 225.8 L58.6 225.2 L59.5 225.5 L59.0 227.3 L55.7 226.6 L56.7 226.9 L56.6 228.1 L54.3 227.7 L53.1 229.1 L50.3 228.4 L48.8 230.2 L47.0 230.5 L47.3 228.9 L46.2 229.9 L45.6 228.5 L40.0 231.1 L39.8 230.2 L44.1 227.3 L39.6 228.7 L45.6 224.8 L43.9 223.9 L42.9 225.6 L35.0 227.8 L37.7 224.6 L40.6 223.7 L41.3 222.2 L43.6 221.2 L35.4 224.4 L34.0 221.8 L32.4 223.3 L31.6 221.1 L33.7 220.5 L33.5 218.7 L37.8 216.4 L38.5 217.0 L38.8 215.4 L41.0 215.0 L31.0 216.2 L30.6 214.3 L31.9 214.4 L32.0 213.2 L34.9 211.9 L35.0 213.1 L35.9 212.9 L36.5 211.4 L38.2 213.0 L41.3 212.8 L39.3 212.2 L39.8 209.9 L38.1 209.0 L42.8 207.6 L42.6 205.4 L48.1 205.2 L55.8 203.0 L52.7 202.6 L53.0 200.7 L49.9 204.2 L47.9 204.9 L47.2 204.8 L48.0 203.8 L45.7 204.4 L43.6 203.2 L44.0 203.8 L41.7 205.2 L38.3 205.7 L44.8 201.2 L46.9 197.1 L45.1 196.9 L48.1 192.2 L51.0 192.9 L50.2 191.9 L53.0 192.2 L53.7 190.5 L51.4 190.5 L53.0 189.6 L51.8 189.3 L44.6 190.3 L44.0 188.9 L43.1 190.2 L44.0 186.7 L42.8 188.0 L42.5 186.6 L40.2 188.7 L38.8 188.2 L40.4 186.0 L38.7 185.8 L38.0 186.9 L34.8 186.1 L37.2 184.5 L34.8 182.9 L37.3 183.1 L36.7 181.9 L39.3 181.4 L41.9 181.9 L38.8 180.8 L38.8 178.1 L43.8 177.3 L43.0 176.9 L43.9 175.8 L43.8 175.0 L38.2 175.4 L38.6 173.7 L40.5 174.6 L38.9 172.1 L39.8 170.1 L37.8 170.9 L38.8 170.0 L37.2 167.7 L35.7 170.5 L36.5 167.6 L35.7 167.3 L37.4 165.7 L39.2 166.7 L37.7 167.1 L38.7 168.0 L39.7 166.4 L40.9 166.8 L39.7 165.3 L40.6 165.0 L48.2 165.7 L50.0 169.4 L51.4 166.1 L56.9 166.5 L59.3 167.9 L57.7 166.8 L59.9 166.4 L58.4 165.7 L59.2 165.2 L57.0 164.5 L59.8 162.9 L59.9 161.8 L63.7 161.2 L62.8 160.7 L65.0 157.9 L62.5 158.8 L62.4 158.1 L60.1 159.8 L61.2 158.8 L60.7 158.0 L60.0 158.9 L56.9 158.5 L55.1 156.9 L57.5 155.1 L60.1 155.4 L59.0 154.7 L60.8 155.2 L58.6 154.0 L59.6 153.2 L62.0 153.7 L61.2 153.1 L61.9 152.0 L60.2 151.6 L61.4 151.0 L60.1 149.7 L61.7 148.3 L62.1 149.0 L62.7 146.1 L64.7 146.1 L64.5 147.0 L67.2 144.7 L66.7 145.8 L68.2 145.5 L68.9 146.6 L69.8 144.0 L69.5 145.4 L71.0 146.0 L71.2 147.5 L71.3 145.1 L70.9 145.8 L69.9 144.8 L72.0 143.6 L73.8 147.2 L72.1 148.7 L73.3 148.8 L71.8 150.8 L74.8 148.5 L73.8 143.2 L77.7 143.3 L75.9 141.0 L82.4 144.3 L77.9 148.2 Z M37.9 173.7 L38.0 175.4 L36.4 173.4 L33.5 173.1 L37.8 172.2 L37.9 173.7 Z"><title>Ireland</title></path>
+<path class="region-context" d="M433.6 296.1 L432.1 301.6 L435.6 307.7 L435.4 309.1 L436.6 309.8 L434.4 313.1 L435.5 316.6 L432.2 316.5 L431.4 317.4 L428.0 315.6 L426.0 317.1 L428.9 318.6 L429.8 320.5 L429.1 322.4 L426.1 323.7 L426.6 326.5 L425.7 328.5 L427.2 329.7 L425.9 332.3 L426.8 332.8 L423.7 332.7 L419.4 336.7 L419.9 340.3 L417.5 339.1 L414.3 339.3 L411.8 341.6 L405.9 340.8 L402.8 341.9 L401.9 344.1 L398.2 347.0 L396.1 345.6 L392.5 345.6 L382.6 342.8 L379.0 343.0 L366.8 339.9 L364.8 337.6 L364.8 335.8 L362.7 334.9 L363.5 330.9 L357.0 333.5 L353.1 332.6 L348.7 333.6 L346.1 338.1 L344.3 338.2 L342.1 337.7 L341.2 336.0 L338.6 336.3 L337.0 332.9 L333.1 336.3 L329.6 334.5 L329.4 332.4 L325.3 331.5 L325.8 330.4 L324.4 326.8 L326.3 322.5 L324.8 320.6 L326.7 320.8 L328.0 319.4 L331.8 321.6 L332.7 324.6 L334.5 324.3 L333.8 326.6 L337.8 323.7 L337.8 319.6 L338.6 320.6 L340.0 319.9 L344.1 320.7 L345.9 323.9 L349.0 323.0 L349.6 323.8 L351.8 322.6 L352.2 321.2 L354.3 321.1 L355.3 319.3 L363.4 319.0 L363.5 316.7 L364.4 316.1 L364.4 317.3 L367.1 317.0 L368.2 318.4 L372.1 317.5 L372.3 320.1 L375.6 322.1 L376.6 317.7 L375.9 316.5 L374.0 316.3 L375.4 313.4 L371.7 307.3 L381.5 301.3 L382.3 296.8 L386.1 298.0 L387.4 295.9 L387.6 292.4 L390.0 293.8 L391.4 296.4 L395.1 297.2 L397.0 295.2 L400.2 296.7 L402.0 292.2 L404.1 292.5 L405.0 286.8 L407.0 287.2 L407.1 288.5 L409.0 287.4 L415.0 290.3 L417.0 290.0 L420.9 292.9 L424.9 293.3 L427.3 291.5 L429.6 293.1 L432.5 293.5 L433.6 296.1 Z"><title>Austria</title></path>
+<path class="region-context" d="M287.7 357.4 L289.6 358.5 L295.3 356.0 L299.8 357.5 L303.7 352.8 L303.3 349.5 L307.9 345.3 L308.5 350.3 L310.9 352.9 L313.9 353.6 L313.3 356.1 L314.9 356.9 L315.3 359.6 L316.8 359.8 L317.7 358.0 L316.5 356.5 L316.8 354.8 L320.1 350.4 L320.9 344.3 L322.4 345.0 L323.1 344.3 L323.3 347.1 L324.6 348.8 L326.7 349.0 L327.3 347.6 L330.3 347.2 L332.6 350.6 L333.8 349.7 L332.8 348.2 L333.5 346.5 L331.8 345.5 L331.9 343.5 L334.3 341.3 L335.8 343.1 L338.0 343.4 L338.2 341.4 L336.9 340.3 L338.1 335.9 L341.0 335.9 L342.3 336.7 L342.1 337.7 L346.1 338.1 L348.7 333.6 L353.1 332.6 L357.0 333.5 L363.5 330.9 L362.7 334.9 L364.8 335.8 L364.8 337.6 L366.8 339.9 L385.9 343.8 L385.5 345.3 L380.9 349.0 L381.6 350.9 L384.9 351.5 L382.4 355.5 L383.1 356.4 L384.5 356.0 L383.9 359.6 L387.0 361.5 L388.7 364.1 L388.0 365.2 L386.0 365.0 L387.4 364.5 L384.0 360.5 L381.5 363.1 L381.0 361.5 L377.3 360.9 L376.7 362.6 L377.8 362.5 L376.8 363.9 L366.9 368.6 L369.4 365.9 L368.3 365.4 L367.5 366.8 L366.7 366.2 L367.1 367.2 L365.4 367.4 L364.0 371.3 L363.1 371.4 L364.3 373.9 L365.4 373.3 L365.2 376.5 L366.3 378.3 L366.3 377.0 L368.7 379.2 L367.4 382.7 L366.8 381.0 L367.0 383.0 L364.8 382.5 L366.3 395.7 L371.0 401.6 L384.6 411.5 L391.4 433.5 L398.5 442.0 L400.7 443.2 L401.2 445.2 L407.4 448.8 L421.7 449.0 L422.5 452.0 L418.2 456.0 L418.7 459.1 L428.4 465.3 L435.2 468.2 L441.4 473.9 L449.2 478.0 L449.6 480.2 L452.6 482.4 L456.7 489.7 L454.2 497.5 L450.1 494.9 L447.1 486.4 L440.3 485.3 L437.3 483.3 L439.1 481.5 L435.1 481.0 L433.1 482.7 L428.6 491.0 L429.0 493.7 L426.9 498.1 L427.7 500.7 L431.2 501.8 L436.7 506.5 L436.2 513.7 L437.4 515.1 L435.9 518.1 L433.4 517.2 L428.3 520.4 L428.1 528.8 L422.2 535.4 L420.6 540.2 L416.2 540.4 L414.3 538.5 L414.3 533.6 L416.9 531.8 L418.3 527.8 L417.3 523.8 L419.7 522.1 L421.9 521.9 L422.9 519.1 L420.9 514.1 L419.6 505.8 L416.8 499.9 L416.4 495.4 L414.2 491.1 L411.0 493.1 L408.8 492.2 L406.8 489.0 L403.7 487.4 L404.9 483.8 L401.8 477.6 L395.3 479.9 L397.2 476.2 L394.6 473.7 L393.3 474.6 L391.5 473.9 L391.0 474.9 L390.6 471.8 L386.2 464.3 L384.3 464.3 L383.6 465.3 L379.8 463.3 L376.2 464.8 L374.0 460.9 L370.2 459.8 L367.5 455.6 L364.4 453.2 L361.2 447.3 L358.3 446.4 L355.8 440.8 L351.7 437.9 L347.7 438.2 L347.6 437.0 L348.9 436.2 L348.5 434.3 L345.3 430.2 L342.2 428.8 L342.7 426.2 L338.8 425.7 L339.2 418.7 L336.1 413.0 L335.2 404.9 L332.8 400.8 L329.2 398.9 L329.0 400.5 L320.1 393.3 L319.9 394.4 L318.3 392.9 L313.3 391.5 L308.9 394.5 L303.0 403.8 L298.2 406.0 L294.7 406.2 L294.4 404.5 L297.5 399.9 L297.0 397.4 L292.4 398.6 L287.0 395.7 L284.9 389.2 L286.8 385.8 L288.2 385.8 L287.4 382.5 L283.6 380.7 L283.3 378.2 L281.5 376.2 L283.5 374.9 L285.1 375.6 L288.9 372.6 L289.7 369.1 L287.1 366.9 L286.8 363.9 L284.6 362.6 L284.1 360.8 L287.7 357.4 Z M412.7 531.7 L414.5 532.6 L408.1 544.1 L406.3 550.6 L406.5 554.0 L408.7 555.6 L407.7 556.8 L409.9 561.3 L407.3 563.3 L406.4 569.4 L397.4 566.3 L394.4 560.5 L392.1 559.0 L388.7 559.2 L386.1 557.6 L378.1 550.4 L376.0 550.3 L374.7 548.5 L370.6 548.6 L367.1 543.3 L368.1 538.2 L371.2 536.1 L371.6 534.3 L374.1 538.0 L376.5 536.8 L377.1 534.3 L380.2 533.6 L381.3 536.3 L383.1 536.1 L385.1 538.6 L387.2 539.3 L390.6 537.5 L394.3 538.3 L397.8 537.6 L403.6 534.4 L406.3 535.7 L407.6 535.1 L408.5 532.6 L409.3 533.9 L412.7 531.7 Z M328.4 480.2 L328.5 482.5 L326.0 486.9 L327.5 491.0 L325.1 512.4 L324.4 513.4 L321.1 510.7 L319.2 511.5 L317.0 509.8 L317.9 510.7 L317.1 515.9 L314.6 518.6 L312.6 517.3 L311.5 518.9 L310.3 514.5 L307.5 510.7 L308.4 508.9 L307.6 507.1 L308.9 502.6 L308.6 498.5 L310.4 499.8 L309.5 499.3 L310.2 496.3 L308.9 494.9 L308.5 496.2 L307.9 494.9 L307.6 492.1 L309.3 490.5 L307.6 482.2 L306.3 479.3 L304.2 479.3 L304.9 470.9 L306.6 473.5 L309.7 474.0 L314.1 471.2 L320.1 464.0 L320.8 465.6 L323.0 465.9 L323.3 467.9 L323.7 466.7 L325.0 467.2 L324.3 469.7 L326.5 470.0 L324.2 471.7 L326.2 471.9 L325.8 472.5 L327.4 473.6 L326.4 474.6 L328.4 480.2 Z M338.0 427.8 L337.6 431.0 L336.4 429.7 L333.0 429.8 L333.4 428.6 L336.6 428.7 L337.5 427.2 L338.0 427.8 Z"><title>Italy</title></path>
+<path class="region-context" d="M338.1 335.9 L336.9 340.3 L338.2 341.4 L338.0 343.4 L335.8 343.1 L334.3 341.3 L331.9 343.5 L331.8 345.5 L333.5 346.5 L333.2 350.4 L332.1 350.6 L330.3 347.2 L327.3 347.6 L326.7 349.0 L324.6 348.8 L323.3 347.1 L323.1 344.3 L320.6 344.6 L320.1 350.4 L316.8 354.8 L316.5 356.5 L317.7 358.0 L316.8 359.8 L315.3 359.6 L314.9 356.9 L313.3 356.1 L313.9 353.6 L310.9 352.9 L308.5 350.3 L307.9 345.3 L303.3 349.5 L303.7 352.8 L299.6 357.6 L295.3 356.0 L292.7 357.8 L288.3 358.2 L286.1 354.6 L285.2 354.5 L285.4 353.1 L284.0 352.6 L284.8 349.5 L283.7 347.8 L284.2 346.2 L281.7 345.2 L277.1 346.7 L275.8 348.5 L276.8 350.2 L274.2 352.5 L272.0 352.7 L272.0 350.8 L274.0 350.0 L274.7 347.5 L273.4 346.1 L274.4 342.3 L279.0 338.3 L279.2 334.1 L282.4 332.3 L287.9 325.3 L287.4 324.4 L285.4 324.7 L287.0 321.6 L290.0 321.6 L290.9 323.3 L293.3 322.8 L294.4 320.4 L296.7 319.2 L296.3 319.9 L297.4 320.4 L299.4 319.2 L302.7 320.0 L305.5 318.6 L310.3 319.3 L311.0 317.8 L307.8 317.6 L310.3 314.5 L315.0 317.8 L320.8 317.9 L326.3 322.5 L323.9 328.0 L323.8 331.3 L329.4 332.4 L329.6 334.5 L333.1 336.3 L337.0 332.9 L338.1 335.9 Z"><title>Switzerland</title></path>
+<path class="region-context" d="M482.1 353.2 L483.7 356.2 L486.9 358.2 L488.6 361.6 L490.0 361.3 L489.8 367.6 L492.9 370.9 L500.4 375.2 L498.4 378.6 L501.1 381.1 L498.4 381.8 L499.0 383.3 L501.7 383.6 L502.8 385.7 L507.8 386.4 L509.8 389.9 L514.2 384.6 L519.1 388.1 L518.2 389.0 L516.4 388.5 L515.0 390.0 L515.6 392.8 L517.9 394.4 L518.1 396.2 L516.8 397.4 L516.6 400.0 L513.8 401.6 L513.0 405.8 L515.5 413.4 L518.7 415.6 L522.4 420.3 L518.6 426.9 L516.2 426.9 L514.2 428.6 L515.0 430.4 L514.1 434.1 L515.8 436.2 L513.9 439.8 L512.4 439.9 L511.8 438.7 L509.3 440.2 L506.8 439.5 L503.1 441.8 L501.6 441.6 L500.8 439.3 L502.3 438.3 L504.4 431.9 L498.8 430.1 L499.2 427.8 L497.0 426.9 L494.6 422.2 L490.8 420.4 L490.5 418.4 L487.4 419.8 L488.0 423.1 L485.2 425.4 L485.5 427.6 L483.6 428.2 L483.4 426.4 L480.2 424.8 L477.4 421.7 L475.6 422.2 L474.3 420.5 L472.6 420.3 L466.4 413.3 L467.5 410.8 L468.9 410.4 L469.8 411.9 L471.0 411.4 L471.2 409.5 L467.4 401.4 L471.6 401.9 L472.9 400.6 L468.6 395.4 L465.5 393.6 L465.7 389.6 L469.3 381.7 L466.5 380.2 L464.0 381.6 L463.7 380.5 L465.7 379.6 L464.4 375.4 L465.8 375.2 L465.6 374.1 L467.1 374.8 L469.8 373.9 L463.5 370.1 L463.9 367.1 L465.3 366.8 L462.4 365.4 L463.3 363.3 L461.7 358.9 L464.7 355.4 L467.7 356.1 L471.9 351.9 L475.4 352.7 L479.9 352.1 L482.1 353.2 Z"><title>Serbia</title></path>
+<path class="region-context" d="M427.3 344.2 L432.0 346.9 L435.2 352.2 L437.4 353.0 L438.6 356.0 L443.1 357.1 L444.0 359.2 L447.0 360.9 L452.2 360.6 L455.0 361.6 L458.7 357.8 L460.5 358.4 L462.3 357.2 L461.5 359.9 L463.3 363.3 L462.4 365.4 L465.3 366.8 L463.9 367.1 L463.5 370.1 L469.8 373.9 L467.1 374.8 L465.6 374.1 L465.8 375.2 L464.4 375.4 L465.7 379.6 L463.7 380.5 L464.0 381.6 L462.2 381.7 L460.6 380.5 L460.7 378.5 L459.1 376.6 L457.2 376.4 L456.7 377.3 L452.6 374.9 L451.3 376.3 L449.1 375.1 L446.7 377.1 L444.4 374.8 L441.5 375.9 L438.3 374.2 L437.1 375.2 L433.3 372.0 L431.6 374.4 L427.5 373.5 L424.3 378.5 L421.5 376.3 L420.0 373.7 L416.6 374.2 L415.7 383.8 L420.1 387.1 L419.8 389.0 L421.4 389.5 L422.8 396.7 L424.5 399.5 L434.8 411.7 L438.4 413.7 L438.6 417.4 L443.6 423.2 L444.1 425.1 L442.9 425.6 L432.6 415.0 L425.4 412.6 L426.1 411.7 L421.4 412.3 L422.2 413.1 L421.3 413.3 L419.1 412.8 L418.5 409.9 L419.2 409.6 L418.3 409.5 L418.9 408.5 L415.4 406.8 L407.1 397.0 L407.0 395.0 L409.3 395.7 L408.8 393.8 L412.7 395.2 L409.5 393.3 L405.1 388.4 L403.3 384.9 L403.8 379.5 L402.8 376.4 L398.7 371.8 L394.9 370.7 L392.5 379.1 L391.3 379.7 L390.9 377.7 L390.3 382.8 L388.7 382.4 L388.8 383.8 L384.7 376.9 L384.6 375.9 L386.2 375.5 L384.3 375.2 L384.5 371.2 L383.5 370.6 L383.0 366.8 L388.6 368.9 L389.9 366.8 L395.8 367.6 L398.8 363.3 L402.0 367.9 L403.8 366.8 L407.0 368.7 L409.8 368.2 L408.9 364.8 L410.5 363.9 L408.7 362.0 L411.6 359.9 L414.9 359.3 L415.2 354.8 L413.6 353.1 L414.4 350.9 L420.0 348.8 L420.5 347.0 L423.7 347.1 L423.1 344.4 L424.7 343.2 L427.3 344.2 Z M455.5 434.4 L456.4 437.6 L447.5 429.1 L445.0 428.3 L445.4 429.5 L437.5 424.7 L435.1 424.4 L434.4 423.1 L437.9 423.8 L445.3 428.0 L444.2 426.5 L446.3 426.4 L447.0 428.5 L455.5 434.4 Z M436.3 425.0 L437.2 426.3 L432.2 426.6 L429.3 426.0 L430.1 425.0 L429.0 424.7 L436.3 425.0 Z M429.9 421.4 L425.1 419.8 L428.3 420.0 L427.9 419.1 L430.4 420.5 L437.2 421.4 L429.9 421.4 Z M427.0 417.8 L425.6 416.7 L425.9 415.3 L432.8 417.2 L431.6 418.2 L427.0 417.8 Z M403.2 388.6 L401.1 385.3 L405.6 389.4 L406.1 390.3 L403.7 388.8 L408.5 393.4 L407.4 393.0 L408.2 394.3 L406.6 394.0 L406.7 392.6 L403.5 390.2 L403.2 388.6 Z M396.8 388.5 L398.1 390.3 L395.6 388.3 L395.2 385.0 L396.8 388.5 Z M397.8 386.3 L397.8 387.3 L396.6 386.4 L394.6 380.6 L394.7 379.8 L396.0 380.6 L396.3 379.5 L394.4 376.0 L395.1 374.5 L397.2 379.2 L397.8 386.3 Z M400.9 379.8 L399.5 379.0 L399.4 377.5 L397.8 377.8 L396.5 376.6 L398.1 375.5 L398.3 372.9 L402.0 378.4 L400.9 379.8 Z"><title>Croatia</title></path>
+<path class="region-context" d="M385.0 368.0 L383.9 366.2 L386.6 365.9 L386.0 365.0 L388.0 365.2 L388.7 364.1 L387.0 361.5 L384.1 360.0 L384.5 356.0 L383.1 356.4 L382.4 355.5 L384.9 351.5 L381.6 350.9 L380.9 349.0 L385.5 345.3 L385.9 343.8 L396.2 345.6 L398.2 347.0 L401.9 344.1 L403.0 341.8 L405.9 340.8 L412.2 341.5 L414.3 339.3 L417.5 339.1 L419.9 340.3 L419.4 336.7 L421.1 335.9 L424.5 336.5 L424.3 338.7 L425.7 340.4 L425.1 341.0 L427.3 344.2 L424.7 343.2 L423.1 344.4 L423.7 347.1 L420.5 347.0 L420.0 348.8 L414.4 350.9 L413.6 353.1 L415.2 354.8 L414.9 359.3 L411.6 359.9 L408.7 362.0 L410.5 363.9 L408.9 364.8 L409.8 368.2 L407.0 368.7 L403.8 366.8 L402.0 367.9 L398.8 363.3 L395.8 367.6 L389.9 366.8 L388.6 368.9 L385.0 368.0 Z"><title>Slovenia</title></path>
+<path class="region-context" d="M444.0 426.8 L442.6 425.8 L444.1 425.1 L443.6 423.2 L438.6 417.4 L438.4 413.7 L434.8 411.7 L424.5 399.5 L422.8 396.7 L421.4 389.5 L419.8 389.0 L420.1 387.1 L415.7 383.8 L417.1 373.7 L420.0 373.7 L421.5 376.3 L424.3 378.5 L427.5 373.5 L431.6 374.4 L433.3 372.0 L437.1 375.2 L438.3 374.2 L441.5 375.9 L444.4 374.8 L446.7 377.1 L449.1 375.1 L451.3 376.3 L452.6 374.9 L456.7 377.3 L457.2 376.4 L459.1 376.5 L460.7 378.5 L460.6 380.5 L462.2 381.7 L466.5 380.2 L469.2 381.1 L465.4 392.7 L466.1 394.7 L468.3 395.1 L472.8 400.2 L471.6 401.9 L467.8 401.1 L467.2 402.4 L470.6 406.9 L471.0 411.4 L469.8 411.9 L468.9 410.4 L467.0 412.1 L464.6 412.7 L463.5 411.8 L462.5 412.7 L464.8 417.2 L463.7 418.2 L462.7 416.4 L461.2 416.5 L458.8 419.0 L458.5 423.8 L455.7 424.4 L455.6 428.5 L457.2 431.9 L456.3 434.3 L454.7 434.2 L449.0 430.2 L446.3 426.4 L444.0 426.8 Z"><title>Bosnia and Herzegovina</title></path>
+<path class="region-state" data-region="europe" data-country="DEU" d="M387.6 292.4 L387.4 295.9 L386.1 298.0 L382.3 296.8 L381.5 301.3 L371.7 307.3 L375.4 313.4 L374.0 316.3 L375.9 316.5 L376.6 317.7 L375.6 322.1 L372.3 320.1 L372.1 317.5 L368.2 318.4 L367.1 317.0 L364.4 317.3 L364.4 316.1 L363.5 316.7 L363.4 319.0 L355.3 319.3 L354.3 321.1 L352.2 321.2 L351.8 322.6 L349.6 323.8 L349.0 323.0 L345.9 323.9 L344.1 320.7 L340.0 319.9 L338.6 320.6 L337.8 319.6 L337.8 323.7 L333.8 326.6 L334.5 324.3 L332.7 324.6 L330.7 320.4 L329.0 320.6 L328.3 319.3 L325.8 320.9 L319.5 317.5 L315.0 317.8 L313.8 316.3 L312.6 316.9 L312.5 315.5 L310.6 314.5 L307.8 317.0 L308.8 318.2 L311.0 317.8 L310.3 319.3 L305.5 318.6 L302.7 320.0 L299.4 319.2 L297.4 320.4 L296.3 319.9 L297.1 319.2 L296.0 319.4 L294.9 316.6 L296.5 310.6 L296.0 307.0 L298.4 302.1 L299.3 295.9 L303.4 291.5 L305.0 288.0 L301.1 286.3 L296.7 286.2 L293.4 283.2 L291.4 284.7 L288.5 283.8 L288.0 284.6 L287.5 282.9 L286.1 282.3 L284.9 282.3 L284.7 283.7 L283.3 283.5 L280.2 277.3 L277.7 276.6 L280.0 268.9 L277.1 268.0 L274.1 263.1 L274.8 259.3 L278.2 257.0 L277.6 253.2 L275.2 252.3 L276.3 250.1 L272.8 248.0 L272.3 246.3 L273.6 243.4 L272.7 241.9 L270.8 242.1 L270.6 240.9 L274.8 237.8 L273.5 236.5 L275.7 232.4 L275.5 229.7 L274.1 226.6 L271.8 224.6 L271.6 222.9 L274.9 222.0 L274.5 220.8 L277.7 222.5 L278.2 221.6 L283.6 220.5 L284.5 218.9 L282.6 217.1 L287.7 213.2 L288.1 210.1 L287.0 208.1 L283.2 207.9 L282.5 206.0 L283.6 205.6 L283.5 203.9 L287.6 204.1 L288.3 199.6 L290.2 195.6 L290.2 190.0 L291.1 188.3 L292.7 188.6 L287.7 187.0 L288.1 183.8 L289.4 183.3 L288.6 182.1 L290.7 180.3 L302.5 179.4 L304.5 182.9 L303.2 184.8 L305.1 186.2 L306.7 184.7 L305.5 183.5 L306.0 181.5 L310.2 183.1 L309.3 184.4 L309.5 187.4 L310.4 183.1 L309.2 179.5 L310.7 175.7 L311.9 175.2 L314.7 176.6 L319.9 175.6 L325.3 182.0 L329.0 183.1 L325.3 181.6 L322.6 176.6 L315.5 174.1 L314.3 171.9 L316.7 172.0 L317.0 170.4 L316.1 169.3 L314.7 169.8 L314.0 168.6 L316.2 165.4 L312.0 166.5 L310.9 165.0 L312.3 164.5 L311.6 163.4 L315.1 163.1 L316.9 161.1 L312.2 155.9 L311.8 152.2 L315.3 152.1 L319.6 153.2 L320.3 154.3 L325.3 152.9 L328.9 155.4 L330.7 154.9 L331.7 156.6 L330.4 157.3 L332.0 157.4 L331.9 159.9 L329.1 161.8 L333.6 161.4 L334.5 162.1 L333.5 165.3 L336.1 162.5 L342.2 165.6 L348.2 163.9 L347.1 164.5 L347.1 168.5 L342.5 171.5 L344.5 173.5 L348.7 172.3 L349.7 173.9 L351.1 173.6 L352.9 174.8 L353.8 171.9 L356.3 169.1 L362.2 168.2 L362.6 170.4 L362.5 168.5 L365.9 165.7 L368.7 161.5 L374.4 162.8 L367.3 163.8 L366.3 166.5 L367.6 166.8 L366.9 166.5 L367.9 165.1 L370.9 163.3 L370.9 164.2 L373.4 164.5 L376.1 162.8 L377.3 166.3 L379.8 167.3 L382.4 170.4 L386.0 168.7 L387.4 170.3 L386.5 171.9 L388.9 174.2 L387.6 176.1 L390.8 178.3 L394.2 178.4 L393.4 179.4 L396.8 189.8 L395.3 194.4 L392.4 196.5 L392.1 199.0 L399.8 205.2 L398.3 209.7 L398.9 211.8 L400.7 213.0 L400.4 215.7 L401.5 216.7 L398.9 222.9 L401.0 226.2 L400.7 229.2 L404.3 231.3 L405.3 235.9 L403.7 241.5 L401.1 245.6 L399.3 244.8 L399.5 243.1 L398.4 243.3 L398.7 241.9 L397.4 240.5 L394.5 240.5 L393.8 241.7 L395.9 243.1 L395.4 244.0 L389.7 245.8 L387.8 247.6 L383.8 248.0 L382.2 250.5 L381.0 249.8 L377.9 252.8 L375.7 252.9 L374.9 254.9 L372.9 254.0 L368.4 255.3 L365.3 260.5 L364.4 258.3 L362.0 257.0 L364.5 263.2 L367.5 264.6 L368.6 266.4 L366.5 270.1 L370.3 277.2 L372.3 279.4 L375.6 280.3 L378.2 284.3 L380.0 284.9 L382.3 288.3 L384.5 288.3 L387.6 292.4 Z M393.4 174.1 L393.2 175.5 L387.9 176.1 L389.3 175.0 L388.9 172.8 L391.0 174.0 L391.0 172.6 L389.5 171.2 L388.7 172.5 L388.3 171.5 L386.9 172.2 L387.5 170.4 L386.8 168.9 L393.4 174.1 Z M349.9 161.7 L350.8 163.2 L347.8 163.2 L346.2 162.0 L347.9 160.4 L349.9 161.7 Z M385.8 163.7 L386.8 164.8 L386.2 166.3 L385.1 165.9 L386.0 165.1 L384.6 165.4 L385.3 164.6 L382.7 165.0 L380.9 166.4 L381.6 167.5 L380.1 166.9 L380.5 166.2 L377.8 166.0 L377.8 164.1 L379.5 163.9 L377.9 162.9 L379.6 161.7 L377.7 160.3 L379.9 160.8 L381.0 159.3 L380.7 160.7 L381.1 159.8 L381.9 161.4 L383.2 160.9 L383.2 159.6 L382.1 159.9 L381.0 158.7 L379.3 159.8 L379.9 158.0 L379.0 157.7 L381.7 156.9 L381.8 159.3 L385.0 159.3 L385.5 160.3 L384.1 162.3 L385.8 163.7 Z M307.4 151.0 L307.8 152.2 L311.7 152.2 L306.6 152.9 L306.2 155.7 L306.3 152.3 L308.2 148.3 L308.9 148.7 L307.9 148.8 L307.4 151.0 Z" tabindex="0" role="button" aria-label="Germany, Britain to Poland"><title>Germany</title></path>
+<path class="region-state" data-region="europe" data-country="LUX" d="M274.4 261.4 L275.0 265.5 L277.1 268.0 L280.0 268.8 L280.0 270.8 L278.6 272.1 L277.7 276.6 L275.5 275.6 L272.1 277.0 L269.6 274.8 L271.0 272.3 L268.5 266.9 L272.1 260.4 L274.4 261.4 Z" tabindex="0" role="button" aria-label="Luxembourg, Britain to Poland"><title>Luxembourg</title></path>
+<path class="region-state" data-region="europe" data-country="BEL" d="M221.5 239.3 L233.7 232.7 L234.7 235.9 L237.5 234.7 L242.2 236.6 L245.7 234.5 L246.5 232.9 L247.6 235.2 L247.1 232.9 L249.3 233.1 L248.8 231.2 L250.8 230.4 L250.9 231.5 L252.5 231.7 L254.5 230.0 L255.4 230.8 L254.4 231.9 L256.6 232.3 L258.8 230.7 L258.9 232.7 L261.1 235.4 L265.2 234.8 L266.3 236.6 L270.1 237.7 L269.2 242.2 L267.1 245.2 L268.3 246.9 L272.6 247.0 L275.0 249.9 L276.3 250.1 L275.2 252.3 L277.6 253.2 L278.2 257.0 L275.0 259.1 L274.4 261.4 L272.1 260.4 L268.5 266.7 L268.6 268.8 L271.0 272.3 L270.3 274.2 L264.7 275.6 L261.8 271.2 L260.4 271.3 L257.5 268.8 L255.9 269.1 L255.9 266.2 L254.8 265.1 L256.0 261.4 L255.2 260.5 L253.3 262.3 L252.7 264.5 L249.6 265.7 L245.2 264.8 L246.3 262.8 L245.1 261.3 L246.1 258.3 L243.3 256.3 L239.6 256.3 L238.8 257.4 L237.5 253.3 L232.5 252.1 L232.0 248.3 L230.4 246.4 L226.9 248.2 L225.4 247.6 L222.5 244.8 L222.8 242.2 L221.5 239.3 Z" tabindex="0" role="button" aria-label="Belgium, Britain to Poland"><title>Belgium</title></path>
+<path class="region-state" data-region="europe" data-country="DNK" d="M311.8 152.2 L312.1 146.8 L310.3 146.5 L309.4 148.3 L308.8 147.4 L309.2 145.3 L312.2 146.6 L311.1 139.8 L308.6 139.2 L306.7 136.5 L305.6 137.1 L306.7 139.1 L303.5 137.3 L304.7 133.1 L303.9 127.2 L304.9 131.2 L307.8 129.0 L306.2 125.2 L304.3 124.4 L304.0 127.1 L303.6 126.4 L304.7 111.6 L305.2 110.7 L305.0 112.3 L306.6 114.3 L310.4 113.7 L311.4 116.0 L312.7 115.9 L313.3 114.1 L312.1 112.6 L315.5 110.7 L314.4 110.4 L316.1 108.6 L317.7 108.4 L319.3 110.7 L317.6 112.4 L317.6 114.0 L319.0 111.8 L320.8 112.5 L320.4 113.7 L321.6 114.8 L322.2 114.0 L321.1 114.1 L321.3 111.0 L319.2 111.2 L320.3 109.9 L319.3 108.5 L319.7 105.5 L323.2 103.5 L325.7 104.8 L326.9 103.2 L330.2 102.7 L328.5 101.6 L320.4 104.0 L318.4 102.7 L312.0 105.2 L309.3 108.8 L309.8 111.0 L308.1 111.2 L310.7 111.2 L310.3 113.4 L305.6 109.2 L305.7 110.8 L305.7 108.4 L311.1 101.3 L322.8 100.3 L331.0 90.5 L334.4 90.3 L340.6 87.0 L337.8 91.0 L339.5 94.1 L339.4 98.7 L336.6 103.8 L335.0 104.2 L331.4 101.9 L330.4 102.7 L331.5 102.1 L336.1 104.5 L335.4 106.2 L336.5 110.5 L333.6 110.4 L328.6 112.3 L333.7 110.6 L336.4 110.8 L336.5 112.8 L334.6 114.2 L334.2 116.2 L336.3 113.1 L338.4 115.0 L343.5 114.7 L345.6 116.7 L344.9 119.3 L342.6 121.7 L342.3 123.4 L340.7 121.5 L339.5 124.6 L338.9 123.1 L336.7 122.3 L338.7 122.0 L338.9 120.6 L337.4 120.1 L334.7 123.6 L335.5 126.5 L334.1 130.7 L333.0 129.6 L329.5 130.3 L332.1 131.2 L331.5 133.8 L328.4 134.4 L324.9 133.5 L329.3 135.5 L324.1 138.6 L326.5 138.9 L325.4 140.0 L327.2 144.1 L326.8 145.3 L323.9 146.2 L323.5 146.9 L325.0 147.9 L323.1 149.0 L325.3 148.7 L327.5 149.9 L327.7 153.6 L325.9 152.9 L325.8 151.4 L323.2 154.2 L321.4 154.4 L315.3 152.1 L311.8 152.2 Z M358.6 155.9 L358.1 157.7 L352.8 158.3 L346.3 155.0 L347.8 153.7 L346.4 152.0 L349.6 150.7 L354.9 154.1 L355.7 151.8 L358.6 155.9 Z M338.1 152.1 L339.1 153.2 L337.1 153.7 L334.2 150.3 L337.7 152.7 L338.1 152.1 Z M367.0 149.1 L369.0 150.8 L366.0 150.7 L363.9 152.4 L362.6 151.9 L363.5 150.1 L365.1 150.1 L364.6 148.4 L367.0 149.1 Z M331.6 150.4 L332.4 152.5 L331.0 153.0 L329.6 152.4 L331.3 152.7 L330.6 152.0 L328.2 151.7 L327.9 150.2 L329.2 151.0 L328.5 149.4 L326.0 148.5 L328.4 148.0 L331.6 150.4 Z M344.0 148.8 L345.5 146.3 L341.7 155.9 L340.3 153.5 L342.1 152.4 L341.7 151.4 L344.0 148.8 Z M407.2 146.8 L406.0 150.0 L401.8 148.6 L400.3 147.5 L401.5 142.7 L407.2 146.8 Z M341.3 148.3 L339.4 149.1 L332.7 147.8 L333.8 146.6 L331.5 145.3 L331.2 146.9 L329.8 141.8 L327.1 139.1 L328.7 139.7 L326.8 138.2 L328.7 137.2 L329.8 138.2 L336.0 135.7 L339.1 137.6 L337.6 139.3 L338.4 139.7 L340.4 138.5 L339.8 137.8 L340.7 135.8 L342.4 138.7 L339.6 139.7 L341.7 139.7 L343.7 143.2 L342.8 143.2 L343.0 147.0 L341.3 148.3 Z M369.9 134.1 L370.8 136.1 L369.0 137.2 L368.5 135.7 L369.9 134.1 Z M339.7 130.0 L339.5 127.0 L341.3 129.7 L340.0 132.4 L339.0 130.9 L339.7 130.0 Z M361.5 152.3 L363.4 153.5 L360.3 156.8 L360.1 159.7 L358.9 157.6 L359.5 156.2 L356.6 151.2 L359.1 150.2 L355.2 147.7 L358.3 148.7 L356.7 146.9 L358.0 146.5 L356.9 146.3 L356.7 145.0 L350.0 145.2 L350.4 144.0 L349.0 141.9 L347.5 141.6 L349.3 140.6 L348.6 138.3 L347.4 138.1 L348.3 136.6 L345.1 134.5 L347.5 134.7 L344.3 132.8 L348.6 132.7 L349.0 133.8 L349.0 133.0 L351.3 132.5 L351.3 130.6 L353.2 130.6 L353.7 129.0 L350.2 127.0 L355.0 128.3 L357.5 127.6 L357.1 129.1 L355.9 129.1 L356.7 131.3 L355.1 131.9 L357.0 131.6 L357.4 132.7 L355.8 133.1 L357.1 133.1 L357.6 134.7 L360.2 130.3 L359.9 128.5 L361.6 133.0 L359.5 134.7 L360.9 133.8 L361.8 134.9 L361.2 128.3 L358.6 128.1 L363.3 124.6 L365.7 124.0 L370.0 125.9 L368.4 128.6 L369.7 133.6 L363.8 138.7 L367.3 141.5 L367.7 143.2 L363.6 144.6 L362.3 146.6 L362.0 145.7 L361.1 146.0 L363.5 147.4 L362.6 148.1 L363.1 149.9 L359.4 149.9 L359.2 151.4 L360.2 151.0 L361.5 152.3 Z M314.2 109.9 L311.7 111.4 L309.6 110.1 L311.9 108.1 L311.6 106.5 L314.0 106.1 L315.5 104.5 L314.2 109.9 Z M348.3 96.5 L348.9 97.3 L347.1 97.4 L346.6 99.4 L344.0 98.0 L348.3 96.5 Z" tabindex="0" role="button" aria-label="Denmark, Britain to Poland"><title>Denmark</title></path>
+<path class="region-state" data-region="europe" data-country="POL" d="M461.3 275.4 L460.7 271.8 L458.2 270.7 L457.3 266.3 L453.4 266.3 L449.1 263.1 L449.6 264.1 L446.7 264.8 L445.1 262.0 L443.7 261.7 L443.0 260.4 L445.4 259.2 L444.8 257.1 L440.6 258.7 L437.1 255.5 L432.8 254.3 L434.6 259.2 L431.7 259.9 L429.4 262.1 L424.7 255.7 L422.6 254.9 L425.9 251.2 L424.6 249.5 L420.9 249.4 L419.4 250.4 L419.3 248.7 L417.4 248.7 L416.6 247.2 L411.5 245.9 L410.2 246.4 L408.9 242.4 L407.1 241.0 L404.4 241.5 L404.7 244.5 L402.2 244.5 L405.3 235.1 L404.2 231.0 L400.7 229.2 L401.0 226.2 L398.9 222.9 L401.5 216.7 L400.4 215.7 L400.7 213.0 L398.9 211.8 L398.3 209.7 L399.8 205.2 L392.1 199.0 L392.4 196.5 L395.3 194.4 L396.8 189.8 L394.2 179.6 L394.6 178.4 L399.0 181.9 L399.4 180.6 L398.3 179.5 L399.5 176.1 L398.9 177.0 L396.6 174.8 L395.0 176.8 L392.8 174.8 L396.3 174.5 L417.6 167.0 L422.3 166.7 L422.8 165.8 L421.7 166.0 L424.4 164.7 L424.4 163.5 L428.1 159.9 L433.5 158.8 L439.3 155.6 L447.4 153.8 L453.7 153.5 L460.1 156.9 L461.4 158.9 L459.5 156.6 L455.4 154.8 L457.7 162.8 L462.1 164.7 L469.3 164.1 L472.7 162.2 L518.2 164.8 L520.2 163.5 L522.0 164.0 L523.3 165.9 L527.2 167.3 L529.2 169.1 L531.3 181.6 L535.7 192.1 L536.0 202.4 L528.4 206.8 L525.0 211.8 L525.4 212.9 L529.8 214.3 L532.0 216.5 L532.5 218.6 L530.4 226.2 L532.9 232.1 L531.9 234.3 L535.3 237.9 L537.0 242.7 L539.4 244.6 L536.7 245.7 L538.9 249.8 L537.0 254.9 L532.6 255.8 L517.7 274.1 L518.7 280.8 L517.9 283.4 L520.4 285.1 L520.5 287.2 L508.5 282.5 L506.8 279.5 L502.0 277.3 L494.2 277.5 L494.3 278.9 L492.0 280.4 L488.6 277.9 L483.2 278.1 L482.7 279.3 L480.5 280.0 L479.2 283.1 L477.6 281.9 L475.0 282.6 L475.1 278.1 L473.0 277.9 L470.5 273.4 L467.2 275.5 L465.9 278.0 L463.2 278.2 L463.2 275.8 L461.3 275.4 Z" tabindex="0" role="button" aria-label="Poland, Britain to Poland"><title>Poland</title></path>
+<path class="region-state" data-region="europe" data-country="GBR" d="M77.9 148.2 L80.7 148.7 L82.1 145.4 L85.1 145.7 L89.2 144.1 L94.7 145.0 L96.4 150.2 L99.1 153.9 L100.4 154.8 L99.2 153.4 L99.9 153.1 L100.8 154.5 L97.8 157.3 L97.6 158.8 L99.9 157.1 L102.6 157.2 L104.6 161.6 L103.9 164.5 L103.3 165.0 L102.4 163.5 L102.5 160.6 L100.6 159.5 L101.7 162.6 L100.5 164.6 L102.4 163.9 L102.8 165.9 L101.3 167.4 L98.2 167.4 L97.8 170.3 L95.6 171.9 L91.0 170.2 L90.7 171.2 L86.9 171.7 L86.8 168.8 L84.6 168.0 L83.3 164.9 L81.3 163.2 L78.7 165.0 L79.3 167.6 L77.9 168.2 L77.4 169.8 L76.7 169.2 L77.0 170.1 L68.9 167.9 L68.6 166.1 L64.3 162.1 L71.1 158.9 L67.8 156.8 L73.5 155.7 L75.6 149.7 L77.9 148.2 Z M145.2 227.2 L142.4 228.8 L140.7 228.4 L137.6 232.2 L132.4 232.2 L129.5 230.1 L128.0 227.1 L126.0 227.3 L125.2 228.6 L121.4 228.6 L121.4 227.2 L124.6 225.8 L121.0 225.8 L120.3 223.3 L118.8 224.5 L116.1 224.6 L115.1 226.4 L111.8 227.7 L109.2 225.8 L113.2 225.0 L113.5 223.1 L111.9 223.6 L112.2 224.9 L108.2 225.5 L107.3 224.5 L109.3 223.5 L109.1 221.7 L106.3 221.5 L109.9 217.8 L113.3 218.1 L115.0 215.8 L121.0 213.5 L124.0 210.1 L124.8 206.3 L126.4 205.9 L124.8 206.0 L123.8 204.6 L125.8 201.6 L124.9 201.9 L123.4 199.9 L124.5 197.2 L119.6 198.0 L118.0 200.4 L114.4 200.4 L120.4 194.9 L120.6 193.0 L123.0 190.6 L128.1 188.9 L127.4 187.8 L131.5 189.0 L135.5 187.5 L139.0 190.2 L137.6 186.6 L139.5 185.6 L142.1 189.0 L144.7 187.5 L141.4 187.6 L138.8 182.8 L141.8 178.7 L139.6 178.0 L139.5 174.8 L142.4 173.4 L142.8 172.3 L141.5 171.9 L143.3 169.8 L142.5 168.2 L143.3 167.0 L141.2 169.1 L139.6 167.6 L138.2 171.2 L136.8 170.1 L137.3 166.7 L135.8 168.3 L131.0 161.0 L134.6 152.5 L140.0 150.4 L131.9 149.9 L131.8 152.5 L128.4 153.1 L128.3 152.4 L128.2 153.8 L125.4 155.1 L124.7 153.7 L123.8 155.0 L122.7 152.9 L121.6 153.5 L119.7 151.9 L120.6 154.5 L120.0 157.1 L113.0 152.9 L111.6 154.3 L113.0 158.2 L111.6 157.6 L111.6 156.0 L108.6 152.6 L108.4 149.6 L109.2 149.1 L111.0 151.6 L110.2 149.2 L110.8 146.6 L116.5 138.5 L115.4 136.0 L112.1 133.6 L113.0 132.5 L112.6 128.8 L113.9 127.9 L118.5 128.6 L115.7 127.8 L113.3 125.1 L114.2 127.1 L113.1 127.2 L114.5 122.2 L113.1 124.4 L112.1 123.1 L112.5 127.2 L111.6 127.0 L111.4 129.7 L110.3 129.6 L109.1 126.7 L109.6 129.2 L108.3 127.6 L107.4 129.4 L108.0 130.8 L106.4 130.1 L105.9 127.0 L112.1 120.6 L105.5 126.7 L104.4 126.3 L106.2 131.9 L103.7 135.1 L104.2 136.3 L102.3 140.0 L103.2 141.6 L101.9 142.8 L99.4 142.6 L100.9 134.4 L104.2 130.5 L102.1 132.3 L101.2 131.6 L102.5 128.4 L101.0 129.5 L100.7 128.9 L102.5 126.1 L100.5 128.3 L103.1 125.0 L103.4 122.6 L102.0 123.7 L103.7 121.0 L102.2 121.2 L102.5 119.4 L104.3 118.7 L103.0 118.7 L104.2 116.9 L107.9 116.7 L110.0 114.0 L108.0 116.4 L105.4 116.4 L104.9 115.4 L104.2 116.2 L104.6 114.6 L107.4 114.0 L104.8 114.5 L106.2 111.8 L111.0 110.6 L107.4 110.5 L109.2 108.2 L101.0 115.6 L99.9 113.9 L98.4 114.4 L96.1 112.3 L98.6 112.6 L98.2 111.8 L99.7 110.9 L102.9 111.0 L93.8 111.4 L92.8 110.3 L99.8 109.0 L98.4 108.0 L101.2 107.0 L97.4 106.5 L98.4 106.3 L98.7 104.1 L103.2 104.0 L101.7 104.3 L99.5 102.3 L101.4 101.1 L105.0 101.6 L100.9 100.5 L102.4 98.0 L104.9 98.8 L103.5 97.7 L104.4 96.8 L102.4 97.7 L100.2 97.2 L104.3 94.4 L102.6 95.8 L101.5 95.5 L101.8 94.5 L99.0 95.9 L98.6 90.8 L101.5 92.4 L103.4 91.7 L101.2 91.6 L99.1 89.4 L99.3 88.1 L101.0 87.8 L99.1 87.1 L99.0 85.0 L100.6 84.2 L102.0 86.4 L101.9 82.8 L103.8 84.5 L104.8 83.3 L107.7 84.7 L105.5 82.5 L109.9 85.0 L104.3 79.3 L106.5 79.6 L107.4 77.8 L105.2 75.2 L109.0 75.0 L111.9 76.1 L111.2 75.5 L112.0 75.1 L110.2 75.2 L108.4 73.1 L108.8 71.7 L110.7 72.3 L109.5 71.7 L111.0 71.2 L109.4 69.6 L111.1 66.8 L113.3 67.4 L113.6 69.2 L114.2 67.3 L115.9 68.5 L114.4 70.9 L117.0 68.1 L118.6 68.3 L119.4 69.2 L118.3 70.9 L120.6 68.9 L122.2 69.2 L125.2 67.6 L127.2 68.3 L131.5 66.8 L135.0 67.5 L134.8 65.7 L140.0 66.5 L138.4 69.5 L139.5 70.5 L138.4 72.7 L125.6 82.7 L124.4 82.0 L125.8 83.3 L125.5 84.2 L121.2 84.3 L119.9 83.3 L121.1 84.6 L125.0 85.4 L128.9 84.5 L125.8 88.1 L124.5 87.4 L119.6 90.3 L125.5 88.3 L124.1 90.8 L121.8 91.4 L122.6 91.8 L122.0 92.7 L125.1 91.3 L124.4 90.7 L131.6 89.4 L134.3 87.5 L139.8 88.8 L141.6 88.0 L148.7 88.8 L155.1 88.0 L157.5 90.0 L158.6 93.2 L155.3 96.8 L152.3 106.0 L148.8 109.8 L147.5 113.4 L144.3 116.2 L139.4 116.6 L135.6 118.6 L142.0 116.5 L143.2 117.2 L143.2 119.0 L146.5 120.6 L143.5 122.6 L140.8 122.2 L137.9 125.5 L135.3 126.3 L128.0 124.5 L130.7 126.7 L139.2 128.2 L141.2 127.6 L142.9 125.6 L145.7 125.6 L146.4 126.9 L153.0 128.9 L157.7 135.3 L160.5 136.4 L162.1 146.2 L165.7 155.6 L167.2 156.6 L166.7 158.4 L167.7 157.9 L176.2 161.8 L179.0 167.0 L183.3 170.1 L181.2 172.2 L186.4 180.9 L186.4 182.4 L186.2 181.4 L183.1 181.1 L180.6 178.7 L173.8 179.5 L180.3 179.4 L187.7 186.0 L189.7 192.2 L184.6 198.2 L190.1 200.9 L192.8 196.3 L203.2 197.2 L208.6 200.7 L210.1 204.1 L210.5 207.3 L207.7 216.6 L204.0 219.8 L201.5 217.8 L203.1 219.4 L200.2 219.5 L203.3 219.7 L202.1 221.2 L203.3 221.1 L203.2 222.0 L200.1 223.6 L198.8 222.0 L197.3 224.2 L194.7 224.8 L195.6 225.5 L198.1 224.3 L198.0 227.9 L195.8 229.2 L191.1 229.7 L190.1 230.9 L194.6 230.4 L195.1 231.1 L192.9 232.3 L194.9 232.5 L195.1 231.7 L195.7 233.0 L198.8 233.3 L205.7 232.6 L204.7 233.8 L204.8 237.8 L200.1 239.8 L198.6 241.7 L198.8 243.2 L195.6 242.9 L193.6 244.5 L189.8 245.4 L188.4 247.1 L180.5 245.2 L173.3 246.4 L172.8 247.5 L170.6 244.9 L168.5 246.3 L168.7 244.9 L167.3 244.9 L167.5 246.3 L162.9 243.2 L165.1 245.9 L161.5 247.7 L159.5 247.3 L155.9 248.4 L154.5 247.3 L153.8 248.2 L155.7 248.7 L155.5 250.4 L149.2 249.4 L148.4 252.1 L147.9 250.7 L142.3 247.4 L136.5 248.8 L134.9 250.1 L133.5 248.7 L133.2 253.7 L132.1 254.3 L133.2 254.9 L131.0 257.0 L130.6 259.1 L128.7 259.3 L126.2 256.8 L124.8 257.3 L122.7 253.7 L121.4 255.1 L122.8 255.6 L122.8 256.8 L120.7 255.7 L115.4 256.3 L113.9 258.9 L110.9 260.9 L110.1 259.7 L109.1 262.0 L110.1 262.8 L108.1 265.1 L106.4 262.3 L103.9 261.2 L102.6 262.8 L100.6 263.0 L100.9 260.5 L106.3 258.4 L110.2 254.4 L110.7 251.9 L111.7 251.3 L113.2 252.4 L112.1 250.7 L114.0 250.6 L117.1 246.5 L117.9 241.0 L120.7 241.4 L122.6 239.6 L122.3 236.9 L129.0 235.6 L134.7 237.0 L140.0 236.9 L140.7 232.5 L144.8 229.6 L149.4 223.6 L145.2 227.2 Z M168.5 247.9 L167.3 250.4 L165.6 250.9 L162.6 248.9 L161.4 249.1 L165.0 246.5 L168.5 247.9 Z M124.2 188.5 L125.0 188.6 L124.2 189.8 L119.6 192.6 L120.0 191.4 L118.3 191.4 L117.2 189.3 L117.2 186.6 L120.8 186.0 L122.6 188.7 L124.2 188.5 Z M109.9 138.2 L109.8 139.4 L108.5 139.9 L105.8 138.8 L105.1 135.0 L106.5 133.3 L108.6 134.3 L109.9 138.2 Z M95.8 133.1 L95.4 134.7 L92.0 136.6 L91.5 135.4 L92.6 134.7 L91.4 133.5 L92.5 132.0 L91.4 131.9 L88.8 134.2 L89.7 130.4 L91.3 129.5 L91.6 131.1 L94.2 128.3 L95.8 133.1 Z M99.2 124.4 L100.7 123.6 L96.8 131.4 L95.8 131.6 L95.1 128.9 L97.9 127.5 L96.3 127.3 L99.2 124.4 Z M84.2 114.6 L85.5 114.8 L83.3 116.8 L82.0 116.4 L81.7 115.4 L84.2 114.6 Z M100.8 117.0 L101.3 117.8 L100.0 117.5 L99.4 118.6 L100.6 118.6 L99.0 119.6 L98.1 118.8 L92.3 120.9 L90.9 120.0 L91.3 119.1 L92.6 119.8 L95.9 118.2 L93.2 118.2 L96.0 115.4 L94.3 116.1 L91.2 114.3 L91.4 113.1 L93.4 112.2 L95.4 112.3 L96.8 114.9 L99.2 115.1 L100.8 117.0 Z M75.7 103.8 L75.0 105.3 L73.3 105.1 L74.9 102.7 L75.7 103.8 Z M91.4 102.7 L92.6 103.8 L91.2 105.4 L89.5 104.0 L91.4 102.7 Z M77.9 96.6 L78.6 97.1 L77.7 98.7 L76.3 98.5 L77.7 100.4 L76.4 100.7 L78.3 101.5 L76.3 101.8 L74.8 98.7 L75.8 96.9 L75.2 95.2 L76.3 94.7 L78.2 96.3 L76.1 95.2 L76.1 95.9 L77.9 96.6 Z M77.6 93.0 L78.5 94.5 L75.5 93.9 L76.1 92.9 L77.6 93.0 Z M79.6 89.1 L80.6 89.6 L80.1 90.2 L78.3 89.6 L79.7 91.0 L76.9 91.4 L79.4 91.5 L79.2 92.4 L73.5 90.5 L74.5 88.9 L75.7 89.5 L76.9 88.3 L77.4 89.2 L78.8 88.3 L79.6 89.1 Z M87.9 96.1 L86.0 95.7 L84.7 93.6 L85.6 93.6 L85.7 92.3 L87.3 93.9 L86.9 92.6 L87.9 92.5 L86.6 91.4 L86.8 90.2 L91.6 93.5 L90.1 89.3 L91.6 88.0 L94.0 90.6 L93.5 95.0 L94.4 94.7 L94.8 96.5 L94.0 97.1 L97.7 98.5 L101.4 98.0 L100.8 99.7 L96.1 103.4 L96.4 101.4 L98.5 99.8 L96.4 100.1 L95.6 98.8 L94.9 101.2 L93.8 99.5 L91.5 100.4 L92.1 99.4 L91.1 99.8 L91.1 98.5 L89.1 96.9 L91.5 96.9 L88.4 94.6 L87.9 96.1 Z M82.2 87.1 L79.7 84.9 L80.3 85.5 L82.8 84.2 L82.1 83.6 L84.0 83.4 L83.9 82.7 L79.9 81.4 L82.5 80.0 L80.7 80.3 L81.2 79.4 L79.9 78.9 L79.9 77.0 L81.3 76.9 L81.1 75.6 L82.9 76.2 L83.6 78.8 L83.4 76.9 L85.8 76.9 L84.2 74.7 L92.6 69.5 L93.8 73.3 L90.8 75.8 L94.0 75.3 L93.9 76.2 L92.8 77.0 L90.3 76.4 L90.7 78.0 L87.1 79.2 L90.2 78.8 L91.0 80.3 L88.2 80.8 L89.5 81.7 L88.3 83.0 L86.5 82.8 L85.8 81.1 L87.5 79.9 L86.1 79.9 L85.0 81.1 L86.5 83.9 L84.6 83.5 L85.3 85.0 L83.7 85.0 L82.2 87.1 Z M136.7 63.1 L138.4 62.7 L135.9 63.4 L134.2 60.4 L136.7 60.7 L137.8 62.4 L136.7 63.1 Z M144.3 59.0 L144.6 59.9 L142.9 61.0 L140.6 59.2 L137.3 60.2 L137.0 57.4 L136.1 59.5 L135.1 58.7 L135.2 56.1 L136.2 55.0 L139.1 55.4 L140.4 57.0 L138.6 58.4 L143.5 58.5 L142.7 59.5 L143.3 60.0 L144.3 59.0 Z M148.5 51.6 L149.0 51.0 L149.3 51.8 L144.8 53.9 L146.0 51.6 L148.5 51.6 Z M168.3 25.9 L169.2 25.1 L167.9 26.7 L168.7 26.4 L168.7 27.2 L167.2 27.5 L168.6 28.1 L167.7 28.8 L168.4 29.2 L166.5 30.0 L167.9 32.0 L166.6 33.0 L167.3 34.1 L165.7 38.8 L164.2 37.5 L165.8 29.8 L164.9 30.8 L163.7 29.5 L164.6 30.6 L163.0 31.9 L162.0 31.0 L162.9 30.5 L162.3 29.9 L160.5 30.5 L159.6 28.9 L162.7 28.2 L162.9 29.1 L163.5 28.0 L164.4 28.9 L164.7 27.5 L165.9 27.3 L163.9 26.5 L163.2 24.2 L162.7 25.0 L160.8 24.4 L162.0 22.7 L164.1 23.7 L162.7 23.1 L163.6 21.5 L165.1 21.9 L165.3 20.7 L165.4 24.2 L164.3 26.2 L166.3 25.3 L165.4 24.7 L166.5 24.1 L167.5 25.6 L166.5 26.1 L168.3 25.9 Z M169.9 19.5 L169.8 20.9 L168.8 20.3 L169.4 23.9 L167.8 24.1 L167.2 20.7 L168.2 21.4 L168.4 18.6 L169.9 19.5 Z M171.1 19.8 L170.2 19.7 L170.6 17.1 L172.9 16.3 L172.3 19.8 L171.1 19.8 Z" tabindex="0" role="button" aria-label="United Kingdom, Britain to Poland"><title>United Kingdom</title></path>
+<path class="region-state" data-region="europe" data-country="NLD" d="M290.2 190.0 L290.2 195.6 L288.3 199.6 L287.9 203.6 L283.5 203.9 L283.6 205.6 L282.5 206.0 L283.2 207.9 L287.0 208.1 L288.1 210.1 L287.7 213.2 L282.5 217.3 L284.6 219.3 L283.2 220.7 L278.2 221.6 L277.7 222.5 L274.5 220.8 L274.9 222.0 L271.6 222.7 L271.8 224.6 L274.1 226.6 L275.7 230.8 L275.5 233.4 L273.5 236.5 L274.8 237.8 L271.7 240.6 L270.5 240.3 L270.8 242.1 L272.7 241.9 L273.6 243.4 L272.6 247.0 L268.3 246.9 L267.1 245.2 L269.2 242.2 L270.1 237.7 L266.3 236.6 L265.2 234.8 L261.1 235.4 L258.4 230.4 L256.6 232.3 L254.4 231.9 L255.3 231.8 L254.7 230.0 L252.5 231.7 L250.3 230.5 L248.8 231.2 L249.0 233.3 L243.2 230.9 L240.7 232.4 L235.3 229.4 L236.8 227.7 L240.7 227.3 L244.8 231.1 L247.4 231.1 L247.2 229.7 L243.1 227.8 L246.3 227.8 L244.9 226.7 L245.8 225.6 L243.0 222.8 L241.2 222.6 L244.4 222.0 L243.5 218.7 L245.3 218.3 L250.7 210.7 L254.2 196.3 L256.1 197.8 L259.1 196.6 L263.5 193.3 L264.5 190.5 L266.6 188.6 L272.4 186.3 L284.8 185.3 L285.9 187.5 L290.2 190.0 Z M233.7 232.7 L236.5 231.8 L240.8 233.5 L243.0 231.9 L246.5 232.9 L245.0 235.1 L240.4 236.6 L237.5 234.7 L234.3 235.7 L233.7 232.7 Z M243.8 225.6 L244.6 226.6 L242.7 227.0 L240.4 225.3 L238.8 225.7 L238.7 224.7 L242.4 224.4 L243.8 225.6 Z M256.4 193.0 L254.9 195.6 L253.9 195.5 L255.8 191.3 L256.4 193.0 Z" tabindex="0" role="button" aria-label="Netherlands, Britain to Poland"><title>Netherlands</title></path>
+</svg>
+
+<ul class="region-map-legend">
+<li><span class="swatch europe"></span> Britain to Poland</li>
+<li><span class="swatch context"></span> Neighboring countries</li>
+</ul>
+
+</div>
+
+</div>
+
 <div class="split">
 
 <div>
 
-<h3>One model, multiple regions</h3>
+<h3>One model, four regions</h3>
 
 <p>
 
-The plan is three regions, and one model
-that can be set to any of them.
+I have trained one species model for
+four places.
 
 </p>
 
@@ -3310,7 +3493,19 @@ Eastern United States
 </strong>
 
 <span class="status">
-The model that runs now
+Trained
+</span>
+
+</li>
+
+<li>
+
+<strong>
+Central United States and Texas
+</strong>
+
+<span class="status">
+Trained
 </span>
 
 </li>
@@ -3322,7 +3517,7 @@ Western United States
 </strong>
 
 <span class="status">
-Planned expansion
+Trained
 </span>
 
 </li>
@@ -3330,11 +3525,11 @@ Planned expansion
 <li>
 
 <strong>
-Europe, from Great Britain through Poland
+Britain to Poland
 </strong>
 
 <span class="status">
-Planned expansion
+Trained
 </span>
 
 </li>
@@ -3343,35 +3538,11 @@ Planned expansion
 
 <p>
 
-Poland is one of the places this is for,
-not the edge of a British list. The
-European region is a single span, from
-Great Britain through Poland, because
-those are the places I want a feeder
-to know. Great Britain and Poland are
-not separate projects, and neither is
-an afterthought.
-
-</p>
-
-<p>
-
-A Black-capped Chickadee in Ohio and a
-Willow Tit in Poland can look alike.
-The region is what keeps the Ohio bird
-a chickadee and the Polish bird a tit.
-A photograph from one of those places
-should not be read as if it were taken
-in the other.
-
-</p>
-
-<p>
-
-Species beyond that European span can
-be added later, to the same model.
-The decision so far is these three
-regions.
+The trained model can name 877 species.
+A setting keeps the names that belong
+in that place. Species beyond Britain
+to Poland can be added later, to the
+same model.
 
 </p>
 
@@ -3388,136 +3559,102 @@ things to find at a feeder.
 
 </div>
 
-<!-- Interactive profile vocabulary -->
+<!-- Interactive regional names -->
 
 <div class="profile-panel">
 
 <span class="eyebrow">
-Explore the species lists
+The list for this place
 </span>
 
-<h3>Which birds might visit?</h3>
+<div aria-live="polite" aria-atomic="true">
 
-<p class="small">
+<h3 id="regionPlace">Eastern United States</h3>
 
-Select a habitat to explore the
-Eastern U.S. species profiles
-I have assembled.
+<p class="profile-count-line">
+
+<strong id="regionCount">453</strong>
+birds on this list.
+The model can name 877.
 
 </p>
+
+</div>
 
 <div class="profile-options"
 id="profileOptions"
 role="group"
-aria-label="Select habitat profile"
+aria-label="Select region"
 hidden>
 
 <button type="button"
-data-profile="feeder"
-aria-pressed="false">
-
-Feeder
-
-</button>
-
-<button type="button"
-data-profile="yard"
-aria-pressed="false">
-
-Treed yard
-
-</button>
-
-<button type="button"
-data-profile="woodland"
-aria-pressed="false">
-
-Woodland
-
-</button>
-
-<button type="button"
-data-profile="lake"
+data-region="east"
 aria-pressed="true">
 
-Woodland &amp; lake
+Eastern US
+
+</button>
+
+<button type="button"
+data-region="central"
+aria-pressed="false">
+
+Central US &amp; Texas
+
+</button>
+
+<button type="button"
+data-region="west"
+aria-pressed="false">
+
+Western US
+
+</button>
+
+<button type="button"
+data-region="europe"
+aria-pressed="false">
+
+Britain to Poland
 
 </button>
 
 </div>
 
-<div aria-live="polite"
-aria-atomic="true">
+<div class="profile-description" aria-live="polite" aria-atomic="true">
 
-<div class="profile-count">
+<p id="regionText">
 
-<strong id="profileCount">
-226
-</strong>
-
-<span>
-species in this profile
-</span>
-
-</div>
-
-<div class="profile-track"
-aria-hidden="true">
-
-<div class="profile-fill"
-id="profileFill"></div>
-
-</div>
-
-<div class="profile-description">
-
-<h4 id="profileTitle">
-
-Woodland and lakeside
-
-</h4>
-
-<p id="profileText">
-
-A wooded property near freshwater
-also brings waterfowl, herons,
-kingfishers, and other wetland
-birds into consideration.
+East of the Mississippi, including Kentucky.
+The Saltmarsh Sparrow is on this list
+and on no other. Cardinals, Barred Owls,
+and Pileated Woodpeckers are birds
+this list can name.
 
 </p>
 
 <div class="profile-species"
-id="profileSpecies">
+id="regionSpecies">
 
-<span>Wood Duck</span>
-<span>Great Blue Heron</span>
-<span>Belted Kingfisher</span>
-<span>Common Loon</span>
-
-</div>
+<span>Saltmarsh Sparrow</span>
+<span>Northern Cardinal</span>
+<span>Barred Owl</span>
+<span>Pileated Woodpecker</span>
 
 </div>
 
 </div>
 
-<p class="small">
-
-These are curated species lists for
-model development, drawn from a
-larger Eastern vocabulary of 297 species.
-The original photograph evaluation
-used 157 named species.
-
-</p>
+</div>
 
 <noscript>
 
 <p>
 
-Feeder: 110 species<br>
-Treed yard: 123 species<br>
-Woodland: 168 species<br>
-Woodland and lake: 226 species
+Eastern United States: 453 birds<br>
+Central United States and Texas: 550 birds<br>
+Western United States: 595 birds<br>
+Britain to Poland: 402 birds
 
 </p>
 
@@ -3535,12 +3672,11 @@ The statistical design behind regional identification
 
 <p>
 
-The proposed architecture uses one
-species classifier trained on the
-union of the regional species lists.
-A regional mask determines which
-species are considered for a particular
-deployment.
+The trained model is one species
+classifier, fit on the union of the
+regional species lists. A regional
+mask determines which species are
+considered for a particular setting.
 
 </p>
 
@@ -3566,12 +3702,16 @@ are renormalized.
 <li>
 
 <strong>Within the region, but outside
-the selected habitat profile.</strong>
+a property profile.</strong>
 
-The probability assigned to these
-species is transferred to the
-other-bird category rather than
-redistributed among named species.
+The Eastern setting can be narrowed
+further. A species that belongs in
+the region, but not on that narrower
+list, has its probability transferred
+to the other-bird category rather
+than redistributed among named species.
+The other three regions name every
+species on their lists.
 
 </li>
 
@@ -3600,9 +3740,12 @@ and manual review.
 
 <p>
 
-Each regional and habitat configuration
-will have its own calibration parameters
-and identification thresholds.
+Each regional setting has its own
+calibration parameters and
+identification thresholds. On the
+held-out photographs, a name from
+each setting is right about 95% of
+the time.
 
 </p>
 
@@ -3616,19 +3759,19 @@ Why the additional species require relatively little computation
 
 <p>
 
-In the proposed species classifier,
-the final hidden layer has 512 units.
-Adding another output therefore requires
+In the species classifier, the final
+hidden layer has 512 units. Adding
+another output therefore requires
 512 additional weights and one bias.
 
 </p>
 
 <p>
 
-Expanding the classifier from 227 outputs
-to 888 outputs, for example, would add
-approximately 0.68 MB of half-precision
-parameters to that final layer.
+The earlier Eastern head had 158 outputs.
+The trained model has 878. That expansion
+adds about 0.74 MB of half-precision
+parameters to the final layer.
 
 </p>
 
@@ -3642,10 +3785,11 @@ model an attractive design for the Orin.
 
 <p>
 
-The more substantial work is assembling
+The more substantial work was assembling
 representative training data, reconciling
-species names across datasets, and evaluating
-identification performance across regions.
+species names across datasets, and
+evaluating identification performance
+across the four regions.
 
 </p>
 
@@ -3675,6 +3819,15 @@ In my initial photograph evaluation,
 when Little Sparrow assigned a bird
 a species name, it was correct
 95% of the time.
+
+</p>
+
+<p>
+
+These figures are that earlier Eastern
+evaluation, of 157 named species.
+The four-region model trained afterward
+is described in the section above.
 
 </p>
 
@@ -3961,7 +4114,8 @@ These results refer to the initial
 photograph models and their reference
 dataset labels. They are distinct from
 the evaluation of recorded feeder visits
-and the expanded regional models.
+and from the four-region model trained
+afterward.
 
 </p>
 
@@ -4424,10 +4578,11 @@ birdsong is most informative.
 
 <p>
 
-Expand the shared species model
-and evaluate regional and habitat
-configurations across North America
-and Europe.
+The shared model is trained for the
+four regions. Next I want to score
+feeder recordings with it, and to add
+the south Texas birds that still have
+no photographs.
 
 </p>
 
@@ -4911,109 +5066,103 @@ sortVisitors("visits");
 }
 
 /* ==========================================
-EASTERN HABITAT PROFILES
+REGIONAL NAMES
 
-Values correspond to the curated profiles
-in deckwatch_feeder_set.py.
-
-These are development vocabulary counts,
-not classification accuracy claims.
+Each card shows a name that setting keeps.
+The birds are on the trained regional lists.
 ========================================== */
 
-function initializeProfiles() {
+function initializeRegions() {
 
-const profiles = {
+const regions = {
 
-feeder: {
+east: {
 
-count: 110,
+place: "Eastern United States",
 
-title: "Feeder and backyard",
+count: 453,
 
 text:
-"The core list includes familiar feeder " +
-"visitors, woodpeckers, finches, sparrows, " +
-"raptors, owls, and other birds that may " +
-"be observed around a property.",
+"East of the Mississippi, including Kentucky. " +
+"The Saltmarsh Sparrow is on this list and on no other. " +
+"Cardinals, Barred Owls, and Pileated Woodpeckers " +
+"are birds this list can name.",
 
 species: [
 
+"Saltmarsh Sparrow",
 "Northern Cardinal",
-"House Finch",
-"Black-capped Chickadee",
-"Downy Woodpecker",
-"Song Sparrow"
+"Barred Owl",
+"Pileated Woodpecker"
 
 ]
 
 },
 
-yard: {
+central: {
 
-count: 123,
+place: "Central United States and Texas",
 
-title: "A treed backyard",
+count: 550,
 
 text:
-"Adding a treed yard brings additional " +
-"songbirds and migrating warblers into " +
-"consideration, including birds that may " +
-"stop briefly during migration.",
+"From Minnesota and the Dakotas through Texas. " +
+"Pyrrhuloxia and Couch's Kingbird are birds of this list. " +
+"The Scissor-tailed Flycatcher is here too, " +
+"and both meadowlarks are on the list.",
 
 species: [
 
-"American Redstart",
-"Magnolia Warbler",
-"Red-eyed Vireo",
-"Veery",
-"Northern Parula"
+"Pyrrhuloxia",
+"Couch's Kingbird",
+"Scissor-tailed Flycatcher",
+"Eastern Meadowlark"
 
 ]
 
 },
 
-woodland: {
+west: {
 
-count: 168,
+place: "Western United States",
 
-title: "A woodland setting",
+count: 595,
 
 text:
-"A forested property expands the list " +
-"to include additional woodland breeders, " +
-"migrant warblers, flycatchers, and " +
-"nocturnal visitors.",
+"Steller's Jay, the California Scrub-Jay, " +
+"the Oak Titmouse, and the California Towhee " +
+"are birds of the West. The scrub-jay, the titmouse, " +
+"and the towhee are on this list alone.",
 
 species: [
 
-"Ovenbird",
-"Blackburnian Warbler",
-"Ruffed Grouse",
-"American Woodcock",
-"Eastern Whip-poor-will"
+"Steller's Jay",
+"California Scrub-Jay",
+"Oak Titmouse",
+"California Towhee"
 
 ]
 
 },
 
-lake: {
+europe: {
 
-count: 226,
+place: "Britain to Poland",
 
-title: "Woodland and lakeside",
+count: 402,
 
 text:
-"A wooded property near freshwater also " +
-"brings waterfowl, herons, kingfishers, " +
-"and other wetland birds into consideration.",
+"From Britain to Poland. The White-tailed Eagle, " +
+"Poland's national bird, and the White Stork " +
+"are on this list, along with the European Robin " +
+"and the Eurasian Blue Tit.",
 
 species: [
 
-"Wood Duck",
-"Great Blue Heron",
-"Belted Kingfisher",
-"Common Loon",
-"Hooded Merganser"
+"White-tailed Eagle",
+"White Stork",
+"European Robin",
+"Eurasian Blue Tit"
 
 ]
 
@@ -5027,64 +5176,47 @@ document.getElementById("profileOptions");
 const buttons =
 controls.querySelectorAll("button");
 
-const count =
-document.getElementById("profileCount");
+const place =
+document.getElementById("regionPlace");
 
-const title =
-document.getElementById("profileTitle");
+const count =
+document.getElementById("regionCount");
 
 const text =
-document.getElementById("profileText");
+document.getElementById("regionText");
 
 const species =
-document.getElementById("profileSpecies");
+document.getElementById("regionSpecies");
 
-const fill =
-document.getElementById("profileFill");
+const states =
+document.querySelectorAll(".region-state");
 
-const maximum =
-Math.max(
+function selectRegion(key) {
 
-...Object.values(profiles).map(
+const region = regions[key];
 
-profile => profile.count
-
-)
-
-);
-
-function selectProfile(key) {
-
-const profile = profiles[key];
-
-if (!profile) {
+if (!region) {
 return;
 }
 
-count.textContent =
-profile.count.toLocaleString("en-US");
+place.textContent = region.place;
 
-title.textContent =
-profile.title;
+count.textContent = String(region.count);
 
-text.textContent =
-profile.text;
+text.textContent = region.text;
 
 species.replaceChildren();
 
-profile.species.forEach(function (name) {
+region.species.forEach(function (bird) {
 
 const item =
 document.createElement("span");
 
-item.textContent = name;
+item.textContent = bird;
 
 species.appendChild(item);
 
 });
-
-fill.style.width =
-(100 * profile.count / maximum) + "%";
 
 buttons.forEach(function (button) {
 
@@ -5092,7 +5224,19 @@ button.setAttribute(
 
 "aria-pressed",
 
-String(button.dataset.profile === key)
+String(button.dataset.region === key)
+
+);
+
+});
+
+states.forEach(function (state) {
+
+state.classList.toggle(
+
+"is-active",
+
+state.dataset.region === key
 
 );
 
@@ -5104,7 +5248,29 @@ buttons.forEach(function (button) {
 
 button.addEventListener("click", function () {
 
-selectProfile(button.dataset.profile);
+selectRegion(button.dataset.region);
+
+});
+
+});
+
+states.forEach(function (state) {
+
+state.addEventListener("click", function () {
+
+selectRegion(state.dataset.region);
+
+});
+
+state.addEventListener("keydown", function (event) {
+
+if (event.key === "Enter" || event.key === " ") {
+
+event.preventDefault();
+
+selectRegion(state.dataset.region);
+
+}
 
 });
 
@@ -5112,7 +5278,7 @@ selectProfile(button.dataset.profile);
 
 controls.hidden = false;
 
-selectProfile("lake");
+selectRegion("east");
 
 }
 
@@ -5164,7 +5330,7 @@ initializeTheme();
 
 initializeVisitorTable();
 
-initializeProfiles();
+initializeRegions();
 
 initializeDemoFilm();
 

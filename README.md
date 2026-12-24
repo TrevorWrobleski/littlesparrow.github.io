@@ -31,7 +31,7 @@ visitor records, and ecological summaries.
 - Explicit identification of birds outside the named vocabulary
 - BirdNET acoustic identification
 - Visit-level visual and acoustic evidence fusion
-- Regional and habitat-specific species profiles
+- One species model with a setting for each of four regions
 - Human review and correction of recorded observations
 - Species richness, diversity, and activity analysis
 - Annotated wildlife films and photographic visitor summaries
@@ -50,8 +50,8 @@ visitor records, and ecological summaries.
 | Animal-type classification accuracy | 97.1% |
 
 These results describe the initial reference photograph
-evaluation. Field evaluation and regional expansion are
-ongoing.
+evaluation. A four-region model has since been trained.
+Field evaluation of feeder recordings is ongoing.
 
 ## Technology
 
