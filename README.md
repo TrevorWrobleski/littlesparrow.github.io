@@ -1,6 +1,6 @@
 # Little Sparrow
 
-A naturalist's notebook for the birds visiting my feeders.
+A naturalist’s notebook for the birds visiting my feeders.
 
 [Visit Little Sparrow →](https://trevorwrobleski.github.io/littlesparrow.github.io/)
 
@@ -50,7 +50,7 @@ held-out photographs give:
 | Central | 550 | 90.8% | 96.7% | 97.7% |
 | Britain to Poland | 402 | 89.0% | 95.9% | 97.3% |
 
-Each setting names the species on that region's
+Each setting names the species on that region’s
 list.
 
 ## Regional precision and coverage
