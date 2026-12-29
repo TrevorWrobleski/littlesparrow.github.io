@@ -2107,19 +2107,19 @@ kind of morning from the cardinals and the jays.
 <p>
 
 Little Sparrow can turn a recording into a short
-film identifying the visitors as they appear.
-Each bird receives a field-guide card with its
-common name, scientific name, identification
-confidence, and the number of observations
-supporting the identification.
+film that names the visitors as they appear.
+Each bird gets a card, like one from a field
+guide, with its common name, its scientific
+name, how confident the model is, and how
+many looks it had.
 
 </p>
 
 <p>
 
-At the end of the film, a checklist brings
-together the birds that were seen, heard,
-or both.
+A full film ends with a checklist of the
+birds that were seen, heard, or both.
+The clip below is an excerpt.
 
 </p>
 
@@ -2311,7 +2311,7 @@ From one recording
 </span>
 
 <h3>
-One Example from the Deck
+One example from the deck
 </h3>
 
 <p>
@@ -2602,13 +2602,12 @@ has arrived.
 
 <p>
 
-A bird goes on to a species name. A person
-is recorded as a person. Dogs, cats, squirrels,
-chipmunks, and raccoons are each named as
-themselves. An animal the list does not include,
-such as a rat, is still marked when it moves,
-so it can be reviewed instead of being called
-a bird.
+If it is a bird, the next question is which
+species. People, dogs, cats, squirrels,
+chipmunks, and raccoons are recorded as
+what they are. Anything else that moves,
+is still marked so I can review it, and
+it isn't called a bird.
 
 </p>
 
@@ -2657,11 +2656,10 @@ cats, and dogs.
 
 <p>
 
-If the visitor is identified as a bird,
-a second classifier considers its species.
-Both classifiers use the same visual
-information, extracted just once
-from each image crop.
+If it is a bird, a second classifier
+works out the species. Both read the
+same image features, which are computed
+once per crop.
 
 </p>
 
@@ -2676,17 +2674,16 @@ from each image crop.
 <p>
 
 As the animal moves around the feeder,
-Little Sparrow associates successive
-observations with its visit.
+Little Sparrow links each new look
+to the same visit.
 
 </p>
 
 <p>
 
-The identification is informed by a
-confidence-weighted vote across those
-observations, and a photograph is
-retained for review.
+Each look votes on the name, and the
+more confident looks count for more.
+A photograph is kept so I can check it.
 
 </p>
 
@@ -3041,10 +3038,8 @@ one singing.
 
 <p>
 
-If the bird is quiet, the camera's
-identification stands. Sound can support
-a name the pictures already consider
-plausible.
+For now, sound doesn't change the name
+on a bird's card.
 
 </p>
 
@@ -3053,51 +3048,51 @@ plausible.
 <details>
 
 <summary>
-When the sound is allowed to affect a name
+Will sound help name a bird?
 </summary>
 
 <p>
 
-The notebook keeps what the camera saw
-and what the microphone heard as two
-observations. A visit is named from the
-pictures across that visit, with the
-sound from the overlapping three-second
-windows allowed in only as support.
+Not yet. The notebook keeps what the
+camera saw and what the microphone heard
+as two observations, and a visit is named
+from the pictures alone. I will turn on
+the fusion model once I've tested this
+more and found that it helps. The rules
+I have designed for it are:
 
 </p>
 
 <ul>
 
 <li>
-Sound may support one of the three
-leading candidates from the pictures,
-and only when that candidate already
+Sound could support one of the top
+three candidates from the pictures,
+and only if that candidate already
 has enough visual support.
 </li>
 
 <li>
-If the leading visual identification
-is already 90% or higher, the sound
-does not change it.
+If the top visual name is already
+at 90% or higher, sound would not
+change it.
 </li>
 
 <li>
-Audio that falls across more than one
-bird in view is left out.
+Audio that overlaps more than one
+bird in view would be left out.
 </li>
 
 <li>
 If the audio is missing or unusable,
-the visual identification stands.
+the visual name would stand.
 </li>
 
 <li>
-How much weight the sound receives
-was set from recording sessions I
-reviewed. Where those sessions do not
-show an improvement, the identification
-stays with the camera.
+The weight given to sound would be
+set from recordings I have reviewed.
+If they show no improvement, it
+stays off.
 </li>
 
 </ul>
@@ -3203,9 +3198,9 @@ Other bird
 
 <p>
 
-The model has been trained on other
-species specifically to recognize birds
-that are not among those it names.
+The bird looks like a species outside
+the names in use here, so it is recorded
+as “other bird” and not given a name.
 
 </p>
 
@@ -3252,28 +3247,29 @@ to commit to that identification.
 
 <p>
 
-A conventional classifier trained to
-distinguish 157 species will ordinarily
-choose from those 157 species, even
-when the bird in front of it belongs
-to none of them.
+A classifier picks from the names it
+knows. Show it a bird that isn't on
+the list and it will still pick one.
 
 </p>
 
 <p>
 
-In my original photograph evaluation,
-I included 78 additional bird species
-to teach the model what fell outside
-its named vocabulary.
+The earlier version I developed had
+157 names, and I trained its “other
+bird” answer on 78 more species. The
+current model has 877 names, so fewer
+birds fall outside the list.
 
 </p>
 
 <p>
 
-This gave Little Sparrow a meaningful
-alternative to assigning an unfamiliar
-bird the name of a familiar one.
+The regional setting helps here. If
+the strongest match is a bird from
+outside the region, it is recorded as
+“other bird” and flagged as a possible
+rarity.
 
 </p>
 
@@ -3310,14 +3306,14 @@ and its observed performance.
 
 <p>
 
-A species name from a photograph is shown
-when the top choice is a bird on the list
-and the calibrated confidence is at least
-0.47. That line was set on the validation
-photographs so that a name, when given, is
-right about 95% of the time. Below it, the
-bird stays unnamed, even if the model has
-a favorite.
+A name from a photograph is shown when
+the top choice is on that region's list
+and its confidence clears that region's
+threshold. I set each threshold on the
+validation photographs so that a name,
+when given, is right about 95% of the
+time. Below it, the bird stays unnamed,
+even if the model has a favorite.
 
 </p>
 
@@ -4497,43 +4493,41 @@ dataset labels.
 <details>
 
 <summary>
-Evaluating the contribution of birdsong
+Does birdsong help? An early simulation
 </summary>
 
 <p>
 
-My initial experiment combined the measured
-visual predictions with simulated acoustic
-evidence across a range of recording
-qualities.
+My first experiment combined the real
+visual predictions with simulated sound
+at a range of recording qualities.
 
 </p>
 
 <p>
 
-In that experiment, accuracy increased
-from 94.3% using vision alone to 95.1%
-using the combined predictions.
+Accuracy went from 94.3% with vision
+alone to 95.1% with both.
 
 </p>
 
 <p>
 
-The purpose of the simulation was to
-investigate the behavior of the fusion
-method under controlled conditions.
+Because the sound was simulated, this
+shows how the method behaves, not how
+it does at my feeder. It is turned off
+in the current version.
 
 </p>
 
 <p>
 
-The next evaluation uses reviewed visits
-with simultaneously recorded video and
-sound. Entire recording sessions are
-held aside for evaluation, helping to
-prevent closely related observations
-from appearing in both model development
-and testing.
+The real test will use reviewed visits
+with video and sound recorded together.
+Whole recording sessions will be held
+out, so that near-identical moments
+don't end up in both training and
+testing.
 
 </p>
 
@@ -4689,14 +4683,6 @@ When do seasonal visitors begin
 to appear? How does the diversity
 of birds at the feeder change
 between winter and spring?
-
-</p>
-
-<p>
-
-These are among the questions I
-am most looking forward to studying
-as the record develops.
 
 </p>
 
@@ -4902,9 +4888,9 @@ environments.
 <p>
 
 Use reviewed photographs and recordings
-from the actual feeder to improve
-the classifiers and identify when
-birdsong is most informative.
+from my own feeder to improve the
+classifiers, and find out whether
+sound should help name a bird.
 
 </p>
 
@@ -4912,23 +4898,7 @@ birdsong is most informative.
 
 <article class="step" style="margin-top: 30px;">
 
-<h3>03. More birds and more places</h3>
-
-<p>
-
-The shared model is trained for the
-four regions. Next I want to score
-feeder recordings with it, and to add
-the south Texas birds that still have
-no photographs.
-
-</p>
-
-</article>
-
-<article class="step" style="margin-top: 30px;">
-
-<h3>04. Local deployment</h3>
+<h3>03. Local deployment</h3>
 
 <p>
 
@@ -4986,7 +4956,7 @@ Technical overview
 </tr>
 
 <tr>
-<th scope="row">Multimodal inference</th>
+<th scope="row">Sight and sound</th>
 <td>Visit-level visual and acoustic evidence fusion</td>
 </tr>
 
@@ -5040,7 +5010,7 @@ A final thought
 </span>
 
 <h2 style="text-wrap: balance;">
-Endless forms most beautiful and wonderful
+Endless forms most beautiful and most wonderful
 </h2>
 
 <figure style="margin-bottom: 38px;">
