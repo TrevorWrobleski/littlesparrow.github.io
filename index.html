@@ -2119,25 +2119,7 @@ AT THE FEEDER
 
 <p class="lead">
 
-What I love is being able to name the visitors,
-and to keep a log of who came, and when.
-
-</p>
-
-<p>
-
-It is fun to watch the pattern of a season:
-who is here every morning, and who only passes
-through. A Baltimore Oriole at the feeder, or
-a pair of Rose-breasted Grosbeaks, is a different
-kind of morning from the cardinals and the jays.
-
-</p>
-
-<p>
-
-Little Sparrow can turn a recording into a short
-film that names the visitors as they appear.
+Little Sparrow names visitors as they appear.
 Each bird gets a card, like one from a field
 guide, with its common name, its scientific
 name, how confident the model is, and how
@@ -2191,8 +2173,7 @@ Your browser does not support embedded video.
 
 Eleven-second recording from the deck feeder.
 The panel on the lower right shows the
-bird-call identification, but it does not
-identify the Blue Jay’s call in this clip.
+bird-call identification.
 
 </figcaption>
 
@@ -2352,17 +2333,9 @@ from Blue Jays, six from White-breasted
 Nuthatches, and five from Northern Cardinals.
 A squirrel came twice. The microphone also
 named a Ruby-throated Hummingbird, heard
-nearby and kept off the visit list.
+nearby.
 
 </p>
-
-<div class="field-note">
-
-One bird stayed for 1.8 seconds and was
-left unnamed. That visit is still in
-the record.
-
-</div>
 
 </div>
 
@@ -2625,19 +2598,18 @@ HOW IT WORKS
 
 <p class="lead">
 
-The first question is what kind of animal
-has arrived.
+The first question is whether the visitor
+is a bird, a pet, a pest, or a person.
 
 </p>
 
 <p>
 
 If it is a bird, the next question is which
-species. People, dogs, cats, squirrels,
-chipmunks, and raccoons are recorded as
-what they are. Anything else that moves,
-is still marked so I can review it, and
-it isn’t called a bird.
+species. A dog or a cat is recorded as a
+pet. A squirrel, a chipmunk, or a raccoon
+is recorded as a pest. A person is recorded
+as a person.
 
 </p>
 
@@ -2653,18 +2625,8 @@ it isn’t called a bird.
 
 <p>
 
-Little Sparrow combines motion detection
-with a computer vision model called
-YOLO11 to locate animals in the image.
-
-</p>
-
-<p>
-
-Motion detection is particularly useful
-for finding visitors such as chipmunks
-and raccoons that the general-purpose
-detector doesn’t identify by name.
+Little Sparrow uses motion detection
+to locate animals in the image.
 
 </p>
 
@@ -2747,139 +2709,6 @@ aria-label="Processing sequence">
 <details>
 
 <summary>
-A closer look at the computer vision architecture
-</summary>
-
-<p>
-
-I use
-
-<a href="https://imageomics.org/bioclip-2/"
-target="_blank"
-rel="noopener noreferrer">
-
-BioCLIP 2
-
-</a>
-
-as a frozen image encoder. It produces
-a 768-dimensional numerical representation
-of each image crop, known as an embedding.
-
-</p>
-
-<p>
-
-Rather than retraining the entire vision
-model, I train two comparatively small
-neural network classifiers on these
-embeddings. One learns to distinguish
-animal types and the other learns to
-distinguish bird species.
-
-</p>
-
-<p>
-
-This makes it possible to cache the
-computationally expensive part of training,
-experiment with different species lists,
-and recalibrate the classifiers without
-repeatedly processing the original photographs.
-
-</p>
-
-<p>
-
-The implementation also batches multiple
-image crops together. This is particularly
-useful when several birds are sharing
-the feeder.
-
-</p>
-
-<p>
-
-At the size BioCLIP 2 expects, each crop
-is read as a 16 × 16 grid of patches.
-The mark at the top of this page is drawn
-on that same grid.
-
-</p>
-
-</details>
-
-<details>
-
-<summary>
-How does it distinguish one visit from another?
-</summary>
-
-<p>
-
-A bird can appear in hundreds of video
-frames during a single visit. Counting
-each detection separately would produce
-a rather misleading record.
-
-</p>
-
-<p>
-
-The tracker considers the animal type,
-position, overlap between detected regions,
-and timing of successive observations.
-Separate animals can be tracked concurrently.
-
-</p>
-
-<p>
-
-The current visitor-list criteria require:
-
-</p>
-
-<ul>
-
-<li>
-At least two observations.
-</li>
-
-<li>
-Mean animal-type confidence of at least 90%.
-</li>
-
-<li>
-At least one second of observed presence.
-</li>
-
-</ul>
-
-<p>
-
-Overlapping tracks with the same final
-label are consolidated for the visitor
-record. Brief observations are retained
-separately where appropriate, so I can
-inspect them without automatically adding
-them to the list.
-
-</p>
-
-<p>
-
-These criteria were informed by testing
-on actual feeder footage, where some
-very short-lived detections received
-surprisingly high confidence scores.
-
-</p>
-
-</details>
-
-<details>
-
-<summary>
 Why process the footage locally?
 </summary>
 
@@ -2898,18 +2727,7 @@ monthly fee.
 Later, I would like several feeders linked
 together, so the dates can show when a
 species is passing through and when the
-mix of visitors has changed. That is a
-further feature. Recognizing the bird
-should work on its own.
-
-</p>
-
-<p>
-
-I develop and train the models on my Mac.
-The device I am aiming at for the feeder
-is an NVIDIA Jetson Orin Nano, with the
-models exported through ONNX and TensorRT.
+mix of visitors has changed.
 
 </p>
 
@@ -2919,16 +2737,6 @@ An inexpensive motion check allows
 the system to reserve much of the
 more computationally intensive work
 for periods of activity.
-
-</p>
-
-<p>
-
-For producing films, I can instead
-process images at regular intervals,
-so a bird sitting perfectly still
-remains visible to the identification
-system.
 
 </p>
 
@@ -2958,14 +2766,12 @@ to hear than to see.
 <p>
 
 Several species that share a yard are
-difficult to separate in a photograph.
-The Downy Woodpecker and the Hairy
-Woodpecker are one example. They have the
-same plumage pattern, and the Hairy is
-larger, but a close crop removes the size
-comparison. The bill is then the difference:
-short on the Downy, and nearly as long as
-the head on the Hairy.
+difficult to separate in a photograph,
+such as the Downy Woodpecker and the
+Hairy Woodpecker. They have the same
+plumage pattern, and the Hairy is larger,
+but a close crop removes the size
+comparison.
 
 </p>
 
@@ -3053,16 +2859,8 @@ are separated by the call.
 
 <p>
 
-The recording has a microphone beside the
-camera, and BirdNET names birds from that
-sound. A song can put a bird in the notebook
-when the camera never got a clear look.
-That name is kept apart from the bird in
-the picture. Hearing a chickadee while a
-chickadee is on the feeder means a chickadee
-was singing nearby. The microphone cannot
-say that the bird on the feeder was the
-one singing.
+The recording also captures bird song
+and can identify species by sound.
 
 </p>
 
@@ -3127,20 +2925,6 @@ stays off.
 
 </ul>
 
-<p>
-
-Sound identification uses
-
-<a href="https://birdnet.cornell.edu/"
-target="_blank"
-rel="noopener noreferrer">
-
-BirdNET
-
-</a>.
-
-</p>
-
 </details>
 
 </div>
@@ -3203,16 +2987,8 @@ Named species
 
 <p>
 
-The model identifies a species and its
-calibrated confidence meets the threshold
-for reporting a name.
-
-</p>
-
-<p class="example">
-
-“I have enough information to
-identify this bird.”
+A species name is shown when the
+identification is clear enough to report.
 
 </p>
 
@@ -3228,16 +3004,9 @@ Other bird
 
 <p>
 
-The bird looks like a species outside
-the names in use here, so it is recorded
-as “other bird” and not given a name.
-
-</p>
-
-<p class="example">
-
-“This appears to be a bird outside
-the set I identify.”
+A bird that is not on this region’s
+list is recorded as “other bird,”
+without a species name.
 
 </p>
 
@@ -3253,15 +3022,8 @@ Uncertain
 
 <p>
 
-The model has a leading candidate,
-but the evidence is insufficient
-to commit to that identification.
-
-</p>
-
-<p class="example">
-
-“I would like another look.”
+When the picture is not clear enough
+to name the bird, it stays unnamed.
 
 </p>
 
@@ -3405,17 +3167,6 @@ Once that information had been extracted,
 considering several hundred additional
 species required comparatively little
 additional computation.
-
-</p>
-
-<p>
-
-This suggested a much more interesting
-approach: train a single model to
-recognize a broader collection of birds,
-and give each device a regional setting
-to help it decide which species it
-is likely to encounter.
 
 </p>
 
@@ -3640,7 +3391,6 @@ The list for this place
 
 <strong id="regionCount">453</strong>
 birds on this list.
-The model can name 877.
 
 </p>
 
@@ -3690,11 +3440,10 @@ Britain to Poland
 
 <p id="regionText">
 
-East of the Mississippi, including Kentucky.
-The Saltmarsh Sparrow is on this list
-and on no other. Cardinals, Barred Owls,
-and Pileated Woodpeckers are birds
-this list can name.
+This list is for the eastern United
+States, from the Great Lakes and
+New England south to Florida and
+the Gulf Coast.
 
 </p>
 
@@ -4068,85 +3817,6 @@ true species is usually still near the top.
 </tbody>
 
 </table>
-
-</div>
-
-</div>
-
-<div class="split">
-
-<div>
-
-<h3>Identification and calibration</h3>
-
-<p>
-
-I was especially pleased with the
-improvement in calibration.
-
-</p>
-
-<p>
-
-The species classifier was generally
-underconfident. Following temperature
-scaling, its expected calibration error
-on the four-region test photographs
-decreased from
-<strong>0.061 to 0.009.</strong>
-
-</p>
-
-<p>
-
-In other words, the confidence scores
-became substantially more representative
-of the model’s observed performance
-on the reference photographs.
-
-</p>
-
-</div>
-
-<div>
-
-<h3>Photographs and feeder footage</h3>
-
-<p>
-
-Identifying a bird in a wildlife
-photograph is a different problem
-from identifying one in a video
-of a busy feeder.
-
-</p>
-
-<p>
-
-Birds turn away, move quickly, share
-perches, and occasionally position
-themselves almost entirely behind
-the feeder.
-
-</p>
-
-<p>
-
-I built a separate review system for
-these recordings. I can inspect the
-photographs, correct identifications,
-and record birds that the detector
-missed.
-
-</p>
-
-<p>
-
-This allows me to evaluate Little Sparrow
-under the conditions in which I actually
-intend to use it.
-
-</p>
 
 </div>
 
@@ -4869,81 +4539,31 @@ DEVELOPMENT
 
 <h2>What’s next?</h2>
 
-<p class="lead">
-
-Little Sparrow is a project I intend
-to keep developing alongside the
-observations it collects.
-
-</p>
-
-<p>
-
-One advantage of building the system
-this way is that I can return to
-earlier observations as the models
-improve.
-
-</p>
-
-<p>
-
-The original model prediction and
-my subsequent review are stored
-separately. This gives me a record
-of what the system initially thought,
-what I subsequently established,
-and where the two differed.
-
-</p>
-
 </div>
 
 <div>
 
 <article class="step">
 
-<h3>01. Field evaluation</h3>
-
-<p>
-
-Evaluate identification accuracy,
-missed visits, and confidence
-calibration across different lighting
-conditions, seasons, and recording
-environments.
-
-</p>
+<h3>01. Cloud deployment</h3>
 
 </article>
 
 <article class="step" style="margin-top: 30px;">
 
-<h3>02. Learning from the feeder</h3>
-
-<p>
-
-Use reviewed photographs and recordings
-from my own feeder to improve the
-classifiers, and find out whether
-sound should help name a bird.
-
-</p>
+<h3>02. Learning from past observations</h3>
 
 </article>
 
 <article class="step" style="margin-top: 30px;">
 
-<h3>03. Local deployment</h3>
+<h3>03. Trend analysis</h3>
 
-<p>
+</article>
 
-Complete deployment on the Jetson
-Orin Nano and compare its predictions,
-calibration, and processing performance
-with the development models.
+<article class="step" style="margin-top: 30px;">
 
-</p>
+<h3>04. Local deployment</h3>
 
 </article>
 
@@ -5472,10 +5092,9 @@ place: "Eastern United States",
 count: 453,
 
 text:
-"East of the Mississippi, including Kentucky. " +
-"The Saltmarsh Sparrow is on this list and on no other. " +
-"Cardinals, Barred Owls, and Pileated Woodpeckers " +
-"are birds this list can name.",
+"This list is for the eastern United States, " +
+"from the Great Lakes and New England south " +
+"to Florida and the Gulf Coast.",
 
 species: [
 
@@ -5495,10 +5114,8 @@ place: "Central United States and Texas",
 count: 550,
 
 text:
-"From Minnesota and the Dakotas through Texas. " +
-"Pyrrhuloxia and Couch’s Kingbird are birds of this list. " +
-"The Scissor-tailed Flycatcher is here too, " +
-"and both meadowlarks are on the list.",
+"This list is for the central United States and Texas, " +
+"from Minnesota and the Dakotas south through the plains.",
 
 species: [
 
@@ -5518,10 +5135,8 @@ place: "Western United States",
 count: 595,
 
 text:
-"Steller’s Jay, the California Scrub-Jay, " +
-"the Oak Titmouse, and the California Towhee " +
-"are birds of the West. The scrub-jay, the titmouse, " +
-"and the towhee are on this list alone.",
+"This list is for the western United States, " +
+"from the Rockies and the Southwest to the Pacific coast.",
 
 species: [
 
@@ -5541,10 +5156,8 @@ place: "Britain to Poland",
 count: 402,
 
 text:
-"From Britain to Poland. The White-tailed Eagle, " +
-"Poland’s national bird, and the White Stork " +
-"are on this list, along with the European Robin " +
-"and the Eurasian Blue Tit.",
+"This list is for Britain, the Low Countries, " +
+"Germany, Denmark, and Poland.",
 
 species: [
 
